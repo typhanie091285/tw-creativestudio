@@ -546,12 +546,21 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
 }
 @media(max-width:899px) and (max-height:720px){#s9 .apic{height:18vh}#s9 .sign{display:none}}
 
+
+/* langue */
+header .hr{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px)}
+.lang{display:flex;align-items:center;gap:8px}
+.lang button{background:none;border:0;padding:8px 0;cursor:pointer;color:inherit;font:600 11.5px "Jost";letter-spacing:.2em;opacity:.65;text-shadow:0 1px 8px rgba(0,0,0,.25);transition:opacity .3s,color .3s}
+.lang button:hover{opacity:.9}
+.lang button.on{opacity:1;color:var(--gold)}
+.lang i{width:1px;height:11px;background:currentColor;opacity:.35}
+@media(max-width:899px){.lang button{font-size:11px;letter-spacing:.14em;padding:10px 0}header .hr{gap:14px}}
 </style>
 </head>
 <body class="s0">
 <header>
   <button class="logo" data-go="0">Typhanie <i>&amp;</i> William</button>
-  <button class="mbtn" id="mbtn" aria-label="Menu"><span>Menu</span><b></b></button>
+  <div class="hr"><div class="lang" id="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><i></i><button type="button" data-l="en">EN</button></div><button class="mbtn" id="mbtn" aria-label="Menu"><span>Menu</span><b></b></button></div>
 </header>
 <nav id="menu" aria-label="Sommaire"><div class="mcol"><p class="mk">Sommaire</p><ol id="mlist"></ol><div class="mfoot"><a class="ig" href="https://ig.me/m/typhlou" target="_blank" rel="noopener">Écrire sur Instagram</a><span>Instagram <a href="https://www.instagram.com/typhlou/" target="_blank" rel="noopener">@typhlou</a> · Côte d'Azur, France</span></div></div><div class="mprev" id="mprev" aria-hidden="true"><div class="mcap"><small id="mcn">01</small><b id="mct">Accueil</b></div></div></nav>
 <div class="count" aria-hidden="true"><span class="n"><span id="cn">01</span></span><i></i><em id="ct">Accueil</em></div>
@@ -733,6 +742,74 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
 
 <script>
 const $=id=>document.getElementById(id),bi=(fr,en)=>fr,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,DESK=matchMedia('(min-width:900px)');
+// ---------- langue FR / EN ----------
+const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en'){try{localStorage.setItem('tw-lang',q)}catch(e){}return q}let s=null;try{s=localStorage.getItem('tw-lang')}catch(e){}if(s==='fr'||s==='en')return s;return /^fr/i.test(navigator.language||'fr')?'fr':'en'})(),EN=LANG==='en',LI=EN?1:0;
+const DICT={
+"Sommaire":"Contents","Écrire sur Instagram":"Message us on Instagram","Swipez":"Swipe","Menu":"Menu",
+"Accueil":"Home","Chiffres":"Figures","Vidéo phare":"Featured video","Nos vidéos":"Our videos","Offres":"Services","Méthode":"How we work","Photos":"Photos","Destinations":"Destinations","Maldives":"Maldives","À propos":"About us","Contact":"Contact",
+"Créateurs de contenu UGC · Hôtels & expériences · Côte d'Azur":"UGC content creators · Hotels & experiences · Côte d'Azur",
+"Bienvenue à bord":"Welcome aboard",
+"Faites ressentir le voyage avant même l'arrivée.":"Let them feel the journey before they even arrive.",
+"Nous filmons votre lieu comme vos clients le vivent : à deux, en vrai, avec émotion.":"We film your place the way your guests experience it: as a couple, for real, with emotion.",
+"Embarquer avec nous":"Come aboard","Voir nos vidéos":"Watch our videos",
+"vues sur 30 jours":"views in 30 days","personnes touchées":"people reached","abonnés cumulés":"followers in total","des vues via nos Reels":"of views come from our Reels",
+"Ils nous ont fait confiance":"They trusted us",
+"Statistiques @typhlou du 19 novembre au 18 décembre 2026. La plupart des vues viennent de personnes qui ne nous suivent pas encore.":"@typhlou statistics from 19 November to 18 December 2026. Most views come from people who don't follow us yet.",
+"Notre spécialité":"Our speciality","Des vidéos verticales qui donnent":"Vertical videos that make people","envie de réserver":"want to book",
+"Nous filmons votre lieu comme un couple de clients le vit : l'arrivée, la chambre, la piscine, le dîner, le spa. Des images naturelles, montées et prêtes à publier.":"We film your place the way a couple of guests lives it: the arrival, the room, the pool, dinner, the spa. Natural footage, edited and ready to post.",
+"15 à 45 s":"15 to 45 s","pour Reels, TikTok et publicités":"for Reels, TikTok and ads","À deux":"As a couple","vos clients s'y projettent":"your guests picture themselves there","7 jours":"7 days","pour recevoir vos vidéos montées":"to receive your edited videos",
+"À l'écran : Ermitage hôtel & spa, Mandelieu-la-Napoule":"On screen: Ermitage hôtel & spa, Mandelieu-la-Napoule",
+"Toutes nos vidéos":"All our videos","celles qui donnent envie de partir":"the ones that make you want to travel","← Faites glisser · touchez une vidéo pour la lancer":"← Swipe · tap a video to play it",
+"Nos créations":"What we create","Trois façons de":"Three ways to","raconter votre lieu":"tell your place's story",
+"Comment se passe une collaboration":"How a collaboration works","En bonus : la diffusion":"Bonus: reach",
+"En plus des contenus livrés pour vos réseaux, nous pouvons publier la collaboration sur nos comptes Instagram et TikTok, en Reel et en stories. Votre lieu est alors découvert par notre communauté de plus de 22 000 abonnés, et bien au-delà : plus de 780 000 vues le mois dernier.":"On top of the content delivered for your channels, we can post the collaboration on our Instagram and TikTok accounts, as a Reel and in stories. Your place is then discovered by our community of over 22,000 followers, and far beyond: more than 780,000 views last month.",
+"Portfolio photo":"Photo portfolio","Le lieu,":"The place,","toujours":"always","en premier":"first","782,5 k":"782.5k","535 k":"535k","22 k":"22k","94 %":"94%","Instagram :":"Instagram:",
+"Treize images choisies pour ce qu'elles donnent envie de vivre : la lumière, la matière, l'instant.":"Thirteen images chosen for what they make you want to live: the light, the textures, the moment.",
+"Voir toute la galerie · 45 photos":"See the full gallery · 45 photos",
+"De la Côte d'Azur":"From the Côte d'Azur","au bout du monde":"to the ends of the earth",
+"Nous vivons sur la Riviera et nous tournons partout où votre lieu nous emmène. Touchez une destination.":"We live on the Riviera and we film wherever your place takes us. Tap a destination.",
+"Collaboration · Carnet de voyage":"Collaboration · Travel journal",
+"Partenaire":"Partner","Mon rôle":"My role","Co-organisatrice · 9 voyageuses réunies":"Co-organiser · 9 travellers brought together","Contenus":"Content","Vidéos Reels, photos, stories":"Reels, photos, stories",
+"Aurélie, fondatrice de @frenchiesinthemaldives":"Aurélie, founder of @frenchiesinthemaldives",
+"« Travailler à tes côtés a été un vrai plaisir ! Tu es une personne solaire, toujours de bonne humeur, avec une énergie hyper inspirante que tu transmets naturellement aux personnes qui t'entourent. »":"“Working with you was a real pleasure! You are a sunny person, always in a good mood, with a truly inspiring energy that you naturally pass on to the people around you.”",
+"Voir les vidéos des Maldives":"Watch the Maldives videos","Les photos":"The photos",
+"CARTE D'EMBARQUEMENT":"BOARDING PASS","VOUS":"YOU","Votre lieu":"Your place","Passagers":"Passengers","Livraison":"Delivery","Sous 7 jours":"Within 7 days","Bagage cabine":"Cabin bag","En soute":"Checked bag","Bon voyage":"Bon voyage",
+"Notre histoire":"Our story","Le voyage, ce n'est pas une destination. C'est ce qu'on ressent sur place.":"Travel isn't a destination. It's what you feel when you're there.",
+"La chaleur d'un lever de soleil, le calme d'un café le matin, la magie de découvrir un lieu ensemble. Nous racontons de vraies histoires, faites de lumière, d'émotion et de lien.":"The warmth of a sunrise, a quiet morning coffee, the magic of discovering a place together. We tell real stories, made of light, emotion and connection.",
+"Nous sommes Typhanie et William, un couple de passionnés de voyage basé sur la Côte d'Azur. Tous les deux, nous filmons, nous vivons l'expérience et nous montons nos vidéos.":"We are Typhanie and William, a couple of travel lovers based on the Côte d'Azur. Together, we film, we live the experience and we edit our videos.",
+"4 ans":"4 years","ensemble, à découvrir le monde":"together, discovering the world","on filme, on vit, on monte":"we film, live and edit","3 langues":"3 languages","français, anglais, espagnol":"French, English, Spanish",
+"Nous ne créons pas seulement du contenu. Nous créons des souvenirs qui restent.":"We don't just create content. We create memories that last.",
+"On vient":"Shall we","raconter votre lieu ?":"tell your place's story?",
+"Écrivez-nous quelques mots sur la carte : nous vous répondons avec une idée de vidéo pensée pour votre établissement.":"Write us a few words on the card: we'll reply with a video idea designed for your venue.",
+"Bonjour Typhanie & William,":"Hello Typhanie & William,","Votre message":"Your message","À l'attention de":"For the attention of","Votre établissement":"Your venue","Votre nom":"Your name","Type":"Type",
+"La galerie":"The gallery",
+"Activer le son":"Turn sound on","Précédente":"Previous","Suivante":"Next","Précédent":"Previous","Suivant":"Next","Fermer":"Close","Visionneuse":"Viewer","Galerie":"Gallery",
+"Typhanie et William dans une chambre de l'Arlo NoMad, New York":"Typhanie and William in a room at the Arlo NoMad, New York",
+// données
+"Séjour à deux":"A stay for two","Villa privée · Bali":"Private villa · Bali","Spa & jacuzzi · Pure Montagne":"Spa & hot tub · Pure Montagne",
+"Séville":"Seville","Monténégro":"Montenegro","Crète":"Crete","Espagne":"Spain","Maroc":"Morocco","Californie":"California","États-Unis":"United States","Ouest américain":"American West",
+"Baie de Kotor, Monténégro":"Bay of Kotor, Montenegro","Hôtel":"Hotel","Plage":"Beach","Château":"Castle","Collaboration · Restaurant":"Collaboration · Restaurant","Collaboration · Maldives":"Collaboration · Maldives",
+"Toutes":"All","Hôtels":"Hotels","Restaurants":"Restaurants","Voyages":"Travel","Expériences":"Experiences","Tout":"All","Hôtels & spas":"Hotels & spas","Lifestyle":"Lifestyle","Tourisme":"Tourism",
+"Vidéo":"Video","UGC verticale":"Vertical UGC","De 15 à 45 secondes pour Reels, TikTok et publicités, filmées du point de vue d'un couple de clients.":"15 to 45 seconds for Reels, TikTok and ads, filmed from the point of view of a couple of guests.",
+"Photo":"Photo","Lifestyle & ambiance":"Lifestyle & atmosphere","Chambres, plats, soins de spa et expériences, en images prêtes pour vos réseaux et votre site.":"Rooms, dishes, spa treatments and experiences, in images ready for your social media and website.",
+"Drone":"Drone","Vues aériennes":"Aerial views","Votre cadre vu du ciel : la mer, les collines, la piscine au coucher du soleil.":"Your setting from the sky: the sea, the hills, the pool at sunset.",
+"Échange":"Brief","Vos envies et ce que vous voulez mettre en avant.":"Your wishes and what you want to highlight.","Tournage":"Shoot","Nous vivons l'expérience à deux et la filmons.":"We live the experience as a couple and film it.","Vidéos et photos montées, livrées sous 7 jours.":"Edited videos and photos, delivered within 7 days.","Diffusion":"Publishing","Sur vos réseaux, votre site et vos publicités, selon les droits convenus.":"On your social media, website and ads, according to the agreed rights.",
+"Plage au coucher du soleil":"Beach at sunset","Bras levés face au lagon":"Arms raised to the lagoon",
+"Envoyer sur Instagram":"Send on Instagram","Votre message est copié, puis la conversation Instagram @typhlou s'ouvre : il ne reste qu'à le coller.":"Your message is copied, then the @typhlou Instagram chat opens: just paste it.",
+"Bonjour Typhanie et William,":"Hello Typhanie and William,","Établissement :":"Venue:","Message copié. Collez-le dans la conversation qui s'ouvre.":"Message copied. Paste it into the chat that opens.","Ouvrez la conversation et écrivez-nous directement.":"Open the chat and write to us directly.",
+"Spa":"Spa","Terrasse":"Terrace","Chambre":"Room","Villa":"Villa","Patrimoine":"Heritage","Salle de bain":"Bathroom","Art de vivre":"Art of living","Lieu":"Place"
+};
+const nk=s=>s.replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+const T=s=>EN&&s!=null&&DICT[nk(String(s))]||s,LT=o=>EN&&o.en||T(o.fr);
+if(EN){document.documentElement.lang='en';document.title="Typhanie & William · UGC travel content creators · Côte d'Azur";
+ const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,textarea')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+ ns.forEach(n=>{const k=nk(n.textContent);if(k&&DICT[k]){const m=n.textContent.match(/^(\s*)[\s\S]*?(\s*)$/);n.textContent=m[1]+DICT[k]+m[2]}});
+ document.querySelectorAll('[aria-label],[alt],[data-t],[placeholder]').forEach(e=>{['aria-label','alt','data-t','placeholder'].forEach(a=>{const v=e.getAttribute(a);if(v&&DICT[nk(v)])e.setAttribute(a,DICT[nk(v)])})});
+ const mp=document.querySelector('#s8 p.t');if(mp)mp.innerHTML='My first travel collaboration, on my own: a <b>women-only</b> group trip to the local island of Dhiffushi, which I <b>co-organised</b> with Frenchies in the Maldives. I brought the <b>9 travellers</b> together through my community, then accompanied them from start to finish. <i style="color:#e3cf9f">— Typhanie</i>';
+}
+document.querySelectorAll('#lang [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+$('lang').onclick=e=>{const b=e.target.closest('[data-l]');const nl=b?b.dataset.l:(EN?'fr':'en');if(nl===LANG)return;try{localStorage.setItem('tw-lang',nl);sessionStorage.setItem('tw-slide',String(Math.max(0,[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('cur')))))}catch(x){}const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.toString())};
+
 const REELS=[
  {c:'hotels',fr:'Bienvenue à l\'Ermitage hôtel & spa',en:'Welcome to Ermitage hotel & spa',p:'Mandelieu-la-Napoule',v:'media/ermitage.mp4',i:'media/ermitage.jpg',pos:'50% 50%'},
  {c:'hotels',fr:'Villa au bord des rizières',en:'Villa on the edge of the rice fields',p:'Bali',v:'media/bali-villa-rizieres.mp4',i:'media/bali-villa-rizieres.jpg',pos:'50% 50%'},
@@ -885,19 +962,19 @@ const onLeave=k=>{S[k].querySelectorAll('video').forEach(v=>v.pause());if(k===7)
 
 // ---------- 1 · accueil ----------
 const H=[['media/allee-palmiers.jpg','50% 78%','50% 88%','Séjour à deux'],['media/villa-riziere-couple.jpg','55% 72%','62% 78%','Villa privée · Bali'],['media/jacuzzi-montagne.jpg','45% 62%','40% 70%','Spa & jacuzzi · Pure Montagne']];
-$('bg').innerHTML=H.map((h,i)=>`<figure class="${i?'':'on'}"><img src="${h[0]}" alt="" style="--pd:${h[1]};--pm:${h[2]}"><figcaption>${h[3]}</figcaption></figure>`).join('');
+$('bg').innerHTML=H.map((h,i)=>`<figure class="${i?'':'on'}"><img src="${h[0]}" alt="" style="--pd:${h[1]};--pm:${h[2]}"><figcaption>${T(h[3])}</figcaption></figure>`).join('');
 let st=0,stT;const B=[...$('bars').children],F=[...$('bg').children];
 const startStories=()=>{if(DESK.matches)return;clearTimeout(stT);const show=n=>{st=n;F.forEach((f,i)=>f.classList.toggle('on',i===n));B.forEach((b,i)=>{b.className=i<n?'done':'';});void B[n].offsetWidth;B[n].className='run';stT=setTimeout(()=>show((n+1)%3),5000)};show(st)};
 $('bg').onclick=()=>{if(DESK.matches)return;clearTimeout(stT);st=(st+1)%3;startStories()};
 startStories();
 // ---------- 2 · chiffres ----------
-const MQ=['Côte d\'Azur','Maldives','Bali','Marrakech','New York','Monaco','Séville','Monténégro','Èze','Los Angeles'];$('mq').innerHTML=[...MQ,...MQ].map(t=>`<span>${t}</span><b>✦</b>`).join('');
+const MQ=['Côte d\'Azur','Maldives','Bali','Marrakech','New York','Monaco','Séville','Monténégro','Èze','Los Angeles'];$('mq').innerHTML=[...MQ,...MQ].map(t=>`<span>${T(t)}</span><b>✦</b>`).join('');
 // ---------- 3 · son ----------
 $('snd').onclick=()=>{const v=$('snd').previousElementSibling;v.muted=!v.muted;$('snd').textContent=v.muted?'🔇':'🔊'};
 // ---------- 4 · vidéos ----------
 const VC=[['all','Toutes'],['hotels','Hôtels'],['restaurants','Restaurants'],['cote','Côte d\'Azur'],['maldives','Maldives'],['tourisme','Voyages'],['activites','Expériences']];
-$('vchips').innerHTML=VC.map((c,i)=>`<button data-c="${c[0]}" aria-pressed="${i===0}">${c[1]}</button>`).join('');
-$('vstrip').innerHTML=REELS.map((r,i)=>`<button class="reel" data-i="${i}" data-c="${r.c}"><img src="${r.i}" alt="" loading="lazy"><span class="pl">▶</span><span class="t"><small>${r.p}</small><b>${r.fr}</b></span></button>`).join('');
+$('vchips').innerHTML=VC.map((c,i)=>`<button data-c="${c[0]}" aria-pressed="${i===0}">${T(c[1])}</button>`).join('');
+$('vstrip').innerHTML=REELS.map((r,i)=>`<button class="reel" data-i="${i}" data-c="${r.c}"><img src="${r.i}" alt="" loading="lazy"><span class="pl">▶</span><span class="t"><small>${T(r.p)}</small><b>${LT(r)}</b></span></button>`).join('');
 let VL=REELS;
 $('vchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;$('vchips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  VL=c==='all'?REELS:REELS.filter(r=>r.c===c);$('vstrip').querySelectorAll('.reel').forEach(r=>r.classList.toggle('hide',c!=='all'&&r.dataset.c!==c));$('vstrip').scrollTo({left:0,behavior:'smooth'})};
@@ -906,19 +983,19 @@ $('vstrip').onclick=e=>{const r=e.target.closest('.reel');if(r){const it=REELS[r
 const OFF=[['Vidéo','UGC verticale','De 15 à 45 secondes pour Reels, TikTok et publicités, filmées du point de vue d\'un couple de clients.','<video src="media/cavendish.mp4" poster="media/cavendish.jpg" muted loop playsinline autoplay preload="none"></video>'],
  ['Photo','Lifestyle & ambiance','Chambres, plats, soins de spa et expériences, en images prêtes pour vos réseaux et votre site.','<img src="media/hd/bain-fleurs.jpg" alt="" style="object-position:50% 35%">'],
  ['Drone','Vues aériennes','Votre cadre vu du ciel : la mer, les collines, la piscine au coucher du soleil.','<img src="media/hd/maldives-drone.jpg" alt="">']];
-$('offers').innerHTML=OFF.map((o,i)=>`<div class="offer" data-a style="--d:${i+2}"><div class="m">${o[3]}<span class="num">${['I','II','III'][i]}</span></div><p class="k">${o[0]}</p><h3>${o[1]}</h3><p class="d">${o[2]}</p></div>`).join('');
+$('offers').innerHTML=OFF.map((o,i)=>`<div class="offer" data-a style="--d:${i+2}"><div class="m">${o[3]}<span class="num">${['I','II','III'][i]}</span></div><p class="k">${T(o[0])}</p><h3>${T(o[1])}</h3><p class="d">${T(o[2])}</p></div>`).join('');
 $('offers').addEventListener('scroll',()=>{const o=$('offers'),w=o.firstElementChild.offsetWidth+14,k=Math.round(o.scrollLeft/w);$('odots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
 // ---------- 6 · méthode ----------
 const STP=[['Échange','Vos envies et ce que vous voulez mettre en avant.'],['Tournage','Nous vivons l\'expérience à deux et la filmons.'],['Livraison','Vidéos et photos montées, livrées sous 7 jours.'],['Diffusion','Sur vos réseaux, votre site et vos publicités, selon les droits convenus.']];
-$('steps').innerHTML=STP.map((s,i)=>`<li data-a style="--d:${i+3}"><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
+$('steps').innerHTML=STP.map((s,i)=>`<li data-a style="--d:${i+3}"><b>${T(s[0])}</b><span>${T(s[1])}</span></li>`).join('');
 // ---------- 7 · photos ----------
-$('film').innerHTML=SEL.map((p,k)=>`<figure data-i="${k}"><div class="ph"><img src="${p.i}" alt="" loading="lazy" style="object-position:${p.pos}"></div><figcaption><i>${String(k+1).padStart(2,'0')}</i><div><b>${p.fr}</b><small>${p.k} · ${p.p}</small></div></figcaption></figure>`).join('');
+$('film').innerHTML=SEL.map((p,k)=>`<figure data-i="${k}"><div class="ph"><img src="${p.i}" alt="" loading="lazy" style="object-position:${p.pos}"></div><figcaption><i>${String(k+1).padStart(2,'0')}</i><div><b>${LT(p)}</b><small>${EN?KEN[p.k]||p.k:p.k} · ${T(p.p)}</small></div></figcaption></figure>`).join('');
 let drag=false;$('film').onclick=e=>{const f=e.target.closest('figure');if(f&&!drag)openLb(+f.dataset.i,SEL,'p')};
 {const f=$('film');let sx=0,sl=0,down=false;f.addEventListener('mousedown',e=>{down=true;drag=false;sx=e.clientX;sl=f.scrollLeft;f.style.scrollSnapType='none'});addEventListener('mousemove',e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>5)drag=true;f.scrollLeft=sl-d});addEventListener('mouseup',()=>{if(!down)return;down=false;f.style.scrollSnapType='';setTimeout(()=>drag=false,50)})}
 const step=d=>{const f=$('film');f.scrollBy({left:d*(f.querySelector('figure').offsetWidth+24),behavior:'smooth'})};$('fp').onclick=()=>step(-1);$('fn').onclick=()=>step(1);
 // galerie
 const GC=[['all','Tout'],['hotels','Hôtels & spas'],['lifestyle','Lifestyle'],['tourisme','Tourisme'],['cote','Côte d\'Azur']];
-$('gchips').innerHTML=GC.map((c,i)=>`<button data-c="${c[0]}" aria-pressed="${i===0}">${c[1]}</button>`).join('');
+$('gchips').innerHTML=GC.map((c,i)=>`<button data-c="${c[0]}" aria-pressed="${i===0}">${T(c[1])}</button>`).join('');
 let GL=GAL;const gshow=c=>{GL=c==='all'?GAL:GAL.filter(p=>p.c===c);$('grid').innerHTML=GL.map((p,i)=>`<button data-i="${i}"><img src="${p.i}" alt="" loading="lazy"></button>`).join('');$('gchips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))};
 $('gchips').onclick=e=>{const b=e.target.closest('button');if(b){gshow(b.dataset.c);document.querySelector('.gbody').scrollTop=0}};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i,GL,'p')};
@@ -926,37 +1003,37 @@ $('galo').onclick=()=>{gshow('all');$('gal').classList.add('on')};const closeGal
 // ---------- 8 · carte ----------
 const HM=WP.cote,arc=(a,b)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);return `M${a[0]} ${a[1]}Q${mx+dy*.22} ${my-dx*.22-L*.18} ${b[0]} ${b[1]}`};
 $('warcs').innerHTML=DEST.filter(d=>d.k!=='cote').map(d=>`<path data-k="${d.k}" d="${arc(HM,WP[d.k])}"/>`).join('');
-$('wpts').innerHTML=DEST.map((d,k)=>{const [x,y]=WP[d.k];const up=['maroc','crete','espagne'].includes(d.k);return `<g class="wp ${d.k==='cote'?'home':''}" data-k="${k}" transform="translate(${x} ${y})"><circle class="hit" r="11"/><circle class="r" r="6"/><circle class="d" r="3.2"/><text y="${up?15:-9}" text-anchor="middle">${d.n}</text></g>`}).join('');
-$('wlist').innerHTML=DEST.map((d,k)=>`<button data-k="${k}" aria-pressed="false">${d.n}</button>`).join('');
+$('wpts').innerHTML=DEST.map((d,k)=>{const [x,y]=WP[d.k];const up=['maroc','crete','espagne'].includes(d.k);return `<g class="wp ${d.k==='cote'?'home':''}" data-k="${k}" transform="translate(${x} ${y})"><circle class="hit" r="11"/><circle class="r" r="6"/><circle class="d" r="3.2"/><text y="${up?15:-9}" text-anchor="middle">${T(d.n)}</text></g>`}).join('');
+$('wlist').innerHTML=DEST.map((d,k)=>`<button data-k="${k}" aria-pressed="false">${T(d.n)}</button>`).join('');
 let wcur=-1,wtm;
 const wshow=k=>{if(k===wcur)return;wcur=k;const d=DEST[k],card=$('wcard');
  document.querySelectorAll('.wp').forEach(g=>g.classList.toggle('on',+g.dataset.k===k));document.querySelectorAll('#warcs path').forEach(p=>p.classList.toggle('on',p.dataset.k===d.k));
  $('wlist').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));const lb=$('wlist').querySelector(`[data-k="${k}"]`);if(!DESK.matches)$('wlist').scrollTo({left:lb.offsetLeft-40,behavior:'smooth'});
  const ims=card.querySelectorAll('.wph img'),nx=[...ims].find(x=>!x.classList.contains('on'))||ims[0],old=[...ims].find(x=>x.classList.contains('on'));
  nx.style.objectPosition=d.pos;nx.onload=()=>requestAnimationFrame(()=>{nx.classList.add('on');old&&old.classList.remove('on')});nx.src=d.i;if(nx.complete)nx.onload();
- card.classList.add('sw');setTimeout(()=>{$('wc-c').textContent=d.c[0];$('wc-n').textContent=d.n;$('wc-l').textContent=d.l[0];card.classList.remove('sw')},350)};
+ card.classList.add('sw');setTimeout(()=>{$('wc-c').textContent=d.c[LI];$('wc-n').textContent=T(d.n);$('wc-l').textContent=d.l[LI];card.classList.remove('sw')},350)};
 const startMap=()=>{if(wcur<0)wshow(0);clearInterval(wtm);if(!reduce)wtm=setInterval(()=>wshow((wcur+1)%DEST.length),4200)};
 const pickW=k=>{clearInterval(wtm);wshow(k)};
 $('wpts').onclick=e=>{const g=e.target.closest('.wp');if(g)pickW(+g.dataset.k)};$('wpts').onmouseover=e=>{const g=e.target.closest('.wp');if(g)pickW(+g.dataset.k)};
 $('wlist').onclick=e=>{const b=e.target.closest('button');if(b)pickW(+b.dataset.k)};
 $('wcard').onclick=()=>{const d=DEST[wcur];if(d.k==='maldives')return go(8,true);if(d.P.length)openLb(0,d.P,'p');else if(d.V.length)openLb(0,d.V,'v')};$('wcard').style.cursor='pointer';
 // ---------- 9 · Maldives ----------
-const MV=REELS.filter(r=>r.c==='maldives'),MP=[...POL,{fr:'Plage au coucher du soleil',p:'Maldives',i:'media/maldives-plage-coucher.jpg'},{fr:'Bras levés face au lagon',p:'Maldives',i:'media/maldives-bras-leves.jpg'}];
+const MV=REELS.filter(r=>r.c==='maldives'),MP=[...POL,{fr:'Plage au coucher du soleil',en:'Beach at sunset',p:'Maldives',i:'media/maldives-plage-coucher.jpg'},{fr:'Bras levés face au lagon',en:'Arms raised to the lagoon',p:'Maldives',i:'media/maldives-bras-leves.jpg'}];
 $('mv').onclick=()=>openLb(0,MV,'v');$('mp').onclick=()=>openLb(0,MP,'p');$('coll').onclick=()=>openLb(0,MP,'p');
 // ---------- 11 · contact (carte postale) ----------
 {const im=(s,p)=>{const n=new Image();n.src=s;n.alt='';n.style.objectPosition=p;return n};$('pcfront').prepend(im('media/baie-couple.jpg','50% 60%'));$('stampimg').prepend(im('media/villa-ephrussi.jpg','50% 35%'));
-$('acts').innerHTML='<button class="btn main" type="submit">Envoyer sur Instagram</button>';
-$('note').textContent='Votre message est copié, puis la conversation Instagram @typhlou s\'ouvre : il ne reste qu\'à le coller.';
-$('f').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();const body=['Bonjour Typhanie et William,','',v('c-msg'),'','Établissement : '+v('c-lieu')+' ('+v('c-type')+')','',v('c-nom')].join('\n');
+$('acts').innerHTML='<button class="btn main" type="submit">'+T('Envoyer sur Instagram')+'</button>';
+$('note').textContent=T('Votre message est copié, puis la conversation Instagram @typhlou s\'ouvre : il ne reste qu\'à le coller.');
+$('f').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();const body=[T('Bonjour Typhanie et William,'),'',v('c-msg'),'',T('Établissement :')+' '+v('c-lieu')+' ('+v('c-type')+')','',v('c-nom')].join('\n');
  let ok=false;try{await navigator.clipboard.writeText(body);ok=true}catch(x){}
- $('out').textContent=ok?'Message copié. Collez-le dans la conversation qui s\'ouvre.':'Ouvrez la conversation et écrivez-nous directement.';window.open('https://ig.me/m/typhlou','_blank','noopener')});
+ $('out').textContent=T(ok?'Message copié. Collez-le dans la conversation qui s\'ouvre.':'Ouvrez la conversation et écrivez-nous directement.');window.open('https://ig.me/m/typhlou','_blank','noopener')});
 // la carte s'ajuste à la hauteur de l'écran
 const fit=()=>{const f=$('cfit'),box=f.parentElement;f.style.transform='none';const H=box.clientHeight,h=f.scrollHeight,s=Math.min(1,H/h);f.style.transform=`translateY(${-h*s/2}px) scale(${s})`};
 addEventListener('resize',fit);document.fonts?.ready.then(fit);setTimeout(fit,300);fit();}
 // ---------- visionneuse ----------
 let L=[],li=0,lk='p';
 const showLb=()=>{const it=L[li],s=$('lbs');s.innerHTML='';if(lk==='v'&&it.v){const v=document.createElement('video');v.src=it.v;v.poster=it.i;v.controls=true;v.autoplay=true;v.playsInline=true;s.append(v)}else{const im=new Image();im.src=it.i;s.append(im)}
- const c=document.createElement('div');c.className='c';c.innerHTML=`${it.fr}<small>${it.p||''}</small>`;s.append(c)};
+ const c=document.createElement('div');c.className='c';c.innerHTML=`${LT(it)}<small>${T(it.p||'')}</small>`;s.append(c)};
 const openLb=(i,arr,k)=>{L=arr;li=Math.max(0,i);lk=k;showLb();$('lb').classList.add('on')};
 const closeLb=()=>{$('lb').classList.remove('on');$('lbs').querySelector('video')?.pause()};
 $('lbx').onclick=closeLb;$('lbn').onclick=()=>{li=(li+1)%L.length;showLb()};$('lbp').onclick=()=>{li=(li-1+L.length)%L.length;showLb()};
@@ -964,6 +1041,7 @@ $('lb').onclick=e=>{if(e.target.id==='lb'||e.target.id==='lbs')closeLb()};
 addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='ArrowRight')$('lbn').click();if(e.key==='ArrowLeft')$('lbp').click()});
 {let sx=0;$('lb').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)(d<0?$('lbn'):$('lbp')).click()},{passive:true})}
 setUI(0);
+{let k=null;try{k=sessionStorage.getItem('tw-slide');sessionStorage.removeItem('tw-slide')}catch(e){}if(k&&+k>0)go(+k,true)}
 </script>
 </body>
 </html>
