@@ -540,12 +540,22 @@ header .hr{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px)}
 .lang button.on{opacity:1;color:var(--gold)}
 .lang i{width:1px;height:11px;background:currentColor;opacity:.35}
 @media(max-width:899px){.lang button{font-size:11px;letter-spacing:.14em;padding:10px 0}header .hr{gap:14px}}
+
+/* drapeaux */
+.lang{gap:10px}
+.lang button{width:22px;height:22px;padding:0;border-radius:50%;opacity:.45;filter:saturate(.6);box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:opacity .3s,filter .3s,box-shadow .3s,transform .3s}
+.lang button svg{display:block;width:100%;height:100%;border-radius:50%}
+.lang button:hover{opacity:.85;transform:scale(1.08)}
+.lang button.on{opacity:1;filter:none;box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,169,110,.18)}
+body.lt .lang button{box-shadow:0 0 0 1px rgba(14,26,43,.25)}
+body.lt .lang button.on{box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,169,110,.18)}
+@media(max-width:899px){.lang button{width:21px;height:21px;padding:0}.lang{gap:9px}}
 </style>
 </head>
 <body class="s0">
 <header>
   <button class="logo" data-go="0">Typhanie <i>&amp;</i> William</button>
-  <div class="hr"><div class="lang" id="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><i></i><button type="button" data-l="en">EN</button></div><button class="mbtn" id="mbtn" aria-label="Menu"><span>Menu</span><b></b></button></div>
+  <div class="hr"><div class="lang" id="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-label="Français" title="Français"><svg viewBox="0 0 20 20" aria-hidden="true"><clipPath id="fc"><circle cx="10" cy="10" r="10"/></clipPath><g clip-path="url(#fc)"><rect width="7" height="20" fill="#2a4a9a"/><rect x="6.6" width="6.8" height="20" fill="#fff"/><rect x="13.3" width="7" height="20" fill="#d33a3a"/></g></svg></button><button type="button" data-l="en" aria-label="English" title="English"><svg viewBox="0 0 20 20" aria-hidden="true"><clipPath id="uc"><circle cx="10" cy="10" r="10"/></clipPath><g clip-path="url(#uc)"><rect width="20" height="20" fill="#24407f"/><path d="M0 0L20 20M20 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L20 20M20 0L0 20" stroke="#cf2b37" stroke-width="1.4"/><path d="M10 0V20M0 10H20" stroke="#fff" stroke-width="6"/><path d="M10 0V20M0 10H20" stroke="#cf2b37" stroke-width="3.2"/></g></svg></button></div><button class="mbtn" id="mbtn" aria-label="Menu"><span>Menu</span><b></b></button></div>
 </header>
 <nav id="menu" aria-label="Sommaire"><div id="mlist"></div><div class="mfoot"><span>Instagram <a href="https://www.instagram.com/typhlou/" target="_blank" rel="noopener">@typhlou</a> · Côte d'Azur, France</span><a class="ig" href="https://ig.me/m/typhlou" target="_blank" rel="noopener">Écrire sur Instagram</a></div></nav>
 <div class="count" aria-hidden="true"><span class="n"><span id="cn">01</span></span><i></i><em id="ct">Accueil</em></div>
