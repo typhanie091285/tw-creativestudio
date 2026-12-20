@@ -87,18 +87,49 @@ body.s0 .count{opacity:0}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 body:not(.s0) .hint{opacity:0}
 /* menu plein écran */
-#menu{position:fixed;inset:0;z-index:15;background:var(--night);color:var(--sand);display:flex;flex-direction:column;justify-content:center;padding:var(--top) max(8vw,26px) 40px;clip-path:circle(0 at calc(100% - 50px) 40px);transition:clip-path .9s var(--ease)}
-body.menu #menu{clip-path:circle(150% at calc(100% - 50px) 40px)}
-body.menu header{color:var(--sand)}
-#menu ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-#menu li{overflow:hidden}
-#menu button{display:flex;align-items:baseline;gap:16px;background:none;border:0;padding:4px 0;cursor:pointer;font:400 clamp(30px,6.4vh,52px)/1.08 "Cormorant Garamond",serif;color:var(--sand);transform:translateY(110%);transition:transform .9s var(--ease),color .3s}
-#menu button small{font:italic 500 14px "Cormorant Garamond";color:var(--gold);min-width:22px}
-#menu button:hover,#menu button.cur{color:var(--peach)}
-body.menu #menu button{transform:none;transition-delay:calc(var(--d) * 50ms + 250ms)}
-#menu .mfoot{margin-top:4vh;font-size:13px;color:#aeb7c4;opacity:0;transition:opacity .6s .7s}
-body.menu #menu .mfoot{opacity:1}
-#menu .mfoot a{color:var(--peach)}
+#menu{position:fixed;inset:0;z-index:15;background:radial-gradient(70% 60% at 85% 20%,rgba(201,169,110,.10),transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(30,111,143,.16),transparent 60%),var(--night);color:var(--sand);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(30px,6vw,110px);align-items:center;padding:calc(var(--top) + 2vh) max(5vw,18px) calc(30px + env(safe-area-inset-bottom));clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease);visibility:hidden}
+body.menu #menu{clip-path:inset(0 0 0 0);visibility:visible}
+body.closing #menu{visibility:visible}
+#menu .mk{font:500 11px "Jost";letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 2.2vh 2px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s var(--ease)}
+#menu ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,3vw,48px)}
+#menu li{overflow:hidden;border-top:1px solid rgba(201,169,110,.16)}
+#menu li:nth-child(-n+2){border-top:0}
+#menu button{position:relative;display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;background:none;border:0;padding:clamp(8px,1.5vh,15px) 0;cursor:pointer;font:400 clamp(24px,3.6vh,36px)/1.1 "Cormorant Garamond",serif;color:var(--sand);opacity:0;transform:translateY(100%);transition:transform 1s var(--ease),opacity .7s,color .4s}
+#menu button small{font:italic 500 13px "Cormorant Garamond";color:var(--gold);min-width:20px;transition:transform .5s var(--ease)}
+#menu button span{position:relative;transition:transform .6s var(--ease)}
+#menu button span::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:linear-gradient(90deg,#e3cf9f,#c9a96e);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+#menu ol:hover button{color:rgba(232,226,212,.45)}
+#menu ol:hover button:hover,#menu button:focus-visible{color:var(--peach)}
+#menu button:hover span{transform:translateX(8px)}
+#menu button:hover span::after{transform:scaleX(1);transform-origin:left}
+#menu button.cur{color:var(--peach)}
+#menu button.cur small::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:middle}
+body.menu #menu button{opacity:1;transform:none;transition-delay:calc(var(--d) * 45ms + 350ms),calc(var(--d) * 45ms + 350ms),0s}
+body.menu #menu .mk{opacity:1;transform:none;transition-delay:.3s}
+#menu .mfoot{grid-column:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:3.5vh;font-size:13px;color:#aeb7c4;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s var(--ease)}
+body.menu #menu .mfoot{opacity:1;transform:none;transition-delay:.85s}
+#menu .mfoot a{color:var(--peach);text-decoration:none;border-bottom:1px solid rgba(227,207,159,.4)}
+#menu .mfoot .ig{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;border:1px solid rgba(201,169,110,.6);color:#ecd7a4;font:500 12px "Jost";letter-spacing:.16em;text-transform:uppercase;transition:background .4s,color .4s}
+#menu .mfoot .ig:hover{background:var(--gold);color:var(--night)}
+#menu .mprev{position:relative;align-self:center;height:min(68vh,640px);border-radius:14px;overflow:hidden;opacity:0;transform:scale(.94) translateY(20px);transition:opacity .9s .45s,transform 1.2s .45s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+body.menu #menu .mprev{opacity:1;transform:none}
+#menu .mprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.6s var(--ease)}
+#menu .mprev img.on{opacity:1;transform:scale(1)}
+#menu .mprev::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,16,28,.75));pointer-events:none}
+#menu .mprev::before{content:"";position:absolute;inset:12px;border:1px solid rgba(236,215,164,.35);border-radius:8px;z-index:2;pointer-events:none}
+#menu .mcap{position:absolute;left:30px;right:30px;bottom:26px;z-index:3;display:flex;align-items:baseline;gap:14px;color:#fff}
+#menu .mcap small{font:italic 500 15px "Cormorant Garamond";color:#ecd7a4}
+#menu .mcap b{font:400 clamp(30px,3.4vw,46px)/1 "Pinyon Script",cursive;font-weight:400;color:#f3e6c4}
+body.menu .count,body.menu .hint{opacity:0!important}
+@media(max-width:899px){
+ #menu{grid-template-columns:1fr;align-items:start;align-content:start;padding-top:calc(var(--top) + 18px);overflow-y:auto}
+ #menu .mprev{display:none}
+ #menu ol{grid-template-columns:1fr}
+ #menu li:nth-child(2){border-top:1px solid rgba(201,169,110,.16)}
+ #menu button{font-size:clamp(22px,6.4vw,27px);padding:clamp(7px,1.25vh,11px) 0}
+ #menu .mfoot{margin-top:22px}
+}
+@media(prefers-reduced-motion:reduce){#menu,#menu *{transition-duration:.01s!important;transition-delay:0s!important}}
 
 /* ===== 1 · Accueil ===== */
 #s0 .bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px}
@@ -474,7 +505,7 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
   <button class="logo" data-go="0">Typhanie <i>&amp;</i> William</button>
   <button class="mbtn" id="mbtn" aria-label="Menu"><span>Menu</span><b></b></button>
 </header>
-<nav id="menu" aria-label="Sommaire"><ol id="mlist"></ol><p class="mfoot">Instagram <a href="https://www.instagram.com/typhlou/">@typhlou</a> · Côte d'Azur, France</p></nav>
+<nav id="menu" aria-label="Sommaire"><div class="mcol"><p class="mk">Sommaire</p><ol id="mlist"></ol><div class="mfoot"><a class="ig" href="https://ig.me/m/typhlou" target="_blank" rel="noopener">Écrire sur Instagram</a><span>Instagram <a href="https://www.instagram.com/typhlou/" target="_blank" rel="noopener">@typhlou</a> · Côte d'Azur, France</span></div></div><div class="mprev" id="mprev" aria-hidden="true"><div class="mcap"><small id="mcn">01</small><b id="mct">Accueil</b></div></div></nav>
 <div class="count" aria-hidden="true"><span class="n"><span id="cn">01</span></span><i></i><em id="ct">Accueil</em></div>
 <div class="hint" aria-hidden="true"><i></i>Swipez</div>
 
@@ -781,12 +812,20 @@ let tx=0,ty=0,tt=0;
 addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;tt=Date.now()},{passive:true});
 addEventListener('touchmove',e=>{if(!overlay()&&!e.target.closest('.gbody'))e.preventDefault()},{passive:false});
 addEventListener('touchend',e=>{if(overlay())return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.2)go(cur+(dy<0?1:-1))},{passive:true});
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeGal();document.body.classList.remove('menu');return}if(overlay()||e.target.matches('input,textarea,select'))return;
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeGal();if(document.body.classList.contains('menu'))mClose();return}if(overlay()||e.target.matches('input,textarea,select'))return;
  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){document.body.classList.remove('menu');go(+g.dataset.go,true)}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(document.body.classList.contains('menu'))mClose();go(+g.dataset.go,true)}});
 // menu
-$('mlist').innerHTML=S.map((s,i)=>`<li><button data-go="${i}" style="--d:${i}"><small>${String(i+1).padStart(2,'0')}</small>${s.dataset.t}</button></li>`).join('');
-$('mbtn').onclick=()=>document.body.classList.toggle('menu');
+const MIMG=['media/allee-palmiers.jpg','media/hd/monaco-fontvieille.jpg','media/hd/chambre-golden-hour.jpg','media/hd/bali-villa-piscine.jpg','media/hd/lit-baldaquin.jpg','media/jacuzzi-montagne.jpg','media/hd/kotor-chambre.jpg','media/hd/kelingking.jpg','media/hd/maldives-drone.jpg','media/villa-riziere-couple.jpg','media/baie-couple.jpg'];
+$('mlist').innerHTML=S.map((s,i)=>`<li><button data-go="${i}" data-i="${i}" style="--d:${i}"><small>${String(i+1).padStart(2,'0')}</small><span>${s.dataset.t}</span></button></li>`).join('');
+const mprev=$('mprev');let mloaded=false,mcurI=-1;
+const mShow=i=>{if(i===mcurI)return;mcurI=i;mprev.querySelectorAll('img').forEach((im,k)=>im.classList.toggle('on',k===i));$('mcn').textContent=String(i+1).padStart(2,'0');$('mct').textContent=S[i].dataset.t};
+const mOpen=()=>{if(!mloaded){mloaded=true;mprev.insertAdjacentHTML('afterbegin',MIMG.map(u=>`<img src="${u}" alt="" loading="eager" decoding="async">`).join(''))}
+ const c=[...S].findIndex(x=>x.classList.contains('cur'));document.querySelectorAll('#mlist button').forEach((b,k)=>b.classList.toggle('cur',k===c));mcurI=-1;mShow(Math.max(c,0));document.body.classList.add('menu')};
+const mClose=()=>{document.body.classList.remove('menu');document.body.classList.add('closing');setTimeout(()=>document.body.classList.remove('closing'),1000)};
+$('mlist').addEventListener('pointerover',e=>{const b=e.target.closest('button[data-i]');if(b)mShow(+b.dataset.i)});
+$('mlist').addEventListener('focusin',e=>{const b=e.target.closest('button[data-i]');if(b)mShow(+b.dataset.i)});
+$('mbtn').onclick=()=>document.body.classList.contains('menu')?mClose():mOpen();
 const onEnter=k=>{const v=S[k].querySelector('.phone video');if(v){v.preload='auto';v.play().catch(()=>{})}if(k===7)startMap();if(k===0)startStories()};
 const onLeave=k=>{S[k].querySelectorAll('video').forEach(v=>v.pause());if(k===7)clearInterval(wtm);if(k===0)clearTimeout(stT)};
 
