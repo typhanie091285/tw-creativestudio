@@ -514,6 +514,37 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
  #s0 .kick{font-size:10.5px;letter-spacing:.2em}
 }
 @media(max-width:899px) and (max-height:700px){#s0 .bg{top:-12%;height:64%}#s0 .bg figcaption{top:calc(12vh + var(--top) + 14px)}#s0 .veil{background:linear-gradient(180deg,rgba(14,26,43,.5),rgba(14,26,43,0) 20%,rgba(14,26,43,0) 40%,var(--night) 52%)}}
+
+/* à propos étoffé */
+#s9 .inner{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:clamp(40px,6vw,100px)!important}
+#s9 .apic{position:relative;height:min(68vh,640px);margin-right:40px}
+#s9 .apic figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(14,26,43,.55)}
+#s9 .apic img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+#s9 .apic figcaption small{display:block;margin-top:8px;font:500 10.5px "Jost";letter-spacing:.2em;text-transform:uppercase}
+#s9 .apic figure::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.55);border-radius:8px;z-index:1}
+#s9 .apic figcaption{position:absolute;left:26px;top:24px;z-index:2;font:400 30px/1 "Pinyon Script",cursive;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+#s9 .apic .pass{position:absolute;right:-70px;bottom:-34px;width:440px;transform:rotate(-3deg) scale(.74);transform-origin:100% 100%;z-index:2}
+#s9 h2{font-size:clamp(34px,3.3vw,50px)!important}
+#s9 p.t{margin-top:14px}
+#s9 .who{margin-top:12px;font-size:16.5px;color:var(--ink);font-weight:500;max-width:32em}
+#s9 .afacts{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(138,109,63,.25);display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#s9 .afacts b{display:block;font:500 30px/1 "Cormorant Garamond",serif;color:var(--ink)}
+#s9 .afacts span{display:block;margin-top:6px;font-size:13px;color:var(--mute);line-height:1.4}
+#s9 .sign{margin-top:18px!important;font-size:24px!important}
+@media(min-width:900px) and (max-height:820px){#s9 p.t{display:none}}
+@media(max-width:899px){
+ #s9 .inner{grid-template-columns:1fr!important;gap:14px!important;align-content:center}
+ #s9 .apic{height:24vh;margin:0}
+ #s9 .apic img{object-position:50% 52%}
+ #s9 .apic figcaption{font-size:24px;left:20px;top:18px}
+ #s9 .apic .pass{display:none}
+ #s9 p.t{display:none}
+ #s9 .who{font-size:14px;margin-top:8px}
+ #s9 .afacts{margin-top:12px;padding-top:12px;gap:10px}
+ #s9 .afacts b{font-size:22px}#s9 .afacts span{font-size:11.5px}
+ #s9 .sign{font-size:18px!important;margin-top:10px!important}
+}
+@media(max-width:899px) and (max-height:720px){#s9 .apic{height:18vh}#s9 .sign{display:none}}
 </style>
 </head>
 <body class="s0">
@@ -597,9 +628,9 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
 <!-- 7 Photos -->
 <section class="slide light" id="s6" data-t="Photos">
   <div class="inner">
-    <div class="shead"><div><p class="eyebrow" data-a style="--d:0;color:var(--rose)">Portfolio photo</p><h2 style="margin-top:6px"><span class="mask" style="--d:1"><span>Le lieu, <em class="s">toujours</em> en premier</span></span></h2></div><p class="sp" data-a style="--d:2">Douze images choisies pour ce qu'elles donnent envie de vivre : la lumière, la matière, l'instant.</p></div>
+    <div class="shead"><div><p class="eyebrow" data-a style="--d:0;color:var(--rose)">Portfolio photo</p><h2 style="margin-top:6px"><span class="mask" style="--d:1"><span>Le lieu, <em class="s">toujours</em> en premier</span></span></h2></div><p class="sp" data-a style="--d:2">Treize images choisies pour ce qu'elles donnent envie de vivre : la lumière, la matière, l'instant.</p></div>
     <div class="film" id="film" data-a="left" style="--d:2"></div>
-    <div class="sfoot" data-a="fade" style="--d:3"><button class="btn ghost" id="galo">Voir toute la galerie · 44 photos</button><div class="arrows"><button id="fp" aria-label="Précédente">←</button><button id="fn" aria-label="Suivante">→</button></div></div>
+    <div class="sfoot" data-a="fade" style="--d:3"><button class="btn ghost" id="galo">Voir toute la galerie · 45 photos</button><div class="arrows"><button id="fp" aria-label="Précédente">←</button><button id="fn" aria-label="Suivante">→</button></div></div>
   </div>
 </section>
 
@@ -636,19 +667,24 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
 <!-- 10 À propos -->
 <section class="slide light" id="s9" data-t="À propos">
   <div class="inner">
-    <div>
-      <p class="script" data-a style="--d:0">Notre histoire</p>
-      <h2><span class="mask" style="--d:1"><span>Le voyage, ce n'est pas une destination. C'est ce qu'on ressent sur place.</span></span></h2>
-      <p class="t" data-a style="--d:3">La chaleur d'un lever de soleil, le calme d'un café le matin, la magie de découvrir un lieu ensemble. Nous racontons de vraies histoires, faites de lumière, d'émotion et de lien.</p>
-      <p class="sign" data-a style="--d:4">Nous ne créons pas seulement du contenu. Nous créons des souvenirs qui restent.</p>
-    </div>
-    <div class="pass" data-a="zoom" style="--d:3">
+    <div class="apic" data-a="zoom" style="--d:1">
+      <figure><img src="media/chambre-vue-ville.jpg" alt="Typhanie et William dans une chambre de l'Arlo NoMad, New York"><figcaption>Typhanie &amp; William<small>Arlo NoMad · New York</small></figcaption></figure>
+      <div class="pass" >
       <div class="main">
         <div class="top"><span>CARTE D'EMBARQUEMENT</span><span>UGC 2027</span></div>
         <div class="route"><div><div class="code">NCE</div><small>Côte d'Azur</small></div><div class="line"></div><div style="text-align:right"><div class="code">VOUS</div><small>Votre lieu</small></div></div>
         <dl><div><dt>Passagers</dt><dd>Typhanie &amp; William</dd></div><div><dt>Livraison</dt><dd>Sous 7 jours</dd></div><div><dt>Bagage cabine</dt><dd>iPhone 17 Pro Max, DJI Osmo Pocket 4</dd></div><div><dt>En soute</dt><dd>Drone DJI Mini 3 Pro, GoPro Hero 12</dd></div></dl>
       </div>
       <div class="stub">Bon voyage</div>
+      </div>
+    </div>
+    <div class="atx">
+      <p class="script" data-a style="--d:0">Notre histoire</p>
+      <h2><span class="mask" style="--d:1"><span>Le voyage, ce n'est pas une destination. C'est ce qu'on ressent sur place.</span></span></h2>
+      <p class="t" data-a style="--d:3">La chaleur d'un lever de soleil, le calme d'un café le matin, la magie de découvrir un lieu ensemble. Nous racontons de vraies histoires, faites de lumière, d'émotion et de lien.</p>
+      <p class="who" data-a style="--d:4">Nous sommes Typhanie et William, un couple de passionnés de voyage basé sur la Côte d'Azur. Tous les deux, nous filmons, nous vivons l'expérience et nous montons nos vidéos.</p>
+      <ul class="afacts" data-a style="--d:5"><li><b>4 ans</b><span>ensemble, à découvrir le monde</span></li><li><b>À deux</b><span>on filme, on vit, on monte</span></li><li><b>3 langues</b><span>français, anglais, espagnol</span></li></ul>
+      <p class="sign" data-a style="--d:6">Nous ne créons pas seulement du contenu. Nous créons des souvenirs qui restent.</p>
     </div>
   </div>
 </section>
@@ -773,6 +809,7 @@ const RIV=[{fr:'Villa Ephrussi de Rothschild',en:'Villa Ephrussi de Rothschild',
 const POL=[{fr:'Nager avec les tortues',en:'Swimming with turtles',p:'Maldives',i:'media/maldives-tortue.jpg',pos:'50% 45%'},{fr:'Le groupe',en:'The group',p:'Maldives',i:'media/maldives-groupe-pont.jpg',pos:'50% 62%'},{fr:'Le lagon vu du ciel',en:'The lagoon from the sky',p:'Maldives',i:'media/maldives-drone.jpg',pos:'50% 55%'}];
 const SEL=[
  {i:'media/hd/bain-fleurs.jpg',pos:'50% 35%',fr:'Bain de fleurs à deux',en:'Flower bath for two',p:'Villa Kaliente, Nusa Penida',k:'Spa'},
+ {i:'media/hd/balcon-mer.jpg',pos:'50% 40%',fr:'Balcon sur la mer',en:'Balcony over the sea',p:'Hôtel',k:'Terrasse'},
  {i:'media/hd/kotor-chambre.jpg',pos:'50% 50%',fr:'Réveil face à la baie',en:'Waking up to the bay',p:'Baie de Kotor, Monténégro',k:'Chambre'},
  {i:'media/hd/patio-spa.jpg',pos:'50% 55%',fr:'Le patio du spa',en:'The spa courtyard',p:'Marrakech',k:'Spa'},
  {i:'media/hd/maldives-drone.jpg',pos:'50% 50%',fr:'Le lagon vu du ciel',en:'The lagoon from the sky',p:'Maldives',k:'Destination'},
@@ -785,7 +822,7 @@ const SEL=[
  {i:'media/hd/the-peignoir.jpg',pos:'50% 45%',fr:'Thé en peignoir',en:'Tea in a bathrobe',p:'Demeures de Campagne',k:'Art de vivre'},
  {i:'media/hd/kelingking.jpg',pos:'50% 55%',fr:'Kelingking Beach',en:'Kelingking Beach',p:'Nusa Penida, Bali',k:'Destination'}];
 const KEN={'Spa':'Spa','Chambre':'Room','Destination':'Destination','Villa':'Villa','Patrimoine':'Heritage','Salle de bain':'Bathroom','Terrasse':'Terrace','Art de vivre':'Art of living'};
-const OUT=['plage-crete','balcon-mer','montenegro-ruelle','rodeo-drive','las-vegas','petit-dej-cafe','valence-place','espagne-couple','hamac-riziere','balancoire-bali'];
+const OUT=['plage-crete','montenegro-ruelle','rodeo-drive','las-vegas','petit-dej-cafe','valence-place','espagne-couple','hamac-riziere','balancoire-bali'];
 const GAL=[...PHOTOS.filter(p=>!OUT.some(o=>p.i.includes('/'+o+'.'))),
  {c:'hotels',s:'T',fr:'Salon ouvert sur les rizières',en:'Lounge opening onto the rice fields',p:'Bali',i:'media/bali-salon.jpg',pos:'50% 55%'},
  ...RIV.filter(r=>!r.i.includes('hameau')).map((r,k)=>({...r,c:'cote',s:k===0?'B':'T'})),
