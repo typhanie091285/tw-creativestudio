@@ -450,7 +450,7 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
 .pc .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .pc .acts .btn{min-height:50px;padding:0 24px;font-size:14px}
 .pc .acts .main{background:var(--night);color:var(--peach)}
-.pc .acts .ghost{border:1px solid var(--night);color:var(--night)}
+.pc .acts .ghost{border:1px solid var(--night);color:var(--night);background:transparent}
 .pc .note{margin:14px 0 0;font-size:13px;color:var(--mute)}
 #out{margin:12px 0 0;font-size:14px;color:var(--rose);font-weight:500;min-height:1em}
 .direct{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:56px;font-size:15px;color:#c5ccd6}
@@ -565,6 +565,8 @@ body.lt .lang button.on{box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,16
 .socials a i{font-style:normal;color:#c5ccd6;margin-left:-4px}
 @media(max-width:899px){.socials a i{display:none}}
 @media(max-width:899px) and (max-height:720px){#s1 .refs>p{display:none}}
+
+@media(max-width:860px){.pc .acts{flex-wrap:nowrap;gap:8px}.pc .acts .btn{flex:1 1 0;padding:0 8px;font-size:12px;min-height:44px;white-space:nowrap}}
 </style>
 </head>
 <body class="s0">
@@ -744,7 +746,7 @@ body.lt .lang button.on{box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,16
       </div>
     </form>
   </div>
-  <div class="direct" data-a="fade" style="--d:3"><span>Instagram : <a href="https://www.instagram.com/typhlou/">@typhlou</a></span><span id="mailrow" style="display:none">Email : <a id="mail"></a></span></div>
+  <div class="direct" data-a="fade" style="--d:3"><span>Instagram : <a href="https://www.instagram.com/typhlou/">@typhlou</a></span><span id="mailrow">E-mail : <a id="mail" href="mailto:contact.twcreativestudio@gmail.com">contact.twcreativestudio@gmail.com</a></span></div>
 </div></div>
 </section>
 
@@ -806,7 +808,7 @@ const DICT={
 "Drone":"Drone","Vues aériennes":"Aerial views","Votre cadre vu du ciel : la mer, les collines, la piscine au coucher du soleil.":"Your setting from the sky: the sea, the hills, the pool at sunset.",
 "Échange":"Brief","Vos envies et ce que vous voulez mettre en avant.":"Your wishes and what you want to highlight.","Tournage":"Shoot","Nous vivons l'expérience à deux et la filmons.":"We live the experience as a couple and film it.","Vidéos et photos montées, livrées sous 7 jours.":"Edited videos and photos, delivered within 7 days.","Diffusion":"Publishing","Sur vos réseaux, votre site et vos publicités, selon les droits convenus.":"On your social media, website and ads, according to the agreed rights.",
 "Plage au coucher du soleil":"Beach at sunset","Bras levés face au lagon":"Arms raised to the lagoon",
-"Envoyer sur Instagram":"Send on Instagram","Votre message est copié, puis la conversation Instagram @typhlou s'ouvre : il ne reste qu'à le coller.":"Your message is copied, then the @typhlou Instagram chat opens: just paste it.",
+"Envoyer sur Instagram":"Send on Instagram","Envoyer par e-mail":"Send by email","Collaboration UGC":"UGC collaboration","E-mail :":"Email:","Instagram : votre message est copié, puis la conversation @typhlou s'ouvre. E-mail : votre messagerie s'ouvre avec le message prêt à envoyer.":"Instagram: your message is copied, then the @typhlou chat opens. Email: your mail app opens with the message ready to send.","Votre message est copié, puis la conversation Instagram @typhlou s'ouvre : il ne reste qu'à le coller.":"Your message is copied, then the @typhlou Instagram chat opens: just paste it.",
 "Bonjour Typhanie et William,":"Hello Typhanie and William,","Établissement :":"Venue:","Message copié. Collez-le dans la conversation qui s'ouvre.":"Message copied. Paste it into the chat that opens.","Ouvrez la conversation et écrivez-nous directement.":"Open the chat and write to us directly.",
 "Spa":"Spa","Terrasse":"Terrace","Chambre":"Room","Villa":"Villa","Patrimoine":"Heritage","Salle de bain":"Bathroom","Art de vivre":"Art of living","Lieu":"Place"
 };
@@ -1028,8 +1030,10 @@ const MV=REELS.filter(r=>r.c==='maldives'),MP=[...POL,{fr:'Plage au coucher du s
 $('mv').onclick=()=>openLb(0,MV,'v');$('mp').onclick=()=>openLb(0,MP,'p');$('coll').onclick=()=>openLb(0,MP,'p');
 // ---------- 11 · contact (carte postale) ----------
 {const im=(s,p)=>{const n=new Image();n.src=s;n.alt='';n.style.objectPosition=p;return n};$('pcfront').prepend(im('media/baie-couple.jpg','50% 60%'));$('stampimg').prepend(im('media/villa-ephrussi.jpg','50% 35%'));
-$('acts').innerHTML='<button class="btn main" type="submit">'+T('Envoyer sur Instagram')+'</button>';
-$('note').textContent=T('Votre message est copié, puis la conversation Instagram @typhlou s\'ouvre : il ne reste qu\'à le coller.');
+$('acts').innerHTML='<button class="btn main" type="submit">'+T('Envoyer sur Instagram')+'</button><button class="btn ghost" type="button" id="bmail">'+T('Envoyer par e-mail')+'</button>';
+$('note').textContent=T('Instagram : votre message est copié, puis la conversation @typhlou s\'ouvre. E-mail : votre messagerie s\'ouvre avec le message prêt à envoyer.');
+$('bmail').onclick=()=>{const f=$('f');if(!f.reportValidity())return;const v=id=>$(id).value.trim();const body=[T('Bonjour Typhanie et William,'),'',v('c-msg'),'',T('Établissement :')+' '+v('c-lieu')+' ('+v('c-type')+')','',v('c-nom')].join('\n');
+ location.href='mailto:contact.twcreativestudio@gmail.com?subject='+encodeURIComponent(T('Collaboration UGC')+' · '+v('c-lieu'))+'&body='+encodeURIComponent(body)};
 $('f').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();const body=[T('Bonjour Typhanie et William,'),'',v('c-msg'),'',T('Établissement :')+' '+v('c-lieu')+' ('+v('c-type')+')','',v('c-nom')].join('\n');
  let ok=false;try{await navigator.clipboard.writeText(body);ok=true}catch(x){}
  $('out').textContent=T(ok?'Message copié. Collez-le dans la conversation qui s\'ouvre.':'Ouvrez la conversation et écrivez-nous directement.');window.open('https://ig.me/m/typhlou','_blank','noopener')});
