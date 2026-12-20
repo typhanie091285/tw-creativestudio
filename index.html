@@ -462,6 +462,11 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
  .pc .note{display:none}
  #s10 .direct{display:none}
 }
+/* essai bonus */
+.bonus{position:relative;overflow:hidden;border:1px solid rgba(201,169,110,.45);border-radius:10px;background:linear-gradient(120deg,rgba(201,169,110,.10),rgba(201,169,110,0) 70%)}
+.bonus::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#3fa3c2,#1e6f8f 60%,#0f4a6b)}
+.bonus::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 0% 50%,rgba(30,111,143,.28),transparent 70%);pointer-events:none}
+.bonus>*{position:relative;z-index:1}
 </style>
 </head>
 <body class="s0">
