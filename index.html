@@ -43,10 +43,13 @@ html[data-l=fr] [lang=en],html[data-l=en] [lang=fr]{display:none!important}
 #intro .m .amp{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.8em;margin:0 .12em}
 #intro .m{padding:0 6vw}
 @media(min-width:900px){
- .hero.full .phone{display:none}
- .hero.full .bg>img{width:100%;left:0;right:0;object-position:var(--pd)}
- .hero.full .veil{background:linear-gradient(180deg,rgba(14,26,43,.5) 0%,rgba(14,26,43,0) 15%,rgba(14,26,43,0) 38%,rgba(14,26,43,.5) 60%,rgba(14,26,43,.88) 100%)}
- .hero.full .in{justify-content:center}
+ .hero.photo.full{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:clamp(104px,13vh,150px) 0 0;background:var(--night)}
+ .hero.full .phone,.hero.full .scroll{display:none}
+ .hero.full .veil{display:none}
+ .hero.full .in{order:1;position:relative;z-index:2;justify-content:center;padding:0 max(5vw,16px)}
+ .hero.full .bg{order:2;position:relative;inset:auto;height:min(86vh,980px);margin-top:-110px;background:var(--night)}
+ .hero.full .bg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pd);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 14%,#000 34%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 14%,#000 34%)}
+ .hero.full .bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(180deg,rgba(14,26,43,0),rgba(14,26,43,.6))}
  .hero.photo.full .txt{flex:0 1 1180px;max-width:1180px;margin:0 auto;text-align:center}
  .hero.full .script{font-size:clamp(38px,3vw,58px)!important;margin-bottom:4px}
  .hero.photo.full h1{font-size:clamp(48px,4.6vw,84px);line-height:1.02}
@@ -614,7 +617,7 @@ nav.solid{box-shadow:0 1px 0 rgba(201,169,110,.45)}
 /* ====== VOS MÉDIAS ======
    src : chemin du fichier (ex. "media/fond.jpg"). pos : cadrage, le point à garder au centre
    ("50% 30%" = centré, un peu vers le haut). Laissez "" tant que le fichier n'est pas là. */
-const M={bg:{src:'media/hero-crete.jpg',pd:'40% 68%',pm:'38% 55%',side:'full'},heroVideo:{src:'',poster:'',img:'media/kotor-chambre.jpg',pos:'50% 58%'},contactEmail:''};
+const M={bg:{src:'media/hero-crete.jpg',pd:'40% 62%',pm:'38% 55%',side:'full'},heroVideo:{src:'',poster:'',img:'media/kotor-chambre.jpg',pos:'50% 58%'},contactEmail:''};
 const REELS=[
  {c:'hotels',fr:'Bienvenue à l\'Ermitage hôtel & spa',en:'Welcome to Ermitage hotel & spa',p:'Mandelieu-la-Napoule',v:'media/ermitage.mp4',i:'media/ermitage.jpg',pos:'50% 50%'},
  {c:'hotels',fr:'Villa au bord des rizières',en:'Villa on the edge of the rice fields',p:'Bali',v:'media/bali-villa-rizieres.mp4',i:'media/bali-villa-rizieres.jpg',pos:'50% 50%'},
