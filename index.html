@@ -58,6 +58,44 @@ html[data-l=fr] [lang=en],html[data-l=en] [lang=fr]{display:none!important}
 }
 
 </style>
+<style>
+#thread{display:none!important}
+.hero .univ{display:none}
+.hero .kick{font:600 12px/1.4 "Jost",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e3cf9f;margin:0 auto 10px;max-width:none}
+.hero.full p.lead,.hero p.lead{max-width:40em}
+@media(min-width:900px){
+ .hero.photo.full{display:flex!important;flex-direction:row!important;align-items:flex-end!important;min-height:100vh!important;padding:0 0 clamp(48px,7vh,80px)!important}
+ .hero.full .bg{position:absolute!important;inset:0!important;height:auto!important;margin:0!important;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;background:var(--night)}
+ .hero.full .bg>img{display:none}
+ .hero.full .bg figure{position:relative;margin:0;overflow:hidden}
+ .hero.full .bg figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none}
+ .hero.full .bg figcaption{position:absolute;top:96px;left:0;right:0;text-align:center;font:600 11px "Jost";letter-spacing:.22em;text-transform:uppercase;color:#f7f4ee;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+ .hero.full .veil{display:block!important;z-index:1;background:linear-gradient(180deg,rgba(14,26,43,.55) 0%,rgba(14,26,43,0) 18%,rgba(14,26,43,0) 40%,rgba(14,26,43,.78) 68%,rgba(14,26,43,.96) 100%)!important}
+ .hero.full .in{margin-top:0!important;z-index:2}
+ .hero.photo.full h1{font-size:clamp(44px,3.8vw,68px)!important}
+ nav{background:transparent}
+}@media(max-width:899px){
+ .hero .bg{height:68svh!important;min-height:480px}
+ .hero .bg>img{display:none}
+ .hero .bg figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s ease}
+ .hero .bg figure.on{opacity:1}
+ .hero .bg figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s ease-out}
+ .hero .bg figure.on img{transform:scale(1)}
+ .hero .bg figcaption{position:absolute;top:104px;left:20px;font:600 10.5px "Jost";letter-spacing:.22em;text-transform:uppercase;color:#f7f4ee;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+ .hero .bars{position:absolute;top:88px;left:20px;right:20px;display:flex;gap:6px;z-index:3}
+ .hero .bars i{flex:1;height:2px;border-radius:2px;background:rgba(247,244,238,.35);overflow:hidden;position:relative}
+ .hero .bars i::after{content:"";position:absolute;inset:0;background:#c9a96e;transform:scaleX(0);transform-origin:left}
+ .hero .bars i.done::after{transform:scaleX(1)}
+ .hero .bars i.run::after{animation:bar 5s linear forwards}
+ @keyframes bar{to{transform:scaleX(1)}}
+ .hero .veil{height:68svh!important;min-height:480px;background:linear-gradient(180deg,rgba(14,26,43,.55) 0%,rgba(14,26,43,0) 20%,rgba(14,26,43,0) 78%,var(--night) 100%)!important;z-index:1}
+ .hero .in{margin-top:-34px!important;padding-bottom:40px!important;z-index:2;position:relative;text-align:center}
+ .hero .kick{font-size:10.5px;letter-spacing:.2em}
+ .hero h1{font-size:40px!important}
+ .hero p.lead{font-size:16px;margin:14px auto 20px}
+ .hero .ctas{justify-content:center}
+ .hero .ctas .btn{flex:1 1 100%}
+}</style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div><div class="m">Typhanie <span class="amp">&amp;</span> William</div><div class="l"></div><small>Côte d'Azur · Worldwide · UGC</small></div></div>
@@ -125,9 +163,10 @@ nav .links{display:flex;gap:22px;font-size:15px}nav .links a{text-decoration:non
   <div class="veil"></div>
   <div class="in">
     <div class="txt rise">
+      <p class="kick"><span lang="fr">Créateurs de contenu UGC · Hôtels &amp; expériences · Côte d'Azur</span><span lang="en">UGC content creators · Hotels &amp; experiences · French Riviera</span></p>
       <p class="script"><span lang="fr">Bienvenue à bord</span><span lang="en">Welcome aboard</span></p>
       <h1><span lang="fr">Faites ressentir le voyage avant même l'arrivée.</span><span lang="en">Make people feel the trip before they even arrive.</span></h1>
-      <p class="lead"><span lang="fr">Typhanie et William, couple de créateurs de contenu voyage et expériences sur la Côte d'Azur. Nous filmons votre lieu comme vos clients le vivent : à deux, en vrai, avec émotion.</span><span lang="en">Typhanie and William, a couple of travel and experience content creators on the French Riviera. We film your place the way your guests live it: as a couple, for real, with emotion.</span></p>
+      <p class="lead"><span lang="fr">Nous filmons votre lieu comme vos clients le vivent : à deux, en vrai, avec émotion.</span><span lang="en">We film your venue the way your guests live it: as a couple, for real, with emotion.</span></p>
       <ul class="univ"><li><span lang="fr">Hôtels &amp; villas</span><span lang="en">Hotels &amp; villas</span></li><li><span lang="fr">Spas &amp; bien-être</span><span lang="en">Spas &amp; wellness</span></li><li>Restaurants</li><li><span lang="fr">Activités &amp; expériences</span><span lang="en">Activities &amp; experiences</span></li></ul>
       <div class="ctas">
         <a class="btn" href="#contact"><span lang="fr">Embarquer avec nous</span><span lang="en">Come aboard</span></a>
@@ -616,7 +655,7 @@ nav.solid{box-shadow:0 1px 0 rgba(201,169,110,.45)}
 /* ====== VOS MÉDIAS ======
    src : chemin du fichier (ex. "media/fond.jpg"). pos : cadrage, le point à garder au centre
    ("50% 30%" = centré, un peu vers le haut). Laissez "" tant que le fichier n'est pas là. */
-const M={bg:{src:'media/hero-crete.jpg',pd:'40% 58%',pm:'38% 55%',side:'full'},heroVideo:{src:'',poster:'',img:'media/kotor-chambre.jpg',pos:'50% 58%'},contactEmail:''};
+const M={bg:{src:'media/allee-palmiers.jpg',pd:'50% 80%',pm:'50% 74%',side:'full'},heroVideo:{src:'',poster:'',img:'media/kotor-chambre.jpg',pos:'50% 58%'},contactEmail:''};
 const REELS=[
  {c:'hotels',fr:'Bienvenue à l\'Ermitage hôtel & spa',en:'Welcome to Ermitage hotel & spa',p:'Mandelieu-la-Napoule',v:'media/ermitage.mp4',i:'media/ermitage.jpg',pos:'50% 50%'},
  {c:'hotels',fr:'Villa au bord des rizières',en:'Villa on the edge of the rice fields',p:'Bali',v:'media/bali-villa-rizieres.mp4',i:'media/bali-villa-rizieres.jpg',pos:'50% 50%'},
@@ -830,5 +869,11 @@ document.querySelectorAll('.stats b').forEach(b=>cio.observe(b))}
 
 }
 </script>
+<script>(function(){const bg=document.getElementById('bg');const D=matchMedia('(min-width:900px)').matches;
+const L=[['media/allee-palmiers.jpg','50% 60%','50% 62%','Séjour à deux','A stay for two'],['media/villa-riziere-couple.jpg','30% 55%','40% 50%','Villa privée · Bali','Private villa · Bali'],['media/jacuzzi-montagne.jpg','45% 55%','40% 50%','Spa &amp; jacuzzi · Pure Montagne','Spa &amp; hot tub · Pure Montagne']];
+L.forEach(([s,p,pm,f,e],k)=>{const fg=document.createElement('figure');if(!D&&k===0)fg.className='on';fg.innerHTML=`<img src="${s}" alt="" style="object-position:${D?p:pm}"><figcaption><span lang="fr">${f}</span><span lang="en">${e}</span></figcaption>`;bg.appendChild(fg)});
+if(D)return;const bars=document.createElement('div');bars.className='bars';bars.innerHTML='<i></i><i></i><i></i>';bg.appendChild(bars);
+const F=[...bg.querySelectorAll('figure')],B=[...bars.children];let i=0;const go=n=>{F.forEach((f,k)=>f.classList.toggle('on',k===n));B.forEach((b,k)=>{b.classList.toggle('done',k<n);b.classList.remove('run');if(k===n){void b.offsetWidth;b.classList.add('run')}});i=n};
+go(0);let t=setInterval(()=>go((i+1)%3),5000);bg.addEventListener('click',e=>{clearInterval(t);go((i+1)%3);t=setInterval(()=>go((i+1)%3),5000)})})();</script>
 </body>
 </html>
