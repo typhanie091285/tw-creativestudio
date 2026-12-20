@@ -550,6 +550,19 @@ header .hr{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px)}
 body.lt .lang button{box-shadow:0 0 0 1px rgba(14,26,43,.25)}
 body.lt .lang button.on{box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,169,110,.18)}
 @media(max-width:899px){.lang button{width:21px;height:21px;padding:0}.lang{gap:9px}}
+
+/* comptes */
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-top:clamp(22px,4.5vh,44px)}
+.socials a{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 12px;border:1px solid rgba(201,169,110,.45);border-radius:999px;color:var(--sand);text-decoration:none;font-size:13.5px;transition:background .35s,border-color .35s,color .35s}
+.socials a svg{width:18px;height:18px;color:var(--gold);transition:color .35s}
+.socials a b{font-weight:500;letter-spacing:.02em}
+.socials a span{color:#aeb7c4;padding-left:10px;border-left:1px solid rgba(201,169,110,.3)}
+.socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.socials a:hover svg,.socials a:hover span{color:var(--night)}
+.socials+.refs{margin-top:clamp(20px,4vh,40px)}
+@media(max-width:899px){.socials{gap:8px;margin-top:20px}.socials a{font-size:12px;padding:7px 12px 7px 9px;gap:7px}.socials a span{padding-left:7px}.socials a svg{width:15px;height:15px}.socials a em{display:none}.socials a{font-size:11.5px;padding:6px 10px 6px 8px;gap:6px}.socials a span{padding-left:6px}}
+.socials a em{font-style:normal}
+@media(max-width:899px) and (max-height:720px){#s1 .refs>p{display:none}}
 </style>
 </head>
 <body class="s0">
@@ -582,9 +595,10 @@ body.lt .lang button.on{box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,16
       <div data-a style="--d:3"><b>22 k</b><span>abonnés cumulés</span></div>
       <div data-a style="--d:4"><b>94 %</b><span>des vues via nos Reels</span></div>
     </div>
-    <div class="refs" data-a style="--d:5"><div class="rl"><p class="eyebrow" style="margin:0">Ils nous ont fait confiance</p><ul><li>Frenchies in the Maldives</li><li>Tigermilk</li><li>Marechiaro</li><li>Raani</li></ul></div><p>Statistiques @typhlou du 19 novembre au 18 décembre 2026. La plupart des vues viennent de personnes qui ne nous suivent pas encore.</p></div>
+    <div class="socials" data-a style="--d:5"><a href="https://www.instagram.com/typhlou/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><b>@typhlou</b><span>17,1 k<em> abonnés</em></span></a><a href="https://www.instagram.com/william_foti/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><b>@william_foti</b><span>3 k<em> abonnés</em></span></a><a href="https://www.tiktok.com/@typhlou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.8 4 4v3.1c-1.5.1-2.9-.4-4-1.2v6.2c0 3.4-2.6 5.9-5.9 5.9S4.8 18.5 4.8 15.2c0-3.3 2.8-5.9 6.2-5.7v3.2c-1.6-.3-3 .9-3 2.5 0 1.4 1.2 2.6 2.7 2.6s2.7-1.2 2.7-2.8V3h3.2z" fill="currentColor"/></svg><b>@typhlou</b><span>1,9 k<em> abonnés</em></span></a></div>
+    <div class="refs" data-a style="--d:6"><div class="rl"><p class="eyebrow" style="margin:0">Ils nous ont fait confiance</p><ul><li>Frenchies in the Maldives</li><li>Tigermilk</li><li>Marechiaro</li><li>Raani</li></ul></div><p>Statistiques @typhlou du 19 novembre au 18 décembre 2026. La plupart des vues viennent de personnes qui ne nous suivent pas encore.</p></div>
   </div>
-  <div class="marq" data-a="fade" style="--d:6"><div id="mq"></div></div>
+  <div class="marq" data-a="fade" style="--d:7"><div id="mq"></div></div>
 </section>
 
 <!-- 3 Vidéo phare -->
@@ -758,7 +772,7 @@ const DICT={
 "Nos créations":"What we create","Trois façons de":"Three ways to","raconter votre lieu":"tell your place's story",
 "Comment se passe une collaboration":"How a collaboration works","En bonus : la diffusion":"Bonus: reach",
 "En plus des contenus livrés pour vos réseaux, nous pouvons publier la collaboration sur nos comptes Instagram et TikTok, en Reel et en stories. Votre lieu est alors découvert par notre communauté de plus de 22 000 abonnés, et bien au-delà : plus de 780 000 vues le mois dernier.":"On top of the content delivered for your channels, we can post the collaboration on our Instagram and TikTok accounts, as a Reel and in stories. Your place is then discovered by our community of over 22,000 followers, and far beyond: more than 780,000 views last month.",
-"Portfolio photo":"Photo portfolio","Le lieu,":"The place,","toujours":"always","en premier":"first","782,5 k":"782.5k","535 k":"535k","22 k":"22k","94 %":"94%","Instagram :":"Instagram:",
+"Portfolio photo":"Photo portfolio","Le lieu,":"The place,","toujours":"always","en premier":"first","782,5 k":"782.5k","535 k":"535k","22 k":"22k","94 %":"94%","Instagram :":"Instagram:","17,1 k":"17.1k","3 k":"3k","1,9 k":"1.9k","abonnés":"followers",
 "Treize images choisies pour ce qu'elles donnent envie de vivre : la lumière, la matière, l'instant.":"Thirteen images chosen for what they make you want to live: the light, the textures, the moment.",
 "Voir toute la galerie · 45 photos":"See the full gallery · 45 photos",
 "De la Côte d'Azur":"From the Côte d'Azur","au bout du monde":"to the ends of the earth",
