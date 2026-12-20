@@ -57,6 +57,87 @@ html[data-l=fr] [lang=en],html[data-l=en] [lang=fr]{display:none!important}
  .hero.full .ctas{justify-content:center}
 }
 
+
+/* ===== Maquette 3 : sélection photo ===== */
+#photos{background:var(--sand);padding-top:clamp(70px,9vw,120px)}
+.sel-h{text-align:center;max-width:720px;margin:0 auto}
+.sel-h .eyebrow{color:var(--rose)}
+.sel-h h2 em{font-style:normal;font-family:"Pinyon Script",cursive;font-size:1.15em;color:var(--rose);font-weight:400}
+.sel-h p{color:var(--mute);margin:16px auto 0;font-size:17px}
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,3vw,44px);row-gap:clamp(28px,4vw,56px);margin-top:clamp(40px,6vw,80px);padding-bottom:110px}
+.sel figure{margin:0;cursor:zoom-in;opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.sel figure.in{opacity:1;transform:none}
+.sel figure:nth-child(3n+2){position:relative;top:110px}
+.sel .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e7e2d9;border-radius:2px}
+.sel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter 1s}
+.sel figure:hover .ph img{transform:scale(1.045)}
+.sel figcaption{display:flex;gap:14px;align-items:baseline;padding:16px 2px 0;border-bottom:1px solid rgba(201,169,110,.4);padding-bottom:12px}
+.sel figcaption i{font:italic 400 15px "Cormorant Garamond",serif;color:var(--gold);flex:none}
+.sel figcaption b{display:block;font:500 21px/1.15 "Cormorant Garamond",serif;color:var(--ink)}
+.sel figcaption small{display:block;margin-top:4px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
+.sel-more{text-align:center;margin-top:20px}
+.btn.ghost{background:none;border:1px solid var(--night);color:var(--night);gap:10px}
+.btn.ghost:hover{background:var(--night);color:var(--sand)}
+.btn.ghost small{font-weight:500;opacity:.7}
+@media(max-width:760px){.sel{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:26px;padding-bottom:60px}
+ .sel figure:nth-child(3n+2){top:0}.sel figure:nth-child(2n){position:relative;top:60px}
+ .sel figcaption{gap:8px;padding-top:10px}.sel figcaption b{font-size:16.5px}.sel figcaption small{font-size:9.5px;letter-spacing:.12em}.sel figcaption i{font-size:13px}}
+/* ===== Galerie complète ===== */
+#gal{position:fixed;inset:0;z-index:40;background:var(--sand);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+#gal.on{opacity:1;visibility:visible}
+.gal-top{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid rgba(201,169,110,.45);background:var(--sand)}
+.gal-top h2{font-size:30px;margin:0}
+.gal-top .tabs{margin:0}
+.gx{margin-left:auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--night);background:none;color:var(--night);font-size:18px;cursor:pointer}
+.gal-body{flex:1;overflow:auto;padding:10px max(5vw,16px) 60px;overscroll-behavior:contain}
+#gmos{margin-top:18px}
+@media(max-width:760px){.gal-top{gap:12px;padding:12px 14px}.gal-top h2{font-size:24px}.gal-top .tabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.gal-top .tabs button{flex:none;min-height:40px;padding:0 16px;font-size:14px}.gx{width:42px;height:42px}#gmos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:38vw;gap:8px}#gmos .B{grid-column:span 2}#gmos .W{grid-column:span 2;grid-row:span 1}}
+/* ===== Carte du monde ===== */
+#monde{background:var(--night);color:var(--sand);overflow:hidden}
+.mo-h{text-align:center;max-width:760px;margin:0 auto}
+.mo-h .eyebrow{color:var(--peach)}
+.mo-h h2 em{font-style:normal;font-family:"Pinyon Script",cursive;font-size:1.15em;color:var(--peach);font-weight:400}
+.mo-h p{color:#c5ccd6;margin:14px auto 0}
+.seg{display:inline-flex;margin-top:26px;padding:4px;border:1px solid rgba(201,169,110,.5);border-radius:99px}
+.seg button{min-height:44px;padding:0 22px;border:0;border-radius:99px;background:none;color:#e9e4da;font:500 15px "Jost";cursor:pointer;transition:background .35s,color .35s}
+.seg button[aria-selected=true]{background:var(--gold);color:var(--night)}
+.mo-view{display:none}.mo-view.on{display:block;animation:fadeup .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wmap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,.9fr);gap:clamp(20px,3vw,48px);align-items:center;margin-top:clamp(30px,4vw,54px)}
+.wmap-svg{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.wmap svg{display:block;width:100%;height:auto;overflow:visible}
+.wdots{fill:none;stroke:#c9a96e;stroke-opacity:.32;stroke-width:2.9;stroke-linecap:round}
+#warcs path{fill:none;stroke:#e3cf9f;stroke-width:.9;stroke-dasharray:3 4;opacity:.38;transition:opacity .6s}
+#warcs path.on{opacity:.95;stroke-dasharray:none;stroke-width:1.2}
+.wp{cursor:pointer}
+.wp .hit{fill:transparent}
+.wp .d{fill:#e3cf9f;transition:r .3s}
+.wp .r{fill:none;stroke:#e3cf9f;stroke-width:.8;opacity:.7;transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-out infinite}
+.wp text{fill:#f3e2b3;font:500 11px "Jost",sans-serif;letter-spacing:.06em;opacity:0;transition:opacity .4s;pointer-events:none;paint-order:stroke;stroke:#0e1a2b;stroke-width:3px}
+.wp.on text,.wp:hover text{opacity:1}
+.wp.on .d{r:4.6}
+.wp.home .d{fill:#fff}
+.wcard{background:rgba(247,244,238,.04);border:1px solid rgba(201,169,110,.35);border-radius:4px;overflow:hidden}
+.wph{position:relative;aspect-ratio:4/3.4;background:#16243a}
+.wph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.wph img.on{opacity:1}
+.wtx{padding:20px 22px 22px;transition:opacity .35s}
+.wcard.sw .wtx{opacity:0}
+.wtx small{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.wtx h3{margin:6px 0 4px;font:500 34px/1.05 "Cormorant Garamond",serif;color:#fff}
+.wtx p{margin:0;color:#c5ccd6;font-size:15px}
+.wbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wbtn button{min-height:42px;padding:0 18px;border-radius:99px;border:1px solid rgba(227,207,159,.6);background:none;color:#f3e2b3;font:500 14px "Jost";cursor:pointer;transition:background .3s,color .3s}
+.wbtn button:hover,.wbtn button.main{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.wlist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px;margin-top:30px}
+.wlist button{min-height:40px;padding:0 14px;border:0;border-bottom:1px solid transparent;background:none;color:#aeb7c4;font:400 15px "Jost";cursor:pointer;letter-spacing:.02em;transition:color .3s,border-color .3s}
+.wlist button[aria-pressed=true],.wlist button:hover{color:#f3e2b3;border-color:var(--gold)}
+.wstats{display:flex;justify-content:center;gap:clamp(28px,6vw,90px);margin-top:34px;padding-top:28px;border-top:1px solid rgba(201,169,110,.25);text-align:center}
+.wstats b{display:block;font:500 44px/1 "Cormorant Garamond",serif;color:var(--peach)}
+.wstats span{font-size:13px;color:#aeb7c4;letter-spacing:.04em}
+#mvR .rmap{margin-top:40px}
+@media(max-width:900px){.wmap{grid-template-columns:1fr}.wmap-svg{margin:0 -16px}.wcard{max-width:520px;width:100%;margin:0 auto}.wlist{margin-top:22px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;scrollbar-width:none}.wlist button{flex:none}.wstats{gap:22px}.wstats b{font-size:36px}.wstats span{font-size:12px}}
+@media(max-width:900px){.wmap{display:flex;flex-direction:column}.wcard{order:2}.wmap-svg{order:1}}
 </style>
 <style>
 #thread{display:none!important}
@@ -96,6 +177,34 @@ html[data-l=fr] [lang=en],html[data-l=en] [lang=fr]{display:none!important}
  .hero .ctas{justify-content:center}
  .hero .ctas .btn{flex:1 1 100%}
 }</style>
+<style>
+#preuves{background:var(--night);color:var(--sand);padding:clamp(40px,6vw,72px) max(5vw,16px) clamp(36px,5vw,60px);border-top:1px solid rgba(201,169,110,.25)}
+.pv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.pv-stats>div{padding:6px 12px}.pv-stats>div+div{border-left:1px solid rgba(201,169,110,.3)}
+.pv-stats b{display:block;font:500 clamp(40px,4.4vw,62px)/1 "Cormorant Garamond",serif;background:var(--gl,linear-gradient(90deg,#c9a96e,#f1dfb4,#c9a96e));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.pv-stats span{display:block;margin-top:10px;font-size:14px;color:#c5ccd6}
+.pv-refs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px;margin-top:clamp(32px,4vw,48px);padding-top:clamp(24px,3vw,34px);border-top:1px solid rgba(201,169,110,.25)}
+.pv-refs p{margin:0;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e3cf9f}
+.pv-refs ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:0;padding:0;list-style:none}
+.pv-refs li{font:italic 500 clamp(22px,2vw,28px)/1.2 "Cormorant Garamond",serif;color:#f7f4ee}
+.pv-refs li+li::before{content:"✦";font:normal 11px "Jost";color:#c9a96e;margin-right:26px;vertical-align:middle}
+.pv-note{margin:22px auto 0;max-width:60em;text-align:center;font-size:12.5px;color:#8f98b3}
+@media(max-width:760px){.pv-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.pv-stats>div:nth-child(3){border-left:0}.pv-refs{flex-direction:column}.pv-refs li+li::before{margin-right:14px}.pv-refs ul{gap:6px 14px}}
+.vfeat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center;margin-bottom:clamp(64px,8vw,110px)}
+.vf-phone{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:34px;overflow:hidden;border:8px solid var(--night);box-shadow:0 50px 80px -40px rgba(14,26,43,.7),0 0 0 1px rgba(201,169,110,.6)}
+.vf-phone video{width:100%;height:100%;object-fit:cover}
+.vf-sound{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);min-height:40px;padding:0 18px;border:0;border-radius:99px;background:rgba(14,26,43,.75);color:#f7f4ee;font:600 13px "Jost";cursor:pointer;backdrop-filter:blur(6px)}
+.vf-txt h2{font-size:clamp(40px,4.4vw,64px);line-height:1.04}
+.vf-txt h2 em{font-style:italic;color:var(--rose)}
+.vf-lead{margin:22px 0 0;max-width:34em;font-size:18px;color:var(--mute)}
+.vf-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0 0;padding:26px 0 0;list-style:none;border-top:1px solid rgba(201,169,110,.55)}
+.vf-list b{display:block;font:500 30px/1.1 "Cormorant Garamond",serif;color:var(--ink);margin-bottom:6px}
+.vf-list span{font-size:14.5px;color:var(--mute)}.vf-list b span{font-size:inherit;color:inherit}
+.vf-cap{margin:28px 0 0;font-size:13px;letter-spacing:.04em;color:var(--rose)}
+@media(max-width:860px){.vfeat{grid-template-columns:1fr}.vf-phone{width:min(78%,320px)}.vf-txt{text-align:center}.vf-lead{margin-inline:auto}.vf-list{grid-template-columns:1fr;text-align:center}}
+.offer .om{position:relative;aspect-ratio:4/5;margin:0 auto 26px;max-width:260px;border-radius:999px 999px 8px 8px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(14,26,43,.6)}
+.offer .om img,.offer .om video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div><div class="m">Typhanie <span class="amp">&amp;</span> William</div><div class="l"></div><small>Côte d'Azur · Worldwide · UGC</small></div></div>
@@ -113,11 +222,11 @@ nav .links{display:flex;gap:22px;font-size:15px}nav .links a{text-decoration:non
 <nav id="nav">
   <a class="logo" href="#top">Typhanie <span>&amp;</span> William</a>
   <div class="links">
-    <a href="#riviera">Côte d'Azur</a>
-    <a href="#photos">Photos</a>
     <a href="#videos"><span lang="fr">Vidéos</span><span lang="en">Videos</span></a>
-    <a href="#carnet"><span lang="fr">Carnet</span><span lang="en">Journal</span></a>
-    <a href="#audience">Audience</a>
+    <a href="#offres"><span lang="fr">Offres</span><span lang="en">Services</span></a>
+    <a href="#photos">Photos</a>
+    <a href="#monde"><span lang="fr">Destinations</span><span lang="en">Destinations</span></a>
+    <a href="#apropos"><span lang="fr">À propos</span><span lang="en">About</span></a>
     <a href="#contact">Contact</a>
   </div>
   <button id="lang" aria-label="Changer de langue / Switch language">EN</button>
@@ -177,6 +286,17 @@ nav .links{display:flex;gap:22px;font-size:15px}nav .links a{text-decoration:non
   </div>
   <span class="scroll" aria-hidden="true"></span>
 </header>
+<section id="preuves"><div class="wrap">
+  <div class="pv-stats">
+    <div><b>782,5 k</b><span lang="fr">vues sur 30 jours</span><span lang="en">views in 30 days</span></div>
+    <div><b>535 k</b><span lang="fr">personnes touchées</span><span lang="en">people reached</span></div>
+    <div><b>22 k</b><span lang="fr">abonnés cumulés</span><span lang="en">combined followers</span></div>
+    <div><b>94 %</b><span lang="fr">des vues via nos Reels</span><span lang="en">of views from our Reels</span></div>
+  </div>
+  <div class="pv-refs"><p><span lang="fr">Ils nous ont fait confiance</span><span lang="en">They trusted us</span></p>
+    <ul><li>Frenchies in the Maldives</li><li>Tigermilk</li><li>Marechiaro</li><li>Raani</li></ul></div>
+  <p class="pv-note"><span lang="fr">Statistiques Instagram @typhlou du 19 novembre au 18 décembre 2026. La plupart des vues viennent de personnes qui ne nous suivent pas encore.</span><span lang="en">Instagram @typhlou statistics, 19 November to 18 December 2026. Most views come from people who don't follow us yet.</span></p>
+</div></section>
 
 <style>
 .marquee{background:var(--night);color:var(--peach);border-top:1px solid rgba(201,169,110,.35);border-bottom:1px solid rgba(201,169,110,.35);overflow:hidden;padding:16px 0;white-space:nowrap}
@@ -184,27 +304,106 @@ nav .links{display:flex;gap:22px;font-size:15px}nav .links a{text-decoration:non
 @keyframes slide{to{transform:translateX(-50%)}}
 </style>
 <div class="marquee" aria-label="Côte d'Azur, Maldives, Marrakech, Los Angeles"><div id="mq"></div></div>
+<section class="band" id="videos"><div class="wrap" id="vwrap">
+  <div class="vfeat">
+    <div class="vf-phone"><video src="media/ermitage.mp4" poster="media/ermitage.jpg" muted loop playsinline autoplay preload="metadata"></video><button class="vf-sound" type="button" aria-label="Son"><span lang="fr">Activer le son</span><span lang="en">Sound on</span></button></div>
+    <div class="vf-txt">
+      <p class="eyebrow"><span lang="fr">Notre spécialité</span><span lang="en">Our speciality</span></p>
+      <h2><span lang="fr">Des vidéos verticales qui donnent <em>envie de réserver</em></span><span lang="en">Vertical videos that make people <em>want to book</em></span></h2>
+      <p class="vf-lead"><span lang="fr">Nous filmons votre lieu comme un couple de clients le vit : l'arrivée, la chambre, la piscine, le dîner, le spa. Des images naturelles, montées et prêtes à publier.</span><span lang="en">We film your venue the way a couple of guests lives it: arrival, room, pool, dinner, spa. Natural footage, edited and ready to post.</span></p>
+      <ul class="vf-list">
+        <li><b>15 à 45 s</b><span lang="fr">pour Reels, TikTok et publicités</span><span lang="en">for Reels, TikTok and ads</span></li>
+        <li><b><span lang="fr">À deux</span><span lang="en">As a couple</span></b><span lang="fr">vos clients s'y projettent</span><span lang="en">your guests picture themselves</span></li>
+        <li><b><span lang="fr">7 jours</span><span lang="en">7 days</span></b><span lang="fr">pour recevoir vos vidéos montées</span><span lang="en">to receive your edited videos</span></li>
+      </ul>
+      <p class="vf-cap"><span lang="fr">À l'écran : Ermitage hôtel &amp; spa, Mandelieu-la-Napoule</span><span lang="en">On screen: Ermitage hotel &amp; spa, Mandelieu-la-Napoule</span></p>
+    </div>
+  </div>
+    <div class="head" id="vlist"><h2><span lang="fr">Toutes nos vidéos</span><span lang="en">All our videos</span></h2><span class="script"><span lang="fr">celles qui donnent envie de partir</span><span lang="en">the ones that make you want to go</span></span></div>
+  <div class="bar"><div class="tabs" role="tablist" id="tabs"></div><div class="arrows"><button id="prev" aria-label="Précédent / Previous">←</button><button id="next" aria-label="Suivant / Next">→</button></div></div>
+  <div class="track" id="track"></div>
+  <div class="feat" id="feat"></div>
+  <p class="hint"><span lang="fr">Touchez ou cliquez sur une vidéo pour la regarder en plein écran, avec le son.</span><span lang="en">Tap or click a video to watch it full screen, with sound.</span></p>
+</div></section>
+<section class="band" id="offres"><div class="wrap">
+  <div class="ohead">
+    <div class="orn" aria-hidden="true"><i>✦</i></div>
+    <p class="eyebrow"><span lang="fr">Nos créations</span><span lang="en">What we create</span></p>
+    <h2><span lang="fr">Trois façons de <em>raconter votre lieu</em></span><span lang="en">Three ways to <em>tell your place's story</em></span></h2>
+  </div>
+  <div class="offers" id="offers"></div>
+  <div class="bonus"><span class="bstar">✦</span><div><b><span lang="fr">En bonus : la diffusion</span><span lang="en">Bonus: reach</span></b><p><span lang="fr">En plus des contenus livrés pour vos réseaux, nous pouvons publier la collaboration sur nos comptes Instagram et TikTok, en Reel et en stories. Votre lieu est alors découvert par notre communauté de plus de 22 000 abonnés, et bien au-delà : plus de 780 000 vues le mois dernier.</span><span lang="en">On top of the content delivered for your channels, we can publish the collaboration on our Instagram and TikTok accounts, as a Reel and stories. Your place is then discovered by our community of over 22,000 followers, and well beyond: more than 780,000 views last month.</span></p></div></div>
+  <div class="process">
+    <p class="eyebrow"><span lang="fr">Comment se passe une collaboration</span><span lang="en">How a collaboration works</span></p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</div></section>
+<section class="band" id="photos"><div class="wrap">
+  <div class="sel-h">
+    <p class="eyebrow"><span lang="fr">Portfolio photo</span><span lang="en">Photo portfolio</span></p>
+    <h2><span lang="fr">Le lieu, <em>toujours</em> en premier</span><span lang="en">The place, <em>always</em> first</span></h2>
+    <p><span lang="fr">Douze images choisies pour ce qu'elles donnent envie de vivre : la lumière, la matière, l'instant. Nous ne sommes là que pour aider vos futurs clients à s'y projeter.</span><span lang="en">Twelve images chosen for what they make people want to live: the light, the textures, the moment. We are only there to help your future guests picture themselves.</span></p>
+  </div>
+  <div class="sel" id="sel"></div>
+  <div class="sel-more"><button class="btn ghost" id="galOpen"><span lang="fr">Voir toute la galerie</span><span lang="en">See the full gallery</span> <small id="galN"></small></button></div>
+</div></section>
+<section class="band" id="monde"><div class="wrap">
+  <div class="mo-h">
+    <p class="eyebrow"><span lang="fr">Destinations</span><span lang="en">Destinations</span></p>
+    <h2><span lang="fr">De la Côte d'Azur <em>au bout du monde</em></span><span lang="en">From the Riviera <em>to the ends of the earth</em></span></h2>
+    <p><span lang="fr">Nous vivons sur la Riviera et nous tournons partout où votre lieu nous emmène. Touchez une destination.</span><span lang="en">We live on the Riviera and we film wherever your place takes us. Tap a destination.</span></p>
+    <div class="seg" role="tablist"><button role="tab" aria-selected="true" data-v="w"><span lang="fr">Le monde</span><span lang="en">The world</span></button><button role="tab" aria-selected="false" data-v="r"><span lang="fr">La Côte d'Azur</span><span lang="en">The Riviera</span></button></div>
+  </div>
+  <div class="mo-view on" id="mvW">
+    <div class="wmap">
+      <div class="wmap-svg"><svg id="wsvg" viewBox="150 10 720 300" aria-hidden="true">
+        <path class="wdots" d="M3.1 3.1h0M9.3 3.1h0M313.1 3.1h0M325.5 3.1h0M331.7 3.1h0M337.9 3.1h0M344.1 3.1h0M368.9 3.1h0M375.1 3.1h0M381.3 3.1h0M387.5 3.1h0M393.7 3.1h0M399.9 3.1h0M406.1 3.1h0M412.3 3.1h0M418.5 3.1h0M424.7 3.1h0M430.9 3.1h0M437.1 3.1h0M443.3 3.1h0M449.5 3.1h0M455.7 3.1h0M629.3 3.1h0M697.5 3.1h0M703.7 3.1h0M716.1 3.1h0M790.5 3.1h0M970.3 3.1h0M976.5 3.1h0M3.1 9.3h0M251.1 9.3h0M257.3 9.3h0M387.5 9.3h0M393.7 9.3h0M399.9 9.3h0M406.1 9.3h0M412.3 9.3h0M418.5 9.3h0M424.7 9.3h0M430.9 9.3h0M437.1 9.3h0M443.3 9.3h0M449.5 9.3h0M610.7 9.3h0M616.9 9.3h0M678.9 9.3h0M685.1 9.3h0M691.3 9.3h0M697.5 9.3h0M703.7 9.3h0M709.9 9.3h0M716.1 9.3h0M976.5 9.3h0M3.1 15.5h0M9.3 15.5h0M15.5 15.5h0M21.7 15.5h0M52.7 15.5h0M65.1 15.5h0M244.9 15.5h0M251.1 15.5h0M257.3 15.5h0M263.5 15.5h0M269.7 15.5h0M275.9 15.5h0M282.1 15.5h0M294.5 15.5h0M300.7 15.5h0M319.3 15.5h0M325.5 15.5h0M331.7 15.5h0M337.9 15.5h0M344.1 15.5h0M387.5 15.5h0M393.7 15.5h0M399.9 15.5h0M406.1 15.5h0M412.3 15.5h0M418.5 15.5h0M424.7 15.5h0M430.9 15.5h0M437.1 15.5h0M443.3 15.5h0M449.5 15.5h0M610.7 15.5h0M641.7 15.5h0M647.9 15.5h0M654.1 15.5h0M666.5 15.5h0M672.7 15.5h0M678.9 15.5h0M685.1 15.5h0M691.3 15.5h0M697.5 15.5h0M703.7 15.5h0M709.9 15.5h0M716.1 15.5h0M722.3 15.5h0M728.5 15.5h0M734.7 15.5h0M740.9 15.5h0M747.1 15.5h0M753.3 15.5h0M759.5 15.5h0M790.5 15.5h0M796.7 15.5h0M802.9 15.5h0M982.7 15.5h0M988.9 15.5h0M995.1 15.5h0M3.1 21.7h0M9.3 21.7h0M15.5 21.7h0M21.7 21.7h0M27.9 21.7h0M34.1 21.7h0M40.3 21.7h0M46.5 21.7h0M52.7 21.7h0M58.9 21.7h0M65.1 21.7h0M71.3 21.7h0M77.5 21.7h0M89.9 21.7h0M96.1 21.7h0M108.5 21.7h0M114.7 21.7h0M158.1 21.7h0M164.3 21.7h0M170.5 21.7h0M176.7 21.7h0M182.9 21.7h0M189.1 21.7h0M195.3 21.7h0M201.5 21.7h0M207.7 21.7h0M226.3 21.7h0M232.5 21.7h0M238.7 21.7h0M244.9 21.7h0M257.3 21.7h0M263.5 21.7h0M269.7 21.7h0M275.9 21.7h0M282.1 21.7h0M294.5 21.7h0M325.5 21.7h0M331.7 21.7h0M344.1 21.7h0M350.3 21.7h0M387.5 21.7h0M393.7 21.7h0M399.9 21.7h0M406.1 21.7h0M412.3 21.7h0M418.5 21.7h0M424.7 21.7h0M430.9 21.7h0M437.1 21.7h0M443.3 21.7h0M449.5 21.7h0M542.5 21.7h0M548.7 21.7h0M554.9 21.7h0M561.1 21.7h0M567.3 21.7h0M629.3 21.7h0M647.9 21.7h0M660.3 21.7h0M666.5 21.7h0M672.7 21.7h0M678.9 21.7h0M685.1 21.7h0M691.3 21.7h0M697.5 21.7h0M703.7 21.7h0M709.9 21.7h0M716.1 21.7h0M722.3 21.7h0M728.5 21.7h0M734.7 21.7h0M740.9 21.7h0M747.1 21.7h0M753.3 21.7h0M759.5 21.7h0M765.7 21.7h0M771.9 21.7h0M778.1 21.7h0M784.3 21.7h0M790.5 21.7h0M796.7 21.7h0M802.9 21.7h0M809.1 21.7h0M815.3 21.7h0M821.5 21.7h0M827.7 21.7h0M833.9 21.7h0M846.3 21.7h0M852.5 21.7h0M858.7 21.7h0M864.9 21.7h0M871.1 21.7h0M914.5 21.7h0M920.7 21.7h0M926.9 21.7h0M933.1 21.7h0M939.3 21.7h0M945.5 21.7h0M951.7 21.7h0M957.9 21.7h0M982.7 21.7h0M988.9 21.7h0M3.1 27.9h0M9.3 27.9h0M15.5 27.9h0M21.7 27.9h0M27.9 27.9h0M34.1 27.9h0M40.3 27.9h0M46.5 27.9h0M52.7 27.9h0M58.9 27.9h0M65.1 27.9h0M71.3 27.9h0M77.5 27.9h0M83.7 27.9h0M89.9 27.9h0M96.1 27.9h0M102.3 27.9h0M108.5 27.9h0M114.7 27.9h0M120.9 27.9h0M151.9 27.9h0M158.1 27.9h0M164.3 27.9h0M170.5 27.9h0M176.7 27.9h0M182.9 27.9h0M189.1 27.9h0M195.3 27.9h0M201.5 27.9h0M207.7 27.9h0M213.9 27.9h0M220.1 27.9h0M226.3 27.9h0M232.5 27.9h0M238.7 27.9h0M244.9 27.9h0M251.1 27.9h0M257.3 27.9h0M263.5 27.9h0M269.7 27.9h0M275.9 27.9h0M282.1 27.9h0M288.3 27.9h0M300.7 27.9h0M306.9 27.9h0M319.3 27.9h0M325.5 27.9h0M337.9 27.9h0M350.3 27.9h0M356.5 27.9h0M387.5 27.9h0M393.7 27.9h0M399.9 27.9h0M406.1 27.9h0M412.3 27.9h0M418.5 27.9h0M424.7 27.9h0M536.3 27.9h0M542.5 27.9h0M548.7 27.9h0M554.9 27.9h0M561.1 27.9h0M567.3 27.9h0M573.5 27.9h0M579.7 27.9h0M585.9 27.9h0M604.5 27.9h0M610.7 27.9h0M616.9 27.9h0M623.1 27.9h0M629.3 27.9h0M635.5 27.9h0M641.7 27.9h0M647.9 27.9h0M654.1 27.9h0M660.3 27.9h0M666.5 27.9h0M672.7 27.9h0M678.9 27.9h0M685.1 27.9h0M691.3 27.9h0M697.5 27.9h0M703.7 27.9h0M709.9 27.9h0M716.1 27.9h0M722.3 27.9h0M728.5 27.9h0M734.7 27.9h0M740.9 27.9h0M747.1 27.9h0M753.3 27.9h0M759.5 27.9h0M765.7 27.9h0M771.9 27.9h0M778.1 27.9h0M784.3 27.9h0M790.5 27.9h0M796.7 27.9h0M802.9 27.9h0M809.1 27.9h0M815.3 27.9h0M821.5 27.9h0M827.7 27.9h0M833.9 27.9h0M840.1 27.9h0M846.3 27.9h0M852.5 27.9h0M858.7 27.9h0M864.9 27.9h0M871.1 27.9h0M877.3 27.9h0M883.5 27.9h0M889.7 27.9h0M895.9 27.9h0M920.7 27.9h0M926.9 27.9h0M933.1 27.9h0M939.3 27.9h0M945.5 27.9h0M951.7 27.9h0M957.9 27.9h0M964.1 27.9h0M970.3 27.9h0M976.5 27.9h0M982.7 27.9h0M988.9 27.9h0M995.1 27.9h0M3.1 34.1h0M9.3 34.1h0M15.5 34.1h0M21.7 34.1h0M27.9 34.1h0M34.1 34.1h0M40.3 34.1h0M46.5 34.1h0M52.7 34.1h0M58.9 34.1h0M65.1 34.1h0M71.3 34.1h0M77.5 34.1h0M83.7 34.1h0M89.9 34.1h0M96.1 34.1h0M102.3 34.1h0M120.9 34.1h0M139.5 34.1h0M145.7 34.1h0M151.9 34.1h0M158.1 34.1h0M164.3 34.1h0M170.5 34.1h0M176.7 34.1h0M182.9 34.1h0M189.1 34.1h0M195.3 34.1h0M201.5 34.1h0M207.7 34.1h0M213.9 34.1h0M220.1 34.1h0M226.3 34.1h0M232.5 34.1h0M238.7 34.1h0M244.9 34.1h0M251.1 34.1h0M257.3 34.1h0M263.5 34.1h0M269.7 34.1h0M275.9 34.1h0M282.1 34.1h0M288.3 34.1h0M294.5 34.1h0M300.7 34.1h0M306.9 34.1h0M313.1 34.1h0M331.7 34.1h0M337.9 34.1h0M344.1 34.1h0M350.3 34.1h0M387.5 34.1h0M393.7 34.1h0M399.9 34.1h0M406.1 34.1h0M412.3 34.1h0M455.7 34.1h0M461.9 34.1h0M468.1 34.1h0M530.1 34.1h0M536.3 34.1h0M542.5 34.1h0M561.1 34.1h0M567.3 34.1h0M573.5 34.1h0M592.1 34.1h0M598.3 34.1h0M604.5 34.1h0M610.7 34.1h0M616.9 34.1h0M623.1 34.1h0M629.3 34.1h0M635.5 34.1h0M641.7 34.1h0M647.9 34.1h0M654.1 34.1h0M660.3 34.1h0M666.5 34.1h0M672.7 34.1h0M678.9 34.1h0M685.1 34.1h0M691.3 34.1h0M697.5 34.1h0M703.7 34.1h0M709.9 34.1h0M716.1 34.1h0M722.3 34.1h0M728.5 34.1h0M734.7 34.1h0M740.9 34.1h0M747.1 34.1h0M753.3 34.1h0M759.5 34.1h0M765.7 34.1h0M771.9 34.1h0M778.1 34.1h0M784.3 34.1h0M790.5 34.1h0M796.7 34.1h0M802.9 34.1h0M809.1 34.1h0M815.3 34.1h0M821.5 34.1h0M827.7 34.1h0M833.9 34.1h0M840.1 34.1h0M846.3 34.1h0M852.5 34.1h0M858.7 34.1h0M864.9 34.1h0M871.1 34.1h0M877.3 34.1h0M883.5 34.1h0M889.7 34.1h0M908.3 34.1h0M926.9 34.1h0M933.1 34.1h0M939.3 34.1h0M945.5 34.1h0M951.7 34.1h0M957.9 34.1h0M964.1 34.1h0M970.3 34.1h0M976.5 34.1h0M982.7 34.1h0M988.9 34.1h0M995.1 34.1h0M3.1 40.3h0M9.3 40.3h0M15.5 40.3h0M21.7 40.3h0M27.9 40.3h0M34.1 40.3h0M40.3 40.3h0M46.5 40.3h0M52.7 40.3h0M58.9 40.3h0M65.1 40.3h0M71.3 40.3h0M77.5 40.3h0M83.7 40.3h0M89.9 40.3h0M96.1 40.3h0M139.5 40.3h0M145.7 40.3h0M151.9 40.3h0M158.1 40.3h0M164.3 40.3h0M170.5 40.3h0M176.7 40.3h0M182.9 40.3h0M189.1 40.3h0M195.3 40.3h0M201.5 40.3h0M207.7 40.3h0M213.9 40.3h0M220.1 40.3h0M226.3 40.3h0M232.5 40.3h0M238.7 40.3h0M244.9 40.3h0M251.1 40.3h0M257.3 40.3h0M263.5 40.3h0M269.7 40.3h0M275.9 40.3h0M282.1 40.3h0M288.3 40.3h0M294.5 40.3h0M344.1 40.3h0M393.7 40.3h0M399.9 40.3h0M406.1 40.3h0M517.7 40.3h0M523.9 40.3h0M530.1 40.3h0M536.3 40.3h0M548.7 40.3h0M554.9 40.3h0M561.1 40.3h0M567.3 40.3h0M573.5 40.3h0M579.7 40.3h0M585.9 40.3h0M592.1 40.3h0M598.3 40.3h0M604.5 40.3h0M610.7 40.3h0M616.9 40.3h0M623.1 40.3h0M629.3 40.3h0M635.5 40.3h0M641.7 40.3h0M647.9 40.3h0M654.1 40.3h0M660.3 40.3h0M666.5 40.3h0M672.7 40.3h0M678.9 40.3h0M685.1 40.3h0M691.3 40.3h0M697.5 40.3h0M703.7 40.3h0M709.9 40.3h0M716.1 40.3h0M722.3 40.3h0M728.5 40.3h0M734.7 40.3h0M740.9 40.3h0M747.1 40.3h0M753.3 40.3h0M759.5 40.3h0M765.7 40.3h0M771.9 40.3h0M778.1 40.3h0M784.3 40.3h0M790.5 40.3h0M796.7 40.3h0M802.9 40.3h0M809.1 40.3h0M815.3 40.3h0M821.5 40.3h0M827.7 40.3h0M833.9 40.3h0M840.1 40.3h0M846.3 40.3h0M852.5 40.3h0M858.7 40.3h0M864.9 40.3h0M871.1 40.3h0M877.3 40.3h0M883.5 40.3h0M889.7 40.3h0M895.9 40.3h0M939.3 40.3h0M945.5 40.3h0M951.7 40.3h0M957.9 40.3h0M964.1 40.3h0M970.3 40.3h0M976.5 40.3h0M982.7 40.3h0M988.9 40.3h0M995.1 40.3h0M3.1 46.5h0M9.3 46.5h0M15.5 46.5h0M21.7 46.5h0M27.9 46.5h0M34.1 46.5h0M58.9 46.5h0M65.1 46.5h0M71.3 46.5h0M127.1 46.5h0M133.3 46.5h0M139.5 46.5h0M145.7 46.5h0M151.9 46.5h0M170.5 46.5h0M176.7 46.5h0M182.9 46.5h0M189.1 46.5h0M195.3 46.5h0M201.5 46.5h0M207.7 46.5h0M213.9 46.5h0M220.1 46.5h0M226.3 46.5h0M232.5 46.5h0M238.7 46.5h0M244.9 46.5h0M251.1 46.5h0M257.3 46.5h0M263.5 46.5h0M269.7 46.5h0M275.9 46.5h0M282.1 46.5h0M325.5 46.5h0M331.7 46.5h0M337.9 46.5h0M399.9 46.5h0M511.5 46.5h0M517.7 46.5h0M523.9 46.5h0M530.1 46.5h0M536.3 46.5h0M548.7 46.5h0M554.9 46.5h0M561.1 46.5h0M567.3 46.5h0M573.5 46.5h0M579.7 46.5h0M585.9 46.5h0M592.1 46.5h0M598.3 46.5h0M604.5 46.5h0M610.7 46.5h0M616.9 46.5h0M623.1 46.5h0M629.3 46.5h0M635.5 46.5h0M641.7 46.5h0M647.9 46.5h0M654.1 46.5h0M660.3 46.5h0M666.5 46.5h0M672.7 46.5h0M678.9 46.5h0M685.1 46.5h0M691.3 46.5h0M697.5 46.5h0M703.7 46.5h0M709.9 46.5h0M716.1 46.5h0M722.3 46.5h0M728.5 46.5h0M734.7 46.5h0M740.9 46.5h0M747.1 46.5h0M753.3 46.5h0M759.5 46.5h0M765.7 46.5h0M771.9 46.5h0M778.1 46.5h0M784.3 46.5h0M790.5 46.5h0M796.7 46.5h0M802.9 46.5h0M809.1 46.5h0M815.3 46.5h0M821.5 46.5h0M827.7 46.5h0M833.9 46.5h0M840.1 46.5h0M846.3 46.5h0M871.1 46.5h0M877.3 46.5h0M883.5 46.5h0M945.5 46.5h0M951.7 46.5h0M957.9 46.5h0M964.1 46.5h0M970.3 46.5h0M976.5 46.5h0M988.9 46.5h0M995.1 46.5h0M40.3 52.7h0M139.5 52.7h0M145.7 52.7h0M189.1 52.7h0M195.3 52.7h0M201.5 52.7h0M207.7 52.7h0M213.9 52.7h0M220.1 52.7h0M226.3 52.7h0M232.5 52.7h0M238.7 52.7h0M244.9 52.7h0M251.1 52.7h0M257.3 52.7h0M263.5 52.7h0M269.7 52.7h0M275.9 52.7h0M282.1 52.7h0M325.5 52.7h0M331.7 52.7h0M337.9 52.7h0M350.3 52.7h0M517.7 52.7h0M530.1 52.7h0M536.3 52.7h0M554.9 52.7h0M561.1 52.7h0M567.3 52.7h0M573.5 52.7h0M579.7 52.7h0M585.9 52.7h0M592.1 52.7h0M598.3 52.7h0M604.5 52.7h0M610.7 52.7h0M616.9 52.7h0M623.1 52.7h0M629.3 52.7h0M635.5 52.7h0M641.7 52.7h0M647.9 52.7h0M654.1 52.7h0M660.3 52.7h0M666.5 52.7h0M672.7 52.7h0M678.9 52.7h0M685.1 52.7h0M691.3 52.7h0M697.5 52.7h0M703.7 52.7h0M709.9 52.7h0M716.1 52.7h0M722.3 52.7h0M728.5 52.7h0M734.7 52.7h0M740.9 52.7h0M747.1 52.7h0M753.3 52.7h0M759.5 52.7h0M765.7 52.7h0M771.9 52.7h0M778.1 52.7h0M784.3 52.7h0M790.5 52.7h0M796.7 52.7h0M802.9 52.7h0M809.1 52.7h0M815.3 52.7h0M821.5 52.7h0M871.1 52.7h0M964.1 52.7h0M970.3 52.7h0M27.9 58.9h0M34.1 58.9h0M40.3 58.9h0M189.1 58.9h0M195.3 58.9h0M201.5 58.9h0M207.7 58.9h0M213.9 58.9h0M220.1 58.9h0M226.3 58.9h0M232.5 58.9h0M238.7 58.9h0M244.9 58.9h0M251.1 58.9h0M257.3 58.9h0M263.5 58.9h0M269.7 58.9h0M275.9 58.9h0M282.1 58.9h0M288.3 58.9h0M325.5 58.9h0M331.7 58.9h0M337.9 58.9h0M344.1 58.9h0M350.3 58.9h0M486.7 58.9h0M492.9 58.9h0M523.9 58.9h0M530.1 58.9h0M536.3 58.9h0M554.9 58.9h0M561.1 58.9h0M567.3 58.9h0M573.5 58.9h0M579.7 58.9h0M585.9 58.9h0M592.1 58.9h0M598.3 58.9h0M604.5 58.9h0M610.7 58.9h0M616.9 58.9h0M623.1 58.9h0M629.3 58.9h0M635.5 58.9h0M641.7 58.9h0M647.9 58.9h0M654.1 58.9h0M660.3 58.9h0M666.5 58.9h0M672.7 58.9h0M678.9 58.9h0M685.1 58.9h0M691.3 58.9h0M697.5 58.9h0M703.7 58.9h0M709.9 58.9h0M716.1 58.9h0M722.3 58.9h0M728.5 58.9h0M734.7 58.9h0M740.9 58.9h0M747.1 58.9h0M753.3 58.9h0M759.5 58.9h0M765.7 58.9h0M771.9 58.9h0M778.1 58.9h0M784.3 58.9h0M790.5 58.9h0M796.7 58.9h0M802.9 58.9h0M809.1 58.9h0M815.3 58.9h0M821.5 58.9h0M864.9 58.9h0M871.1 58.9h0M877.3 58.9h0M970.3 58.9h0M21.7 65.1h0M27.9 65.1h0M195.3 65.1h0M201.5 65.1h0M207.7 65.1h0M213.9 65.1h0M220.1 65.1h0M226.3 65.1h0M232.5 65.1h0M238.7 65.1h0M244.9 65.1h0M251.1 65.1h0M257.3 65.1h0M263.5 65.1h0M269.7 65.1h0M275.9 65.1h0M282.1 65.1h0M288.3 65.1h0M294.5 65.1h0M300.7 65.1h0M313.1 65.1h0M319.3 65.1h0M325.5 65.1h0M331.7 65.1h0M337.9 65.1h0M344.1 65.1h0M350.3 65.1h0M356.5 65.1h0M362.7 65.1h0M492.9 65.1h0M542.5 65.1h0M548.7 65.1h0M554.9 65.1h0M561.1 65.1h0M567.3 65.1h0M573.5 65.1h0M579.7 65.1h0M585.9 65.1h0M592.1 65.1h0M598.3 65.1h0M604.5 65.1h0M610.7 65.1h0M616.9 65.1h0M623.1 65.1h0M629.3 65.1h0M635.5 65.1h0M641.7 65.1h0M647.9 65.1h0M654.1 65.1h0M660.3 65.1h0M666.5 65.1h0M672.7 65.1h0M678.9 65.1h0M685.1 65.1h0M691.3 65.1h0M697.5 65.1h0M703.7 65.1h0M709.9 65.1h0M716.1 65.1h0M722.3 65.1h0M728.5 65.1h0M734.7 65.1h0M740.9 65.1h0M747.1 65.1h0M753.3 65.1h0M759.5 65.1h0M765.7 65.1h0M771.9 65.1h0M778.1 65.1h0M784.3 65.1h0M790.5 65.1h0M796.7 65.1h0M802.9 65.1h0M809.1 65.1h0M815.3 65.1h0M821.5 65.1h0M871.1 65.1h0M877.3 65.1h0M15.5 71.3h0M195.3 71.3h0M201.5 71.3h0M207.7 71.3h0M213.9 71.3h0M220.1 71.3h0M226.3 71.3h0M232.5 71.3h0M238.7 71.3h0M244.9 71.3h0M251.1 71.3h0M257.3 71.3h0M263.5 71.3h0M269.7 71.3h0M275.9 71.3h0M282.1 71.3h0M288.3 71.3h0M294.5 71.3h0M300.7 71.3h0M313.1 71.3h0M319.3 71.3h0M325.5 71.3h0M331.7 71.3h0M337.9 71.3h0M344.1 71.3h0M350.3 71.3h0M356.5 71.3h0M362.7 71.3h0M480.5 71.3h0M492.9 71.3h0M499.1 71.3h0M511.5 71.3h0M517.7 71.3h0M523.9 71.3h0M530.1 71.3h0M536.3 71.3h0M542.5 71.3h0M548.7 71.3h0M554.9 71.3h0M561.1 71.3h0M567.3 71.3h0M573.5 71.3h0M579.7 71.3h0M585.9 71.3h0M592.1 71.3h0M598.3 71.3h0M604.5 71.3h0M610.7 71.3h0M616.9 71.3h0M623.1 71.3h0M629.3 71.3h0M635.5 71.3h0M641.7 71.3h0M647.9 71.3h0M654.1 71.3h0M660.3 71.3h0M666.5 71.3h0M672.7 71.3h0M678.9 71.3h0M685.1 71.3h0M691.3 71.3h0M697.5 71.3h0M703.7 71.3h0M709.9 71.3h0M716.1 71.3h0M722.3 71.3h0M728.5 71.3h0M734.7 71.3h0M740.9 71.3h0M747.1 71.3h0M753.3 71.3h0M759.5 71.3h0M765.7 71.3h0M771.9 71.3h0M778.1 71.3h0M784.3 71.3h0M790.5 71.3h0M796.7 71.3h0M802.9 71.3h0M809.1 71.3h0M815.3 71.3h0M821.5 71.3h0M827.7 71.3h0M833.9 71.3h0M840.1 71.3h0M877.3 71.3h0M201.5 77.5h0M207.7 77.5h0M213.9 77.5h0M220.1 77.5h0M226.3 77.5h0M232.5 77.5h0M238.7 77.5h0M244.9 77.5h0M251.1 77.5h0M257.3 77.5h0M263.5 77.5h0M269.7 77.5h0M275.9 77.5h0M282.1 77.5h0M288.3 77.5h0M294.5 77.5h0M300.7 77.5h0M306.9 77.5h0M313.1 77.5h0M319.3 77.5h0M325.5 77.5h0M331.7 77.5h0M337.9 77.5h0M344.1 77.5h0M350.3 77.5h0M362.7 77.5h0M505.3 77.5h0M511.5 77.5h0M517.7 77.5h0M523.9 77.5h0M530.1 77.5h0M536.3 77.5h0M542.5 77.5h0M548.7 77.5h0M554.9 77.5h0M561.1 77.5h0M567.3 77.5h0M573.5 77.5h0M579.7 77.5h0M585.9 77.5h0M592.1 77.5h0M598.3 77.5h0M604.5 77.5h0M610.7 77.5h0M616.9 77.5h0M623.1 77.5h0M629.3 77.5h0M635.5 77.5h0M641.7 77.5h0M647.9 77.5h0M654.1 77.5h0M660.3 77.5h0M666.5 77.5h0M672.7 77.5h0M678.9 77.5h0M685.1 77.5h0M691.3 77.5h0M697.5 77.5h0M703.7 77.5h0M709.9 77.5h0M716.1 77.5h0M722.3 77.5h0M728.5 77.5h0M734.7 77.5h0M740.9 77.5h0M747.1 77.5h0M753.3 77.5h0M759.5 77.5h0M765.7 77.5h0M771.9 77.5h0M778.1 77.5h0M784.3 77.5h0M790.5 77.5h0M796.7 77.5h0M802.9 77.5h0M809.1 77.5h0M815.3 77.5h0M821.5 77.5h0M827.7 77.5h0M833.9 77.5h0M840.1 77.5h0M846.3 77.5h0M195.3 83.7h0M201.5 83.7h0M207.7 83.7h0M213.9 83.7h0M220.1 83.7h0M226.3 83.7h0M232.5 83.7h0M238.7 83.7h0M244.9 83.7h0M251.1 83.7h0M257.3 83.7h0M263.5 83.7h0M269.7 83.7h0M275.9 83.7h0M282.1 83.7h0M288.3 83.7h0M294.5 83.7h0M300.7 83.7h0M306.9 83.7h0M313.1 83.7h0M319.3 83.7h0M325.5 83.7h0M337.9 83.7h0M362.7 83.7h0M368.9 83.7h0M492.9 83.7h0M499.1 83.7h0M505.3 83.7h0M511.5 83.7h0M517.7 83.7h0M523.9 83.7h0M530.1 83.7h0M536.3 83.7h0M542.5 83.7h0M548.7 83.7h0M554.9 83.7h0M561.1 83.7h0M567.3 83.7h0M573.5 83.7h0M579.7 83.7h0M585.9 83.7h0M592.1 83.7h0M598.3 83.7h0M604.5 83.7h0M610.7 83.7h0M616.9 83.7h0M623.1 83.7h0M629.3 83.7h0M635.5 83.7h0M641.7 83.7h0M647.9 83.7h0M654.1 83.7h0M660.3 83.7h0M666.5 83.7h0M672.7 83.7h0M678.9 83.7h0M685.1 83.7h0M691.3 83.7h0M697.5 83.7h0M703.7 83.7h0M709.9 83.7h0M716.1 83.7h0M722.3 83.7h0M728.5 83.7h0M734.7 83.7h0M740.9 83.7h0M747.1 83.7h0M753.3 83.7h0M759.5 83.7h0M765.7 83.7h0M771.9 83.7h0M778.1 83.7h0M784.3 83.7h0M790.5 83.7h0M796.7 83.7h0M802.9 83.7h0M809.1 83.7h0M815.3 83.7h0M821.5 83.7h0M827.7 83.7h0M833.9 83.7h0M840.1 83.7h0M195.3 89.9h0M201.5 89.9h0M207.7 89.9h0M213.9 89.9h0M220.1 89.9h0M226.3 89.9h0M232.5 89.9h0M238.7 89.9h0M244.9 89.9h0M251.1 89.9h0M257.3 89.9h0M263.5 89.9h0M269.7 89.9h0M275.9 89.9h0M282.1 89.9h0M288.3 89.9h0M294.5 89.9h0M300.7 89.9h0M306.9 89.9h0M313.1 89.9h0M319.3 89.9h0M325.5 89.9h0M331.7 89.9h0M337.9 89.9h0M499.1 89.9h0M505.3 89.9h0M511.5 89.9h0M517.7 89.9h0M523.9 89.9h0M530.1 89.9h0M536.3 89.9h0M542.5 89.9h0M548.7 89.9h0M554.9 89.9h0M561.1 89.9h0M567.3 89.9h0M573.5 89.9h0M585.9 89.9h0M598.3 89.9h0M604.5 89.9h0M610.7 89.9h0M616.9 89.9h0M635.5 89.9h0M641.7 89.9h0M647.9 89.9h0M654.1 89.9h0M660.3 89.9h0M666.5 89.9h0M672.7 89.9h0M678.9 89.9h0M685.1 89.9h0M691.3 89.9h0M697.5 89.9h0M703.7 89.9h0M709.9 89.9h0M716.1 89.9h0M722.3 89.9h0M728.5 89.9h0M734.7 89.9h0M740.9 89.9h0M747.1 89.9h0M753.3 89.9h0M759.5 89.9h0M765.7 89.9h0M771.9 89.9h0M778.1 89.9h0M784.3 89.9h0M790.5 89.9h0M796.7 89.9h0M802.9 89.9h0M809.1 89.9h0M815.3 89.9h0M821.5 89.9h0M827.7 89.9h0M833.9 89.9h0M840.1 89.9h0M852.5 89.9h0M189.1 96.1h0M195.3 96.1h0M201.5 96.1h0M207.7 96.1h0M213.9 96.1h0M220.1 96.1h0M226.3 96.1h0M232.5 96.1h0M238.7 96.1h0M244.9 96.1h0M251.1 96.1h0M257.3 96.1h0M263.5 96.1h0M269.7 96.1h0M275.9 96.1h0M282.1 96.1h0M288.3 96.1h0M294.5 96.1h0M300.7 96.1h0M306.9 96.1h0M313.1 96.1h0M319.3 96.1h0M325.5 96.1h0M337.9 96.1h0M499.1 96.1h0M505.3 96.1h0M511.5 96.1h0M517.7 96.1h0M523.9 96.1h0M530.1 96.1h0M542.5 96.1h0M548.7 96.1h0M554.9 96.1h0M561.1 96.1h0M567.3 96.1h0M585.9 96.1h0M598.3 96.1h0M604.5 96.1h0M610.7 96.1h0M616.9 96.1h0M629.3 96.1h0M635.5 96.1h0M641.7 96.1h0M647.9 96.1h0M654.1 96.1h0M660.3 96.1h0M666.5 96.1h0M672.7 96.1h0M678.9 96.1h0M685.1 96.1h0M691.3 96.1h0M697.5 96.1h0M703.7 96.1h0M709.9 96.1h0M716.1 96.1h0M722.3 96.1h0M728.5 96.1h0M734.7 96.1h0M740.9 96.1h0M747.1 96.1h0M753.3 96.1h0M759.5 96.1h0M765.7 96.1h0M771.9 96.1h0M778.1 96.1h0M784.3 96.1h0M790.5 96.1h0M796.7 96.1h0M802.9 96.1h0M809.1 96.1h0M815.3 96.1h0M821.5 96.1h0M827.7 96.1h0M833.9 96.1h0M840.1 96.1h0M189.1 102.3h0M195.3 102.3h0M201.5 102.3h0M207.7 102.3h0M213.9 102.3h0M220.1 102.3h0M226.3 102.3h0M232.5 102.3h0M238.7 102.3h0M244.9 102.3h0M251.1 102.3h0M257.3 102.3h0M263.5 102.3h0M269.7 102.3h0M275.9 102.3h0M282.1 102.3h0M288.3 102.3h0M294.5 102.3h0M300.7 102.3h0M306.9 102.3h0M313.1 102.3h0M319.3 102.3h0M480.5 102.3h0M486.7 102.3h0M492.9 102.3h0M499.1 102.3h0M505.3 102.3h0M523.9 102.3h0M530.1 102.3h0M548.7 102.3h0M554.9 102.3h0M561.1 102.3h0M567.3 102.3h0M610.7 102.3h0M616.9 102.3h0M635.5 102.3h0M641.7 102.3h0M647.9 102.3h0M654.1 102.3h0M660.3 102.3h0M666.5 102.3h0M672.7 102.3h0M678.9 102.3h0M685.1 102.3h0M691.3 102.3h0M697.5 102.3h0M703.7 102.3h0M709.9 102.3h0M716.1 102.3h0M722.3 102.3h0M728.5 102.3h0M734.7 102.3h0M740.9 102.3h0M747.1 102.3h0M753.3 102.3h0M759.5 102.3h0M765.7 102.3h0M771.9 102.3h0M778.1 102.3h0M784.3 102.3h0M790.5 102.3h0M796.7 102.3h0M802.9 102.3h0M809.1 102.3h0M815.3 102.3h0M821.5 102.3h0M827.7 102.3h0M858.7 102.3h0M182.9 108.5h0M189.1 108.5h0M195.3 108.5h0M201.5 108.5h0M207.7 108.5h0M213.9 108.5h0M220.1 108.5h0M226.3 108.5h0M232.5 108.5h0M238.7 108.5h0M244.9 108.5h0M251.1 108.5h0M257.3 108.5h0M263.5 108.5h0M269.7 108.5h0M275.9 108.5h0M282.1 108.5h0M288.3 108.5h0M294.5 108.5h0M300.7 108.5h0M306.9 108.5h0M313.1 108.5h0M480.5 108.5h0M486.7 108.5h0M492.9 108.5h0M499.1 108.5h0M523.9 108.5h0M542.5 108.5h0M554.9 108.5h0M567.3 108.5h0M579.7 108.5h0M585.9 108.5h0M592.1 108.5h0M598.3 108.5h0M604.5 108.5h0M610.7 108.5h0M616.9 108.5h0M623.1 108.5h0M635.5 108.5h0M641.7 108.5h0M647.9 108.5h0M654.1 108.5h0M660.3 108.5h0M666.5 108.5h0M672.7 108.5h0M678.9 108.5h0M685.1 108.5h0M691.3 108.5h0M697.5 108.5h0M703.7 108.5h0M709.9 108.5h0M716.1 108.5h0M722.3 108.5h0M728.5 108.5h0M734.7 108.5h0M740.9 108.5h0M747.1 108.5h0M753.3 108.5h0M759.5 108.5h0M765.7 108.5h0M771.9 108.5h0M778.1 108.5h0M784.3 108.5h0M790.5 108.5h0M796.7 108.5h0M802.9 108.5h0M815.3 108.5h0M821.5 108.5h0M827.7 108.5h0M858.7 108.5h0M182.9 114.7h0M189.1 114.7h0M195.3 114.7h0M201.5 114.7h0M207.7 114.7h0M213.9 114.7h0M220.1 114.7h0M226.3 114.7h0M232.5 114.7h0M238.7 114.7h0M244.9 114.7h0M251.1 114.7h0M257.3 114.7h0M263.5 114.7h0M269.7 114.7h0M275.9 114.7h0M282.1 114.7h0M288.3 114.7h0M294.5 114.7h0M300.7 114.7h0M480.5 114.7h0M486.7 114.7h0M492.9 114.7h0M499.1 114.7h0M542.5 114.7h0M554.9 114.7h0M573.5 114.7h0M579.7 114.7h0M585.9 114.7h0M592.1 114.7h0M598.3 114.7h0M604.5 114.7h0M610.7 114.7h0M616.9 114.7h0M623.1 114.7h0M641.7 114.7h0M647.9 114.7h0M654.1 114.7h0M660.3 114.7h0M666.5 114.7h0M672.7 114.7h0M678.9 114.7h0M685.1 114.7h0M691.3 114.7h0M697.5 114.7h0M703.7 114.7h0M709.9 114.7h0M716.1 114.7h0M722.3 114.7h0M728.5 114.7h0M734.7 114.7h0M740.9 114.7h0M747.1 114.7h0M753.3 114.7h0M759.5 114.7h0M765.7 114.7h0M771.9 114.7h0M778.1 114.7h0M784.3 114.7h0M790.5 114.7h0M796.7 114.7h0M827.7 114.7h0M189.1 120.9h0M195.3 120.9h0M201.5 120.9h0M207.7 120.9h0M213.9 120.9h0M220.1 120.9h0M226.3 120.9h0M232.5 120.9h0M238.7 120.9h0M244.9 120.9h0M251.1 120.9h0M257.3 120.9h0M263.5 120.9h0M269.7 120.9h0M275.9 120.9h0M282.1 120.9h0M288.3 120.9h0M294.5 120.9h0M300.7 120.9h0M486.7 120.9h0M492.9 120.9h0M511.5 120.9h0M517.7 120.9h0M523.9 120.9h0M567.3 120.9h0M573.5 120.9h0M585.9 120.9h0M592.1 120.9h0M598.3 120.9h0M604.5 120.9h0M610.7 120.9h0M616.9 120.9h0M623.1 120.9h0M629.3 120.9h0M641.7 120.9h0M647.9 120.9h0M654.1 120.9h0M660.3 120.9h0M666.5 120.9h0M672.7 120.9h0M678.9 120.9h0M685.1 120.9h0M691.3 120.9h0M697.5 120.9h0M703.7 120.9h0M709.9 120.9h0M716.1 120.9h0M722.3 120.9h0M728.5 120.9h0M734.7 120.9h0M740.9 120.9h0M747.1 120.9h0M753.3 120.9h0M759.5 120.9h0M765.7 120.9h0M771.9 120.9h0M778.1 120.9h0M784.3 120.9h0M790.5 120.9h0M796.7 120.9h0M802.9 120.9h0M809.1 120.9h0M815.3 120.9h0M827.7 120.9h0M833.9 120.9h0M858.7 120.9h0M864.9 120.9h0M189.1 127.1h0M195.3 127.1h0M201.5 127.1h0M207.7 127.1h0M213.9 127.1h0M220.1 127.1h0M226.3 127.1h0M232.5 127.1h0M238.7 127.1h0M244.9 127.1h0M251.1 127.1h0M257.3 127.1h0M263.5 127.1h0M269.7 127.1h0M275.9 127.1h0M282.1 127.1h0M288.3 127.1h0M294.5 127.1h0M486.7 127.1h0M492.9 127.1h0M499.1 127.1h0M505.3 127.1h0M511.5 127.1h0M517.7 127.1h0M523.9 127.1h0M585.9 127.1h0M598.3 127.1h0M604.5 127.1h0M610.7 127.1h0M616.9 127.1h0M623.1 127.1h0M629.3 127.1h0M635.5 127.1h0M641.7 127.1h0M647.9 127.1h0M654.1 127.1h0M660.3 127.1h0M666.5 127.1h0M672.7 127.1h0M678.9 127.1h0M685.1 127.1h0M691.3 127.1h0M697.5 127.1h0M703.7 127.1h0M709.9 127.1h0M716.1 127.1h0M722.3 127.1h0M728.5 127.1h0M734.7 127.1h0M740.9 127.1h0M747.1 127.1h0M753.3 127.1h0M759.5 127.1h0M765.7 127.1h0M771.9 127.1h0M778.1 127.1h0M784.3 127.1h0M790.5 127.1h0M796.7 127.1h0M802.9 127.1h0M809.1 127.1h0M846.3 127.1h0M852.5 127.1h0M858.7 127.1h0M195.3 133.3h0M201.5 133.3h0M207.7 133.3h0M213.9 133.3h0M220.1 133.3h0M226.3 133.3h0M232.5 133.3h0M238.7 133.3h0M244.9 133.3h0M251.1 133.3h0M257.3 133.3h0M263.5 133.3h0M269.7 133.3h0M275.9 133.3h0M282.1 133.3h0M288.3 133.3h0M480.5 133.3h0M486.7 133.3h0M492.9 133.3h0M499.1 133.3h0M505.3 133.3h0M511.5 133.3h0M517.7 133.3h0M523.9 133.3h0M530.1 133.3h0M598.3 133.3h0M604.5 133.3h0M610.7 133.3h0M616.9 133.3h0M623.1 133.3h0M629.3 133.3h0M635.5 133.3h0M641.7 133.3h0M647.9 133.3h0M654.1 133.3h0M660.3 133.3h0M666.5 133.3h0M672.7 133.3h0M678.9 133.3h0M685.1 133.3h0M691.3 133.3h0M697.5 133.3h0M703.7 133.3h0M709.9 133.3h0M716.1 133.3h0M722.3 133.3h0M728.5 133.3h0M734.7 133.3h0M740.9 133.3h0M747.1 133.3h0M753.3 133.3h0M759.5 133.3h0M765.7 133.3h0M771.9 133.3h0M778.1 133.3h0M784.3 133.3h0M790.5 133.3h0M796.7 133.3h0M802.9 133.3h0M809.1 133.3h0M815.3 133.3h0M840.1 133.3h0M846.3 133.3h0M195.3 139.5h0M201.5 139.5h0M207.7 139.5h0M213.9 139.5h0M220.1 139.5h0M226.3 139.5h0M232.5 139.5h0M238.7 139.5h0M244.9 139.5h0M251.1 139.5h0M257.3 139.5h0M263.5 139.5h0M269.7 139.5h0M275.9 139.5h0M282.1 139.5h0M474.3 139.5h0M480.5 139.5h0M486.7 139.5h0M492.9 139.5h0M499.1 139.5h0M505.3 139.5h0M511.5 139.5h0M517.7 139.5h0M523.9 139.5h0M530.1 139.5h0M536.3 139.5h0M542.5 139.5h0M554.9 139.5h0M561.1 139.5h0M567.3 139.5h0M573.5 139.5h0M579.7 139.5h0M585.9 139.5h0M592.1 139.5h0M598.3 139.5h0M604.5 139.5h0M610.7 139.5h0M616.9 139.5h0M623.1 139.5h0M629.3 139.5h0M635.5 139.5h0M641.7 139.5h0M647.9 139.5h0M654.1 139.5h0M660.3 139.5h0M666.5 139.5h0M672.7 139.5h0M678.9 139.5h0M685.1 139.5h0M691.3 139.5h0M697.5 139.5h0M703.7 139.5h0M709.9 139.5h0M716.1 139.5h0M722.3 139.5h0M728.5 139.5h0M734.7 139.5h0M740.9 139.5h0M747.1 139.5h0M753.3 139.5h0M759.5 139.5h0M765.7 139.5h0M771.9 139.5h0M778.1 139.5h0M784.3 139.5h0M790.5 139.5h0M796.7 139.5h0M802.9 139.5h0M809.1 139.5h0M815.3 139.5h0M821.5 139.5h0M195.3 145.7h0M201.5 145.7h0M207.7 145.7h0M213.9 145.7h0M220.1 145.7h0M226.3 145.7h0M232.5 145.7h0M238.7 145.7h0M244.9 145.7h0M282.1 145.7h0M474.3 145.7h0M480.5 145.7h0M486.7 145.7h0M492.9 145.7h0M499.1 145.7h0M505.3 145.7h0M511.5 145.7h0M517.7 145.7h0M523.9 145.7h0M530.1 145.7h0M536.3 145.7h0M542.5 145.7h0M548.7 145.7h0M554.9 145.7h0M561.1 145.7h0M567.3 145.7h0M573.5 145.7h0M579.7 145.7h0M585.9 145.7h0M592.1 145.7h0M598.3 145.7h0M604.5 145.7h0M610.7 145.7h0M616.9 145.7h0M623.1 145.7h0M635.5 145.7h0M641.7 145.7h0M647.9 145.7h0M654.1 145.7h0M660.3 145.7h0M666.5 145.7h0M672.7 145.7h0M678.9 145.7h0M685.1 145.7h0M691.3 145.7h0M697.5 145.7h0M703.7 145.7h0M709.9 145.7h0M716.1 145.7h0M722.3 145.7h0M728.5 145.7h0M734.7 145.7h0M740.9 145.7h0M747.1 145.7h0M753.3 145.7h0M759.5 145.7h0M765.7 145.7h0M771.9 145.7h0M778.1 145.7h0M784.3 145.7h0M790.5 145.7h0M796.7 145.7h0M802.9 145.7h0M809.1 145.7h0M815.3 145.7h0M821.5 145.7h0M195.3 151.9h0M207.7 151.9h0M213.9 151.9h0M220.1 151.9h0M226.3 151.9h0M232.5 151.9h0M282.1 151.9h0M468.1 151.9h0M474.3 151.9h0M480.5 151.9h0M486.7 151.9h0M492.9 151.9h0M499.1 151.9h0M505.3 151.9h0M511.5 151.9h0M517.7 151.9h0M523.9 151.9h0M530.1 151.9h0M536.3 151.9h0M542.5 151.9h0M548.7 151.9h0M554.9 151.9h0M561.1 151.9h0M567.3 151.9h0M573.5 151.9h0M579.7 151.9h0M585.9 151.9h0M598.3 151.9h0M604.5 151.9h0M610.7 151.9h0M616.9 151.9h0M623.1 151.9h0M629.3 151.9h0M641.7 151.9h0M647.9 151.9h0M654.1 151.9h0M660.3 151.9h0M666.5 151.9h0M672.7 151.9h0M678.9 151.9h0M685.1 151.9h0M691.3 151.9h0M697.5 151.9h0M703.7 151.9h0M709.9 151.9h0M716.1 151.9h0M722.3 151.9h0M728.5 151.9h0M734.7 151.9h0M740.9 151.9h0M747.1 151.9h0M753.3 151.9h0M759.5 151.9h0M765.7 151.9h0M771.9 151.9h0M778.1 151.9h0M784.3 151.9h0M790.5 151.9h0M796.7 151.9h0M802.9 151.9h0M809.1 151.9h0M815.3 151.9h0M821.5 151.9h0M207.7 158.1h0M213.9 158.1h0M220.1 158.1h0M226.3 158.1h0M232.5 158.1h0M282.1 158.1h0M461.9 158.1h0M468.1 158.1h0M474.3 158.1h0M480.5 158.1h0M486.7 158.1h0M492.9 158.1h0M499.1 158.1h0M505.3 158.1h0M511.5 158.1h0M517.7 158.1h0M523.9 158.1h0M530.1 158.1h0M536.3 158.1h0M542.5 158.1h0M548.7 158.1h0M554.9 158.1h0M561.1 158.1h0M567.3 158.1h0M573.5 158.1h0M579.7 158.1h0M585.9 158.1h0M592.1 158.1h0M604.5 158.1h0M610.7 158.1h0M616.9 158.1h0M623.1 158.1h0M629.3 158.1h0M635.5 158.1h0M666.5 158.1h0M685.1 158.1h0M691.3 158.1h0M697.5 158.1h0M703.7 158.1h0M709.9 158.1h0M716.1 158.1h0M722.3 158.1h0M728.5 158.1h0M734.7 158.1h0M740.9 158.1h0M747.1 158.1h0M753.3 158.1h0M759.5 158.1h0M765.7 158.1h0M771.9 158.1h0M778.1 158.1h0M784.3 158.1h0M790.5 158.1h0M796.7 158.1h0M802.9 158.1h0M809.1 158.1h0M815.3 158.1h0M213.9 164.3h0M220.1 164.3h0M226.3 164.3h0M232.5 164.3h0M461.9 164.3h0M468.1 164.3h0M474.3 164.3h0M480.5 164.3h0M486.7 164.3h0M492.9 164.3h0M499.1 164.3h0M505.3 164.3h0M511.5 164.3h0M517.7 164.3h0M523.9 164.3h0M530.1 164.3h0M536.3 164.3h0M542.5 164.3h0M548.7 164.3h0M554.9 164.3h0M561.1 164.3h0M567.3 164.3h0M573.5 164.3h0M579.7 164.3h0M585.9 164.3h0M592.1 164.3h0M610.7 164.3h0M616.9 164.3h0M623.1 164.3h0M629.3 164.3h0M635.5 164.3h0M641.7 164.3h0M647.9 164.3h0M654.1 164.3h0M691.3 164.3h0M697.5 164.3h0M703.7 164.3h0M709.9 164.3h0M716.1 164.3h0M722.3 164.3h0M728.5 164.3h0M734.7 164.3h0M740.9 164.3h0M747.1 164.3h0M753.3 164.3h0M759.5 164.3h0M765.7 164.3h0M771.9 164.3h0M778.1 164.3h0M784.3 164.3h0M790.5 164.3h0M796.7 164.3h0M802.9 164.3h0M809.1 164.3h0M815.3 164.3h0M827.7 164.3h0M220.1 170.5h0M226.3 170.5h0M232.5 170.5h0M263.5 170.5h0M288.3 170.5h0M455.7 170.5h0M461.9 170.5h0M468.1 170.5h0M474.3 170.5h0M480.5 170.5h0M486.7 170.5h0M492.9 170.5h0M499.1 170.5h0M505.3 170.5h0M511.5 170.5h0M517.7 170.5h0M523.9 170.5h0M530.1 170.5h0M536.3 170.5h0M542.5 170.5h0M548.7 170.5h0M554.9 170.5h0M561.1 170.5h0M567.3 170.5h0M573.5 170.5h0M579.7 170.5h0M585.9 170.5h0M592.1 170.5h0M598.3 170.5h0M610.7 170.5h0M616.9 170.5h0M623.1 170.5h0M629.3 170.5h0M635.5 170.5h0M641.7 170.5h0M647.9 170.5h0M654.1 170.5h0M660.3 170.5h0M691.3 170.5h0M697.5 170.5h0M703.7 170.5h0M709.9 170.5h0M716.1 170.5h0M722.3 170.5h0M728.5 170.5h0M734.7 170.5h0M753.3 170.5h0M759.5 170.5h0M765.7 170.5h0M771.9 170.5h0M778.1 170.5h0M784.3 170.5h0M790.5 170.5h0M796.7 170.5h0M77.5 176.7h0M213.9 176.7h0M220.1 176.7h0M226.3 176.7h0M232.5 176.7h0M257.3 176.7h0M306.9 176.7h0M455.7 176.7h0M461.9 176.7h0M468.1 176.7h0M474.3 176.7h0M480.5 176.7h0M486.7 176.7h0M492.9 176.7h0M499.1 176.7h0M505.3 176.7h0M511.5 176.7h0M517.7 176.7h0M523.9 176.7h0M530.1 176.7h0M536.3 176.7h0M542.5 176.7h0M548.7 176.7h0M554.9 176.7h0M561.1 176.7h0M567.3 176.7h0M573.5 176.7h0M579.7 176.7h0M585.9 176.7h0M592.1 176.7h0M598.3 176.7h0M616.9 176.7h0M623.1 176.7h0M629.3 176.7h0M635.5 176.7h0M641.7 176.7h0M647.9 176.7h0M654.1 176.7h0M703.7 176.7h0M709.9 176.7h0M716.1 176.7h0M722.3 176.7h0M728.5 176.7h0M759.5 176.7h0M765.7 176.7h0M771.9 176.7h0M778.1 176.7h0M784.3 176.7h0M226.3 182.9h0M232.5 182.9h0M238.7 182.9h0M244.9 182.9h0M251.1 182.9h0M257.3 182.9h0M461.9 182.9h0M468.1 182.9h0M474.3 182.9h0M480.5 182.9h0M486.7 182.9h0M492.9 182.9h0M499.1 182.9h0M505.3 182.9h0M511.5 182.9h0M517.7 182.9h0M523.9 182.9h0M530.1 182.9h0M536.3 182.9h0M542.5 182.9h0M548.7 182.9h0M554.9 182.9h0M561.1 182.9h0M567.3 182.9h0M573.5 182.9h0M579.7 182.9h0M585.9 182.9h0M592.1 182.9h0M598.3 182.9h0M604.5 182.9h0M616.9 182.9h0M623.1 182.9h0M629.3 182.9h0M635.5 182.9h0M641.7 182.9h0M647.9 182.9h0M703.7 182.9h0M709.9 182.9h0M716.1 182.9h0M722.3 182.9h0M759.5 182.9h0M765.7 182.9h0M771.9 182.9h0M778.1 182.9h0M784.3 182.9h0M790.5 182.9h0M833.9 182.9h0M244.9 189.1h0M251.1 189.1h0M257.3 189.1h0M263.5 189.1h0M455.7 189.1h0M461.9 189.1h0M468.1 189.1h0M474.3 189.1h0M480.5 189.1h0M486.7 189.1h0M492.9 189.1h0M499.1 189.1h0M505.3 189.1h0M511.5 189.1h0M517.7 189.1h0M523.9 189.1h0M530.1 189.1h0M536.3 189.1h0M542.5 189.1h0M548.7 189.1h0M554.9 189.1h0M561.1 189.1h0M567.3 189.1h0M573.5 189.1h0M579.7 189.1h0M585.9 189.1h0M592.1 189.1h0M598.3 189.1h0M604.5 189.1h0M623.1 189.1h0M629.3 189.1h0M635.5 189.1h0M641.7 189.1h0M703.7 189.1h0M709.9 189.1h0M716.1 189.1h0M771.9 189.1h0M778.1 189.1h0M784.3 189.1h0M790.5 189.1h0M796.7 189.1h0M257.3 195.3h0M263.5 195.3h0M269.7 195.3h0M455.7 195.3h0M461.9 195.3h0M468.1 195.3h0M474.3 195.3h0M480.5 195.3h0M486.7 195.3h0M492.9 195.3h0M499.1 195.3h0M505.3 195.3h0M511.5 195.3h0M517.7 195.3h0M523.9 195.3h0M530.1 195.3h0M536.3 195.3h0M542.5 195.3h0M548.7 195.3h0M554.9 195.3h0M561.1 195.3h0M567.3 195.3h0M573.5 195.3h0M579.7 195.3h0M585.9 195.3h0M592.1 195.3h0M598.3 195.3h0M604.5 195.3h0M610.7 195.3h0M623.1 195.3h0M629.3 195.3h0M709.9 195.3h0M716.1 195.3h0M771.9 195.3h0M778.1 195.3h0M784.3 195.3h0M790.5 195.3h0M796.7 195.3h0M833.9 195.3h0M840.1 195.3h0M263.5 201.5h0M300.7 201.5h0M306.9 201.5h0M461.9 201.5h0M468.1 201.5h0M474.3 201.5h0M480.5 201.5h0M486.7 201.5h0M492.9 201.5h0M499.1 201.5h0M505.3 201.5h0M511.5 201.5h0M517.7 201.5h0M523.9 201.5h0M530.1 201.5h0M536.3 201.5h0M542.5 201.5h0M548.7 201.5h0M554.9 201.5h0M561.1 201.5h0M567.3 201.5h0M573.5 201.5h0M579.7 201.5h0M585.9 201.5h0M592.1 201.5h0M598.3 201.5h0M604.5 201.5h0M610.7 201.5h0M616.9 201.5h0M709.9 201.5h0M716.1 201.5h0M784.3 201.5h0M790.5 201.5h0M796.7 201.5h0M263.5 207.7h0M269.7 207.7h0M294.5 207.7h0M300.7 207.7h0M306.9 207.7h0M313.1 207.7h0M319.3 207.7h0M325.5 207.7h0M461.9 207.7h0M468.1 207.7h0M474.3 207.7h0M480.5 207.7h0M486.7 207.7h0M492.9 207.7h0M499.1 207.7h0M505.3 207.7h0M511.5 207.7h0M517.7 207.7h0M523.9 207.7h0M530.1 207.7h0M536.3 207.7h0M542.5 207.7h0M548.7 207.7h0M554.9 207.7h0M561.1 207.7h0M567.3 207.7h0M573.5 207.7h0M579.7 207.7h0M585.9 207.7h0M592.1 207.7h0M598.3 207.7h0M604.5 207.7h0M610.7 207.7h0M616.9 207.7h0M623.1 207.7h0M629.3 207.7h0M635.5 207.7h0M716.1 207.7h0M840.1 207.7h0M275.9 213.9h0M288.3 213.9h0M294.5 213.9h0M300.7 213.9h0M306.9 213.9h0M313.1 213.9h0M319.3 213.9h0M325.5 213.9h0M331.7 213.9h0M468.1 213.9h0M474.3 213.9h0M480.5 213.9h0M486.7 213.9h0M492.9 213.9h0M499.1 213.9h0M505.3 213.9h0M511.5 213.9h0M517.7 213.9h0M523.9 213.9h0M530.1 213.9h0M536.3 213.9h0M542.5 213.9h0M548.7 213.9h0M554.9 213.9h0M561.1 213.9h0M567.3 213.9h0M573.5 213.9h0M579.7 213.9h0M585.9 213.9h0M592.1 213.9h0M598.3 213.9h0M604.5 213.9h0M610.7 213.9h0M616.9 213.9h0M623.1 213.9h0M629.3 213.9h0M635.5 213.9h0M722.3 213.9h0M840.1 213.9h0M846.3 213.9h0M288.3 220.1h0M294.5 220.1h0M300.7 220.1h0M306.9 220.1h0M313.1 220.1h0M319.3 220.1h0M325.5 220.1h0M331.7 220.1h0M337.9 220.1h0M474.3 220.1h0M480.5 220.1h0M486.7 220.1h0M492.9 220.1h0M499.1 220.1h0M517.7 220.1h0M523.9 220.1h0M530.1 220.1h0M536.3 220.1h0M542.5 220.1h0M548.7 220.1h0M554.9 220.1h0M561.1 220.1h0M567.3 220.1h0M573.5 220.1h0M579.7 220.1h0M585.9 220.1h0M592.1 220.1h0M598.3 220.1h0M604.5 220.1h0M610.7 220.1h0M616.9 220.1h0M623.1 220.1h0M629.3 220.1h0M635.5 220.1h0M722.3 220.1h0M846.3 220.1h0M288.3 226.3h0M294.5 226.3h0M300.7 226.3h0M306.9 226.3h0M313.1 226.3h0M319.3 226.3h0M325.5 226.3h0M331.7 226.3h0M337.9 226.3h0M344.1 226.3h0M350.3 226.3h0M356.5 226.3h0M530.1 226.3h0M536.3 226.3h0M542.5 226.3h0M548.7 226.3h0M554.9 226.3h0M561.1 226.3h0M567.3 226.3h0M573.5 226.3h0M579.7 226.3h0M585.9 226.3h0M592.1 226.3h0M598.3 226.3h0M604.5 226.3h0M610.7 226.3h0M616.9 226.3h0M623.1 226.3h0M629.3 226.3h0M771.9 226.3h0M784.3 226.3h0M821.5 226.3h0M282.1 232.5h0M288.3 232.5h0M294.5 232.5h0M300.7 232.5h0M306.9 232.5h0M313.1 232.5h0M319.3 232.5h0M325.5 232.5h0M331.7 232.5h0M337.9 232.5h0M344.1 232.5h0M350.3 232.5h0M356.5 232.5h0M530.1 232.5h0M536.3 232.5h0M542.5 232.5h0M548.7 232.5h0M554.9 232.5h0M561.1 232.5h0M567.3 232.5h0M573.5 232.5h0M579.7 232.5h0M585.9 232.5h0M592.1 232.5h0M598.3 232.5h0M604.5 232.5h0M610.7 232.5h0M616.9 232.5h0M623.1 232.5h0M778.1 232.5h0M784.3 232.5h0M809.1 232.5h0M815.3 232.5h0M821.5 232.5h0M827.7 232.5h0M282.1 238.7h0M288.3 238.7h0M294.5 238.7h0M300.7 238.7h0M306.9 238.7h0M313.1 238.7h0M319.3 238.7h0M325.5 238.7h0M331.7 238.7h0M337.9 238.7h0M344.1 238.7h0M350.3 238.7h0M356.5 238.7h0M530.1 238.7h0M536.3 238.7h0M542.5 238.7h0M548.7 238.7h0M554.9 238.7h0M561.1 238.7h0M567.3 238.7h0M573.5 238.7h0M579.7 238.7h0M585.9 238.7h0M592.1 238.7h0M598.3 238.7h0M604.5 238.7h0M610.7 238.7h0M616.9 238.7h0M778.1 238.7h0M784.3 238.7h0M802.9 238.7h0M809.1 238.7h0M815.3 238.7h0M821.5 238.7h0M833.9 238.7h0M275.9 244.9h0M282.1 244.9h0M288.3 244.9h0M294.5 244.9h0M300.7 244.9h0M306.9 244.9h0M313.1 244.9h0M319.3 244.9h0M325.5 244.9h0M331.7 244.9h0M337.9 244.9h0M344.1 244.9h0M350.3 244.9h0M356.5 244.9h0M368.9 244.9h0M375.1 244.9h0M530.1 244.9h0M536.3 244.9h0M542.5 244.9h0M548.7 244.9h0M554.9 244.9h0M561.1 244.9h0M567.3 244.9h0M573.5 244.9h0M579.7 244.9h0M585.9 244.9h0M592.1 244.9h0M598.3 244.9h0M604.5 244.9h0M610.7 244.9h0M784.3 244.9h0M809.1 244.9h0M815.3 244.9h0M821.5 244.9h0M833.9 244.9h0M871.1 244.9h0M883.5 244.9h0M282.1 251.1h0M288.3 251.1h0M294.5 251.1h0M300.7 251.1h0M306.9 251.1h0M313.1 251.1h0M319.3 251.1h0M325.5 251.1h0M331.7 251.1h0M337.9 251.1h0M344.1 251.1h0M350.3 251.1h0M356.5 251.1h0M362.7 251.1h0M368.9 251.1h0M375.1 251.1h0M381.3 251.1h0M387.5 251.1h0M530.1 251.1h0M536.3 251.1h0M542.5 251.1h0M548.7 251.1h0M554.9 251.1h0M561.1 251.1h0M567.3 251.1h0M573.5 251.1h0M579.7 251.1h0M585.9 251.1h0M592.1 251.1h0M598.3 251.1h0M604.5 251.1h0M610.7 251.1h0M784.3 251.1h0M790.5 251.1h0M821.5 251.1h0M833.9 251.1h0M852.5 251.1h0M877.3 251.1h0M883.5 251.1h0M889.7 251.1h0M895.9 251.1h0M275.9 257.3h0M282.1 257.3h0M288.3 257.3h0M294.5 257.3h0M300.7 257.3h0M306.9 257.3h0M313.1 257.3h0M319.3 257.3h0M325.5 257.3h0M331.7 257.3h0M337.9 257.3h0M344.1 257.3h0M350.3 257.3h0M356.5 257.3h0M362.7 257.3h0M368.9 257.3h0M375.1 257.3h0M381.3 257.3h0M387.5 257.3h0M393.7 257.3h0M399.9 257.3h0M536.3 257.3h0M542.5 257.3h0M548.7 257.3h0M554.9 257.3h0M561.1 257.3h0M567.3 257.3h0M573.5 257.3h0M579.7 257.3h0M585.9 257.3h0M592.1 257.3h0M598.3 257.3h0M604.5 257.3h0M790.5 257.3h0M833.9 257.3h0M840.1 257.3h0M883.5 257.3h0M889.7 257.3h0M895.9 257.3h0M902.1 257.3h0M920.7 257.3h0M282.1 263.5h0M288.3 263.5h0M294.5 263.5h0M300.7 263.5h0M306.9 263.5h0M313.1 263.5h0M319.3 263.5h0M325.5 263.5h0M331.7 263.5h0M337.9 263.5h0M344.1 263.5h0M350.3 263.5h0M356.5 263.5h0M362.7 263.5h0M368.9 263.5h0M375.1 263.5h0M381.3 263.5h0M387.5 263.5h0M393.7 263.5h0M399.9 263.5h0M536.3 263.5h0M542.5 263.5h0M548.7 263.5h0M554.9 263.5h0M561.1 263.5h0M567.3 263.5h0M573.5 263.5h0M579.7 263.5h0M585.9 263.5h0M592.1 263.5h0M598.3 263.5h0M604.5 263.5h0M796.7 263.5h0M802.9 263.5h0M809.1 263.5h0M889.7 263.5h0M895.9 263.5h0M902.1 263.5h0M288.3 269.7h0M294.5 269.7h0M300.7 269.7h0M306.9 269.7h0M313.1 269.7h0M319.3 269.7h0M325.5 269.7h0M331.7 269.7h0M337.9 269.7h0M344.1 269.7h0M350.3 269.7h0M356.5 269.7h0M362.7 269.7h0M368.9 269.7h0M375.1 269.7h0M381.3 269.7h0M387.5 269.7h0M393.7 269.7h0M399.9 269.7h0M542.5 269.7h0M548.7 269.7h0M554.9 269.7h0M561.1 269.7h0M567.3 269.7h0M573.5 269.7h0M579.7 269.7h0M585.9 269.7h0M592.1 269.7h0M598.3 269.7h0M604.5 269.7h0M846.3 269.7h0M908.3 269.7h0M288.3 275.9h0M294.5 275.9h0M300.7 275.9h0M306.9 275.9h0M313.1 275.9h0M319.3 275.9h0M325.5 275.9h0M331.7 275.9h0M337.9 275.9h0M344.1 275.9h0M350.3 275.9h0M356.5 275.9h0M362.7 275.9h0M368.9 275.9h0M375.1 275.9h0M381.3 275.9h0M387.5 275.9h0M393.7 275.9h0M542.5 275.9h0M548.7 275.9h0M554.9 275.9h0M561.1 275.9h0M567.3 275.9h0M573.5 275.9h0M579.7 275.9h0M585.9 275.9h0M592.1 275.9h0M598.3 275.9h0M604.5 275.9h0M610.7 275.9h0M877.3 275.9h0M294.5 282.1h0M300.7 282.1h0M306.9 282.1h0M313.1 282.1h0M319.3 282.1h0M325.5 282.1h0M331.7 282.1h0M337.9 282.1h0M344.1 282.1h0M350.3 282.1h0M356.5 282.1h0M362.7 282.1h0M368.9 282.1h0M375.1 282.1h0M381.3 282.1h0M387.5 282.1h0M536.3 282.1h0M542.5 282.1h0M548.7 282.1h0M554.9 282.1h0M561.1 282.1h0M567.3 282.1h0M573.5 282.1h0M579.7 282.1h0M585.9 282.1h0M592.1 282.1h0M598.3 282.1h0M604.5 282.1h0M610.7 282.1h0M635.5 282.1h0M858.7 282.1h0M864.9 282.1h0M871.1 282.1h0M294.5 288.3h0M300.7 288.3h0M306.9 288.3h0M313.1 288.3h0M319.3 288.3h0M325.5 288.3h0M331.7 288.3h0M337.9 288.3h0M344.1 288.3h0M350.3 288.3h0M356.5 288.3h0M362.7 288.3h0M368.9 288.3h0M375.1 288.3h0M381.3 288.3h0M387.5 288.3h0M536.3 288.3h0M542.5 288.3h0M548.7 288.3h0M554.9 288.3h0M561.1 288.3h0M567.3 288.3h0M573.5 288.3h0M579.7 288.3h0M585.9 288.3h0M592.1 288.3h0M598.3 288.3h0M604.5 288.3h0M610.7 288.3h0M635.5 288.3h0M846.3 288.3h0M852.5 288.3h0M858.7 288.3h0M864.9 288.3h0M871.1 288.3h0M889.7 288.3h0M895.9 288.3h0M957.9 288.3h0M306.9 294.5h0M313.1 294.5h0M319.3 294.5h0M325.5 294.5h0M331.7 294.5h0M337.9 294.5h0M344.1 294.5h0M350.3 294.5h0M356.5 294.5h0M362.7 294.5h0M368.9 294.5h0M375.1 294.5h0M381.3 294.5h0M387.5 294.5h0M536.3 294.5h0M542.5 294.5h0M548.7 294.5h0M554.9 294.5h0M561.1 294.5h0M567.3 294.5h0M573.5 294.5h0M579.7 294.5h0M585.9 294.5h0M592.1 294.5h0M598.3 294.5h0M604.5 294.5h0M623.1 294.5h0M629.3 294.5h0M635.5 294.5h0M840.1 294.5h0M846.3 294.5h0M852.5 294.5h0M858.7 294.5h0M864.9 294.5h0M871.1 294.5h0M877.3 294.5h0M889.7 294.5h0M895.9 294.5h0M313.1 300.7h0M319.3 300.7h0M325.5 300.7h0M331.7 300.7h0M337.9 300.7h0M344.1 300.7h0M350.3 300.7h0M356.5 300.7h0M362.7 300.7h0M368.9 300.7h0M375.1 300.7h0M381.3 300.7h0M387.5 300.7h0M536.3 300.7h0M542.5 300.7h0M548.7 300.7h0M554.9 300.7h0M561.1 300.7h0M567.3 300.7h0M573.5 300.7h0M579.7 300.7h0M585.9 300.7h0M592.1 300.7h0M623.1 300.7h0M629.3 300.7h0M833.9 300.7h0M840.1 300.7h0M846.3 300.7h0M852.5 300.7h0M858.7 300.7h0M864.9 300.7h0M871.1 300.7h0M877.3 300.7h0M883.5 300.7h0M889.7 300.7h0M895.9 300.7h0M313.1 306.9h0M319.3 306.9h0M325.5 306.9h0M331.7 306.9h0M337.9 306.9h0M344.1 306.9h0M350.3 306.9h0M356.5 306.9h0M362.7 306.9h0M368.9 306.9h0M375.1 306.9h0M381.3 306.9h0M387.5 306.9h0M542.5 306.9h0M548.7 306.9h0M554.9 306.9h0M561.1 306.9h0M567.3 306.9h0M573.5 306.9h0M579.7 306.9h0M585.9 306.9h0M592.1 306.9h0M623.1 306.9h0M629.3 306.9h0M821.5 306.9h0M827.7 306.9h0M833.9 306.9h0M840.1 306.9h0M846.3 306.9h0M852.5 306.9h0M858.7 306.9h0M864.9 306.9h0M871.1 306.9h0M877.3 306.9h0M883.5 306.9h0M889.7 306.9h0M895.9 306.9h0M902.1 306.9h0M313.1 313.1h0M319.3 313.1h0M325.5 313.1h0M331.7 313.1h0M337.9 313.1h0M344.1 313.1h0M350.3 313.1h0M356.5 313.1h0M362.7 313.1h0M368.9 313.1h0M375.1 313.1h0M381.3 313.1h0M542.5 313.1h0M548.7 313.1h0M554.9 313.1h0M561.1 313.1h0M567.3 313.1h0M573.5 313.1h0M579.7 313.1h0M585.9 313.1h0M592.1 313.1h0M623.1 313.1h0M629.3 313.1h0M809.1 313.1h0M815.3 313.1h0M821.5 313.1h0M827.7 313.1h0M833.9 313.1h0M840.1 313.1h0M846.3 313.1h0M852.5 313.1h0M858.7 313.1h0M864.9 313.1h0M871.1 313.1h0M877.3 313.1h0M883.5 313.1h0M889.7 313.1h0M895.9 313.1h0M902.1 313.1h0M908.3 313.1h0M313.1 319.3h0M319.3 319.3h0M325.5 319.3h0M331.7 319.3h0M337.9 319.3h0M344.1 319.3h0M350.3 319.3h0M356.5 319.3h0M362.7 319.3h0M368.9 319.3h0M542.5 319.3h0M548.7 319.3h0M554.9 319.3h0M561.1 319.3h0M567.3 319.3h0M573.5 319.3h0M579.7 319.3h0M585.9 319.3h0M592.1 319.3h0M623.1 319.3h0M809.1 319.3h0M815.3 319.3h0M821.5 319.3h0M827.7 319.3h0M833.9 319.3h0M840.1 319.3h0M846.3 319.3h0M852.5 319.3h0M858.7 319.3h0M864.9 319.3h0M871.1 319.3h0M877.3 319.3h0M883.5 319.3h0M889.7 319.3h0M895.9 319.3h0M902.1 319.3h0M908.3 319.3h0M313.1 325.5h0M319.3 325.5h0M325.5 325.5h0M331.7 325.5h0M337.9 325.5h0M344.1 325.5h0M350.3 325.5h0M356.5 325.5h0M362.7 325.5h0M368.9 325.5h0M542.5 325.5h0M548.7 325.5h0M554.9 325.5h0M561.1 325.5h0M567.3 325.5h0M573.5 325.5h0M579.7 325.5h0M585.9 325.5h0M809.1 325.5h0M815.3 325.5h0M821.5 325.5h0M827.7 325.5h0M833.9 325.5h0M840.1 325.5h0M846.3 325.5h0M852.5 325.5h0M858.7 325.5h0M864.9 325.5h0M871.1 325.5h0M877.3 325.5h0M883.5 325.5h0M889.7 325.5h0M895.9 325.5h0M902.1 325.5h0M908.3 325.5h0M313.1 331.7h0M319.3 331.7h0M325.5 331.7h0M331.7 331.7h0M337.9 331.7h0M344.1 331.7h0M350.3 331.7h0M356.5 331.7h0M362.7 331.7h0M368.9 331.7h0M548.7 331.7h0M554.9 331.7h0M561.1 331.7h0M567.3 331.7h0M573.5 331.7h0M579.7 331.7h0M585.9 331.7h0M809.1 331.7h0M815.3 331.7h0M821.5 331.7h0M827.7 331.7h0M833.9 331.7h0M840.1 331.7h0M846.3 331.7h0M852.5 331.7h0M858.7 331.7h0M864.9 331.7h0M871.1 331.7h0M877.3 331.7h0M883.5 331.7h0M889.7 331.7h0M895.9 331.7h0M902.1 331.7h0M908.3 331.7h0M313.1 337.9h0M319.3 337.9h0M325.5 337.9h0M331.7 337.9h0M337.9 337.9h0M344.1 337.9h0M350.3 337.9h0M356.5 337.9h0M362.7 337.9h0M548.7 337.9h0M554.9 337.9h0M561.1 337.9h0M567.3 337.9h0M573.5 337.9h0M579.7 337.9h0M809.1 337.9h0M815.3 337.9h0M821.5 337.9h0M827.7 337.9h0M833.9 337.9h0M840.1 337.9h0M846.3 337.9h0M852.5 337.9h0M858.7 337.9h0M864.9 337.9h0M871.1 337.9h0M877.3 337.9h0M883.5 337.9h0M889.7 337.9h0M895.9 337.9h0M902.1 337.9h0M313.1 344.1h0M319.3 344.1h0M325.5 344.1h0M331.7 344.1h0M337.9 344.1h0M344.1 344.1h0M350.3 344.1h0M356.5 344.1h0M548.7 344.1h0M554.9 344.1h0M561.1 344.1h0M567.3 344.1h0M573.5 344.1h0M809.1 344.1h0M815.3 344.1h0M821.5 344.1h0M827.7 344.1h0M858.7 344.1h0M864.9 344.1h0M871.1 344.1h0M877.3 344.1h0M883.5 344.1h0M889.7 344.1h0M895.9 344.1h0M902.1 344.1h0M313.1 350.3h0M319.3 350.3h0M325.5 350.3h0M331.7 350.3h0M337.9 350.3h0M344.1 350.3h0M350.3 350.3h0M356.5 350.3h0M554.9 350.3h0M802.9 350.3h0M809.1 350.3h0M864.9 350.3h0M871.1 350.3h0M877.3 350.3h0M883.5 350.3h0M889.7 350.3h0M313.1 356.5h0M319.3 356.5h0M325.5 356.5h0M331.7 356.5h0M337.9 356.5h0M344.1 356.5h0M350.3 356.5h0M864.9 356.5h0M871.1 356.5h0M877.3 356.5h0M883.5 356.5h0M889.7 356.5h0M21.7 362.7h0M27.9 362.7h0M313.1 362.7h0M319.3 362.7h0M325.5 362.7h0M331.7 362.7h0M337.9 362.7h0M344.1 362.7h0M350.3 362.7h0M864.9 362.7h0M871.1 362.7h0M877.3 362.7h0M951.7 362.7h0M957.9 362.7h0M27.9 368.9h0M313.1 368.9h0M319.3 368.9h0M325.5 368.9h0M331.7 368.9h0M337.9 368.9h0M951.7 368.9h0M21.7 375.1h0M313.1 375.1h0M319.3 375.1h0M325.5 375.1h0M331.7 375.1h0M871.1 375.1h0M939.3 375.1h0M21.7 381.3h0M319.3 381.3h0M325.5 381.3h0M331.7 381.3h0M926.9 381.3h0M21.7 387.5h0M27.9 387.5h0M313.1 387.5h0M319.3 387.5h0M325.5 387.5h0M331.7 387.5h0M920.7 387.5h0M319.3 393.7h0M325.5 393.7h0M331.7 393.7h0M319.3 399.9h0M325.5 399.9h0M331.7 399.9h0"/>
+        <g id="warcs"></g><g id="wpts"></g>
+      </svg></div>
+      <article class="wcard" id="wcard" aria-live="polite">
+        <div class="wph"><img alt=""><img alt=""></div>
+        <div class="wtx"><small id="wc-c"></small><h3 id="wc-n"></h3><p id="wc-l"></p><div class="wbtn" id="wc-b"></div></div>
+      </article>
+    </div>
+    <div class="wlist" id="wlist"></div>
+    <div class="wstats"><div><b>9</b><span lang="fr">pays</span><span lang="en">countries</span></div><div><b>4</b><span lang="fr">continents</span><span lang="en">continents</span></div><div><b>1</b><span lang="fr">port d'attache : la Côte d'Azur</span><span lang="en">home port: the Riviera</span></div></div>
+  </div>
+  <div class="mo-view" id="mvR">
+    <div class="rmap" id="rmap">
+    <svg viewBox="0 0 1000 250" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a96e" stop-opacity="0"/><stop offset="1" stop-color="#c9a96e" stop-opacity=".1"/></linearGradient><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#a88850"/><stop offset=".5" stop-color="#f3e2b3"/><stop offset="1" stop-color="#c9a96e"/></linearGradient></defs>
+      <path class="land" d="M0 0H1000V90 C960 92 920 88 885 96 C850 100 820 98 790 102 C770 104 760 100 745 108 C725 116 715 108 700 110 C680 114 672 112 660 118 C650 124 655 150 645 156 C635 160 630 128 620 120 C600 112 585 112 560 112 C520 114 495 122 470 136 C455 144 445 146 430 136 C410 126 395 128 380 132 C350 138 330 140 310 146 C290 152 285 168 270 166 C250 164 240 172 220 180 C200 188 185 186 160 192 C130 198 110 196 90 204 C70 210 50 206 30 214 C20 218 10 220 0 222Z"/>
+      <path class="shore" d="M0 222 C10 220 20 218 30 214 C50 206 70 210 90 204 C110 196 130 198 160 192 C185 186 200 188 220 180 C240 172 250 164 270 166 C285 168 290 152 310 146 C330 140 350 138 380 132 C395 128 410 126 430 136 C445 146 455 144 470 136 C495 122 520 114 560 112 C585 112 600 112 620 120 C630 128 635 160 645 156 C655 150 650 124 660 118 C672 112 680 114 700 110 C715 108 725 116 745 108 C760 100 770 104 790 102 C820 98 850 100 885 96 C920 88 960 92 1000 90"/>
+      <g id="pts"></g>
+    </svg>
+    <div class="rline" id="rline"></div>
+    <button class="rcard" id="rcard"><img alt=""><img alt=""><div class="cap"><small></small><b></b></div></button>
+  </div>
+  <div class="rfoot">
+    <div><b>12</b><span lang="fr">lieux de la Riviera</span><span lang="en">Riviera spots</span></div>
+    <div><b>365</b><span lang="fr">jours par an, hors saison aussi</span><span lang="en">days a year, off-season too</span></div>
+    <div><b>1</b><span lang="fr">regard de local</span><span lang="en">local's eye</span></div>
+  </div>
+  <div class="rctl"><button class="btn" id="rivVid"><span lang="fr">Voir nos vidéos Côte d'Azur</span><span lang="en">Watch our Riviera videos</span></button></div>
 
-<style>
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:center}
-.story .script{font-size:42px;color:var(--rose);margin:0}
-.story h2{margin:4px 0 20px}
-.story .sign{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:27px;color:var(--rose);line-height:1.3}
-.pass{background:#fff;border-radius:20px;box-shadow:0 40px 70px -40px rgba(14,26,43,.55);display:flex;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.pass:hover{transform:rotate(-1.5deg) translateY(-6px)}
-.pass .main{flex:1;padding:30px}
-.pass .top{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.04em}
-.pass .route{display:flex;align-items:center;gap:16px;margin:24px 0}
-.pass .code{font-family:"Cormorant Garamond",serif;font-size:48px;line-height:1;font-weight:600}
-.pass .route small{display:block;font-size:13px;color:var(--mute)}
-.pass .line{flex:1;border-top:2px dashed #c9cbd6;position:relative}
-.pass .line svg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#fff;padding:0 6px}
-.pass dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;font-size:14px}
-.pass dt{font-size:12px;color:var(--mute)}.pass dd{margin:0;font-weight:700}
-.pass .stub{flex:0 0 92px;border-left:2px dashed #c9cbd6;background:var(--night);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:30px;writing-mode:vertical-rl}
-@media(max-width:860px){.story{grid-template-columns:1fr}}
-</style>
-<section class="band"><div class="wrap story">
+  </div>
+</div></section>
+<section class="band" id="carnet"><div class="wrap carnet" id="carnetw">
+  <div class="pol" id="pol"></div>
+  <div>
+    <p class="script"><span lang="fr">Collaboration · Carnet de voyage</span><span lang="en">Collaboration · Travel journal</span></p>
+    <h2 style="margin:4px 0 18px">Dhiffushi, Maldives</h2>
+    <p style="color:#dceaf2"><span lang="fr">Ma première collaboration voyage, en solo : un séjour de groupe <b>100 % féminin</b> sur l'île locale de Dhiffushi, que j'ai <b>co-organisé</b> avec Frenchies in the Maldives. C'est moi qui ai réuni les <b>9 voyageuses</b> grâce à ma communauté, puis je les ai accompagnées du début à la fin. <i style="color:#e3cf9f">— Typhanie</i></span><span lang="en">My first travel collaboration, solo: an <b>all-women</b> group trip on the local island of Dhiffushi, which I <b>co-organised</b> with Frenchies in the Maldives. I brought together the <b>9 travellers</b> through my community, then hosted them from start to finish. <i style="color:#e3cf9f">— Typhanie</i></span></p>
+    <p style="color:#dceaf2"><span lang="fr">Mon rôle : raconter l'expérience telle que les participantes l'ont vécue. Les sorties en mer et les tortues, le snorkeling, les bancs de sable, les couchers de soleil, et surtout l'ambiance du groupe, pour donner envie aux prochaines voyageuses de rejoindre l'aventure.</span><span lang="en">My role: tell the experience as the travellers lived it. Boat trips and turtles, snorkelling, sandbanks, sunsets, and above all the group's atmosphere, to make future travellers want to join.</span></p>
+    <ul class="mfacts">
+      <li><small><span lang="fr">Partenaire</span><span lang="en">Partner</span></small>Frenchies in the Maldives</li>
+      <li><small><span lang="fr">Mon rôle</span><span lang="en">My role</span></small><span lang="fr">Co-organisatrice · 9 voyageuses réunies</span><span lang="en">Co-organiser · 9 travellers recruited</span></li>
+      <li><small><span lang="fr">Contenus</span><span lang="en">Content</span></small><span lang="fr">Vidéos Reels, photos, stories</span><span lang="en">Reels, photos, stories</span></li>
+    </ul>
+    <button class="btn" id="mvid" style="margin:4px 0 8px"><span lang="fr">Voir les vidéos des Maldives</span><span lang="en">Watch the Maldives videos</span></button>
+    <blockquote>« Travailler à tes côtés a été un vrai plaisir ! Tu es une personne solaire, toujours de bonne humeur, avec une énergie hyper inspirante que tu transmets naturellement aux personnes qui t'entourent. »<footer>Aurélie, <span lang="fr">fondatrice de</span><span lang="en">founder of</span> @frenchiesinthemaldives</footer></blockquote>
+  </div>
+</div></section>
+<section class="band" id="apropos"><div class="wrap story">
   <div>
     <p class="script"><span lang="fr">Notre histoire</span><span lang="en">Our story</span></p>
     <h2><span lang="fr">Le voyage, ce n'est pas une destination. C'est ce qu'on ressent sur place.</span><span lang="en">Travel isn't a destination. It's how it feels to be there.</span></h2>
@@ -229,6 +428,26 @@ nav .links{display:flex;gap:22px;font-size:15px}nav .links a{text-decoration:non
     <div class="stub">Bon voyage</div>
   </div>
 </div></section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:center}
+.story .script{font-size:42px;color:var(--rose);margin:0}
+.story h2{margin:4px 0 20px}
+.story .sign{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:27px;color:var(--rose);line-height:1.3}
+.pass{background:#fff;border-radius:20px;box-shadow:0 40px 70px -40px rgba(14,26,43,.55);display:flex;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pass:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.pass .main{flex:1;padding:30px}
+.pass .top{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.04em}
+.pass .route{display:flex;align-items:center;gap:16px;margin:24px 0}
+.pass .code{font-family:"Cormorant Garamond",serif;font-size:48px;line-height:1;font-weight:600}
+.pass .route small{display:block;font-size:13px;color:var(--mute)}
+.pass .line{flex:1;border-top:2px dashed #c9cbd6;position:relative}
+.pass .line svg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#fff;padding:0 6px}
+.pass dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;font-size:14px}
+.pass dt{font-size:12px;color:var(--mute)}.pass dd{margin:0;font-weight:700}
+.pass .stub{flex:0 0 92px;border-left:2px dashed #c9cbd6;background:var(--night);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:30px;writing-mode:vertical-rl}
+@media(max-width:860px){.story{grid-template-columns:1fr}}
+</style>
 
 <style>
 #riviera{background:var(--night);color:var(--sand);overflow:hidden}
@@ -266,28 +485,6 @@ nav .links{display:flex;gap:22px;font-size:15px}nav .links a{text-decoration:non
 .rctl{text-align:center;margin-top:26px}
 @media(max-width:760px){.rmap{padding-bottom:0}.rmap .pt.no{display:none}.rmap .pt text{font-size:22px}.rcard{position:relative;left:auto!important;top:auto!important;margin:18px auto 0;display:block;width:100%;max-width:360px}}
 </style>
-<section class="band" id="riviera"><div class="wrap">
-  <div class="rmap-h">
-    <p class="eyebrow"><span lang="fr">Notre port d'attache</span><span lang="en">Our home port</span></p>
-    <h2><span lang="fr">La Côte d'Azur, <em>notre terrain de jeu</em></span><span lang="en">The French Riviera, <em>our playground</em></span></h2>
-    <p><span lang="fr">Nous vivons ici. Nous connaissons la lumière de chaque heure, les points de vue que personne ne montre et les adresses qui comptent. Touchez un point doré pour voir ce que nous y avons vécu.</span><span lang="en">We live here. We know the light at every hour, the viewpoints nobody shows and the addresses that matter. Tap a gold dot to see what we lived there.</span></p>
-  </div>
-  <div class="rmap" id="rmap">
-    <svg viewBox="0 0 1000 250" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a96e" stop-opacity="0"/><stop offset="1" stop-color="#c9a96e" stop-opacity=".1"/></linearGradient><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#a88850"/><stop offset=".5" stop-color="#f3e2b3"/><stop offset="1" stop-color="#c9a96e"/></linearGradient></defs>
-      <path class="land" d="M0 0H1000V90 C960 92 920 88 885 96 C850 100 820 98 790 102 C770 104 760 100 745 108 C725 116 715 108 700 110 C680 114 672 112 660 118 C650 124 655 150 645 156 C635 160 630 128 620 120 C600 112 585 112 560 112 C520 114 495 122 470 136 C455 144 445 146 430 136 C410 126 395 128 380 132 C350 138 330 140 310 146 C290 152 285 168 270 166 C250 164 240 172 220 180 C200 188 185 186 160 192 C130 198 110 196 90 204 C70 210 50 206 30 214 C20 218 10 220 0 222Z"/>
-      <path class="shore" d="M0 222 C10 220 20 218 30 214 C50 206 70 210 90 204 C110 196 130 198 160 192 C185 186 200 188 220 180 C240 172 250 164 270 166 C285 168 290 152 310 146 C330 140 350 138 380 132 C395 128 410 126 430 136 C445 146 455 144 470 136 C495 122 520 114 560 112 C585 112 600 112 620 120 C630 128 635 160 645 156 C655 150 650 124 660 118 C672 112 680 114 700 110 C715 108 725 116 745 108 C760 100 770 104 790 102 C820 98 850 100 885 96 C920 88 960 92 1000 90"/>
-      <g id="pts"></g>
-    </svg>
-    <div class="rline" id="rline"></div>
-    <button class="rcard" id="rcard"><img alt=""><img alt=""><div class="cap"><small></small><b></b></div></button>
-  </div>
-  <div class="rfoot">
-    <div><b>12</b><span lang="fr">lieux de la Riviera</span><span lang="en">Riviera spots</span></div>
-    <div><b>365</b><span lang="fr">jours par an, hors saison aussi</span><span lang="en">days a year, off-season too</span></div>
-    <div><b>1</b><span lang="fr">regard de local</span><span lang="en">local's eye</span></div>
-  </div>
-  <div class="rctl"><button class="btn" id="rivVid"><span lang="fr">Voir nos vidéos Côte d'Azur</span><span lang="en">Watch our Riviera videos</span></button></div>
-</div></section>
 
 <style>
 #photos{background:var(--sand);padding-top:10px}
@@ -304,12 +501,6 @@ nav .links{display:flex;gap:22px;font-size:15px}nav .links a{text-decoration:non
 @media(hover:none){.mosaic .cap{opacity:1;transform:none}}
 @media(max-width:760px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.mosaic .W{grid-column:span 2}.mosaic .B{grid-column:span 2;grid-row:span 2}}
 </style>
-<section class="band" id="photos"><div class="wrap">
-  <div class="orn" aria-hidden="true"><i>✦</i></div>
-  <div class="head"><h2><span lang="fr">Nos photos</span><span lang="en">Our photos</span></h2><span class="script"><span lang="fr">la lumière, l'instant, l'émotion</span><span lang="en">the light, the moment, the feeling</span></span></div>
-  <div class="tabs" id="ptabs" role="navigation" aria-label="Chapitres"></div>
-  <div id="pchap"></div>
-</div></section>
 
 <style>
 #videos{background:linear-gradient(180deg,var(--sand) 0%,#ece7de 100%);padding-top:30px}
@@ -353,13 +544,6 @@ nav .links{display:flex;gap:22px;font-size:15px}nav .links a{text-decoration:non
 .reel .p{display:block;font-size:14px;color:var(--mute)}
 .hint{font-size:14px;color:var(--mute);margin:0}
 </style>
-<section class="band" id="videos"><div class="wrap" id="vwrap">
-  <div class="head"><h2><span lang="fr">Nos vidéos</span><span lang="en">Our videos</span></h2><span class="script"><span lang="fr">celles qui donnent envie de partir</span><span lang="en">the ones that make you want to go</span></span></div>
-  <div class="bar"><div class="tabs" role="tablist" id="tabs"></div><div class="arrows"><button id="prev" aria-label="Précédent / Previous">←</button><button id="next" aria-label="Suivant / Next">→</button></div></div>
-  <div class="track" id="track"></div>
-  <div class="feat" id="feat"></div>
-  <p class="hint"><span lang="fr">Touchez ou cliquez sur une vidéo pour la regarder en plein écran, avec le son.</span><span lang="en">Tap or click a video to watch it full screen, with sound.</span></p>
-</div></section>
 
 <style>
 #carnet{background:linear-gradient(180deg,#1e6f8f 0%,#0f4a6b 55%,var(--night) 100%);color:var(--sand)}
@@ -380,22 +564,6 @@ blockquote footer{margin-top:12px;font:500 14px "Jost";font-style:normal;color:v
 .carnet.solo .pol{display:none}
 .carnet.solo blockquote{text-align:left}
 </style>
-<section class="band" id="carnet"><div class="wrap carnet" id="carnetw">
-  <div class="pol" id="pol"></div>
-  <div>
-    <p class="script"><span lang="fr">Collaboration · Carnet de voyage</span><span lang="en">Collaboration · Travel journal</span></p>
-    <h2 style="margin:4px 0 18px">Dhiffushi, Maldives</h2>
-    <p style="color:#dceaf2"><span lang="fr">Ma première collaboration voyage, en solo : un séjour de groupe <b>100 % féminin</b> sur l'île locale de Dhiffushi, que j'ai <b>co-organisé</b> avec Frenchies in the Maldives. C'est moi qui ai réuni les <b>9 voyageuses</b> grâce à ma communauté, puis je les ai accompagnées du début à la fin. <i style="color:#e3cf9f">— Typhanie</i></span><span lang="en">My first travel collaboration, solo: an <b>all-women</b> group trip on the local island of Dhiffushi, which I <b>co-organised</b> with Frenchies in the Maldives. I brought together the <b>9 travellers</b> through my community, then hosted them from start to finish. <i style="color:#e3cf9f">— Typhanie</i></span></p>
-    <p style="color:#dceaf2"><span lang="fr">Mon rôle : raconter l'expérience telle que les participantes l'ont vécue. Les sorties en mer et les tortues, le snorkeling, les bancs de sable, les couchers de soleil, et surtout l'ambiance du groupe, pour donner envie aux prochaines voyageuses de rejoindre l'aventure.</span><span lang="en">My role: tell the experience as the travellers lived it. Boat trips and turtles, snorkelling, sandbanks, sunsets, and above all the group's atmosphere, to make future travellers want to join.</span></p>
-    <ul class="mfacts">
-      <li><small><span lang="fr">Partenaire</span><span lang="en">Partner</span></small>Frenchies in the Maldives</li>
-      <li><small><span lang="fr">Mon rôle</span><span lang="en">My role</span></small><span lang="fr">Co-organisatrice · 9 voyageuses réunies</span><span lang="en">Co-organiser · 9 travellers recruited</span></li>
-      <li><small><span lang="fr">Contenus</span><span lang="en">Content</span></small><span lang="fr">Vidéos Reels, photos, stories</span><span lang="en">Reels, photos, stories</span></li>
-    </ul>
-    <button class="btn" id="mvid" style="margin:4px 0 8px"><span lang="fr">Voir les vidéos des Maldives</span><span lang="en">Watch the Maldives videos</span></button>
-    <blockquote>« Travailler à tes côtés a été un vrai plaisir ! Tu es une personne solaire, toujours de bonne humeur, avec une énergie hyper inspirante que tu transmets naturellement aux personnes qui t'entourent. »<footer>Aurélie, <span lang="fr">fondatrice de</span><span lang="en">founder of</span> @frenchiesinthemaldives</footer></blockquote>
-  </div>
-</div></section>
 
 <style>
 #refs{background:var(--night);color:var(--sand);text-align:center;padding-top:clamp(56px,7vw,90px);padding-bottom:0}
@@ -407,15 +575,6 @@ blockquote footer{margin-top:12px;font:500 14px "Jost";font-style:normal;color:v
 .refs i{width:1px;height:46px;background:linear-gradient(transparent,rgba(201,169,110,.6),transparent)}
 @media(max-width:700px){.refs i{display:none}.refs{flex-direction:column}}
 </style>
-<section class="band" id="refs"><div class="wrap">
-  <p class="eyebrow"><span lang="fr">Ils nous ont fait confiance</span><span lang="en">They trusted us</span></p>
-  <div class="refs">
-    <div><b>Frenchies in the Maldives</b><small><span lang="fr">Voyage · Maldives</span><span lang="en">Travel · Maldives</span></small></div><i></i>
-    <div><b>Tigermilk</b><small>Restaurant</small></div><i></i>
-    <div><b>Marechiaro</b><small>Restaurant</small></div><i></i>
-    <div><b>Raani</b><small>Restaurant</small></div>
-  </div>
-</div></section>
 
 <style>
 #audience{background:var(--night);color:var(--sand);text-align:center;position:relative;overflow:hidden}
@@ -426,17 +585,6 @@ blockquote footer{margin-top:12px;font:500 14px "Jost";font-style:normal;color:v
 .stats b{display:block;font:500 clamp(56px,6.4vw,80px)/1 "Cormorant Garamond",serif;color:var(--peach)}
 .stats span{display:block;margin-top:8px;color:#c5ccd6}
 </style>
-<section class="band" id="audience"><div class="stars" aria-hidden="true"></div><div class="wrap" style="position:relative">
-  <p class="script"><span lang="fr">Ils voyagent avec nous</span><span lang="en">They travel with us</span></p>
-  <h2><span lang="fr">Une communauté qui rêve, regarde et réserve.</span><span lang="en">A community that dreams, watches and books.</span></h2>
-  <div class="stats">
-    <div><b>22 k</b><span lang="fr">abonnés cumulés</span><span lang="en">combined followers</span><small class="split">Instagram : Typhanie 17,1 k · William 3 k<br>TikTok : 1,9 k</small></div>
-    <div><b>782,5 k</b><span lang="fr">vues sur 30 jours</span><span lang="en">views in 30 days</span></div>
-    <div><b>535 k</b><span lang="fr">personnes touchées en 30 jours</span><span lang="en">people reached in 30 days</span></div>
-    <div><b>94 %</b><span lang="fr">des vues viennent de nos Reels</span><span lang="en">of views come from our Reels</span></div>
-  </div>
-  <p style="margin:28px 0 0;font-size:13px;color:#8f98b3"><span lang="fr">Statistiques Instagram @typhlou du 19 novembre au 18 décembre. La grande majorité des vues vient de personnes qui ne nous suivent pas encore : vos lieux sont montrés bien au-delà de notre communauté.</span><span lang="en">Instagram insights for @typhlou, 19 November to 18 December. Most views come from people who don't follow us yet: your place reaches far beyond our community.</span></p>
-</div></section>
 
 <style>
 .eyebrow{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
@@ -461,19 +609,6 @@ blockquote footer{margin-top:12px;font:500 14px "Jost";font-style:normal;color:v
 .steps{grid-template-columns:1fr;gap:28px;text-align:left;max-width:440px;margin-inline:auto}.steps::before{left:24px;right:auto;top:24px;bottom:24px;width:1px;height:auto}
 .steps li{display:grid;grid-template-columns:48px 1fr;column-gap:18px;padding:0}.steps li::before{grid-row:span 2;margin:0}}
 </style>
-<section class="band" id="offres"><div class="wrap">
-  <div class="ohead">
-    <div class="orn" aria-hidden="true"><i>✦</i></div>
-    <p class="eyebrow"><span lang="fr">Nos créations</span><span lang="en">What we create</span></p>
-    <h2><span lang="fr">Trois façons de <em>raconter votre lieu</em></span><span lang="en">Three ways to <em>tell your place's story</em></span></h2>
-  </div>
-  <div class="offers" id="offers"></div>
-  <div class="bonus"><span class="bstar">✦</span><div><b><span lang="fr">En bonus : la diffusion</span><span lang="en">Bonus: reach</span></b><p><span lang="fr">En plus des contenus livrés pour vos réseaux, nous pouvons publier la collaboration sur nos comptes Instagram et TikTok, en Reel et en stories. Votre lieu est alors découvert par notre communauté de plus de 22 000 abonnés, et bien au-delà : plus de 780 000 vues le mois dernier.</span><span lang="en">On top of the content delivered for your channels, we can publish the collaboration on our Instagram and TikTok accounts, as a Reel and stories. Your place is then discovered by our community of over 22,000 followers, and well beyond: more than 780,000 views last month.</span></p></div></div>
-  <div class="process">
-    <p class="eyebrow"><span lang="fr">Comment se passe une collaboration</span><span lang="en">How a collaboration works</span></p>
-    <ol class="steps" id="steps"></ol>
-  </div>
-</div></section>
 
 <style>
 #contact{background:var(--night);color:var(--sand);overflow:hidden}
@@ -573,6 +708,10 @@ blockquote footer{margin-top:12px;font:500 14px "Jost";font-style:normal;color:v
 #lb .x{position:absolute;top:18px;right:18px}
 #lb .count{position:absolute;top:30px;left:28px;color:#c5ccd6;font-size:14px}
 </style>
+<div id="gal" role="dialog" aria-modal="true" aria-label="Galerie">
+  <div class="gal-top"><h2><span lang="fr">La galerie</span><span lang="en">The gallery</span></h2><div class="tabs" id="gtabs" role="tablist"></div><button class="gx" id="galX" aria-label="Fermer / Close">✕</button></div>
+  <div class="gal-body"><div class="mosaic" id="gmos"></div></div>
+</div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Lecteur vidéo / Video player">
   <span class="count" id="lbc"></span>
   <button class="nv" id="lbp" aria-label="Précédent / Previous">←</button>
@@ -796,12 +935,92 @@ $('lbx').onclick=closeLb;$('lbn').onclick=()=>{cur=(cur+1)%lbList.length;showLb(
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')$('lbn').click();if(e.key==='ArrowLeft')$('lbp').click()});
 
-// Mosaïque photos avec filtres
-$('ptabs').innerHTML=PCATS.map(c=>`<a href="#ph-${c[0]}">${bi(c[1],c[2])}<small>${PHOTOS.filter(p=>p.c===c[0]).length}</small></a>`).join('');
-$('pchap').innerHTML=PCATS.map(c=>`<section class="pch" id="ph-${c[0]}"><div class="pch-h"><h3>${bi(c[1],c[2])}</h3><span>${PHOTOS.filter(p=>p.c===c[0]).length} photos</span></div><div class="mosaic" data-c="${c[0]}"></div></section>`).join('');
-document.querySelectorAll('#pchap .mosaic').forEach(m=>{const L=PHOTOS.filter(p=>p.c===m.dataset.c);
- m.innerHTML=L.map((p,i)=>`<button data-i="${i}" class="${p.s}" style="animation-delay:${Math.min(i,10)*45}ms" aria-label="${p.fr}"><div class="cap"><b>${bi(p.fr,p.en)}</b><span>${p.p}</span></div></button>`).join('');
- m.querySelectorAll('button').forEach(b=>{const p=L[b.dataset.i];b.prepend(img(p.i,p.pos));b.onclick=()=>openLb(+b.dataset.i,L,true)})});
+// ===== Maquette 3 : sélection, galerie, carte du monde =====
+const SEL=[
+ {i:'media/hd/bain-fleurs.jpg',pos:'50% 35%',fr:'Bain de fleurs à deux',en:'Flower bath for two',p:'Villa Kaliente, Nusa Penida',k:'Spa'},
+ {i:'media/hd/kotor-chambre.jpg',pos:'50% 50%',fr:'Réveil face à la baie',en:'Waking up to the bay',p:'Baie de Kotor, Monténégro',k:'Chambre'},
+ {i:'media/hd/patio-spa.jpg',pos:'50% 55%',fr:'Le patio du spa',en:'The spa courtyard',p:'Marrakech',k:'Spa'},
+ {i:'media/hd/maldives-drone.jpg',pos:'50% 50%',fr:'Le lagon vu du ciel',en:'The lagoon from the sky',p:'Maldives',k:'Destination'},
+ {i:'media/hd/bassin-riziere.jpg',pos:'50% 60%',fr:'Piscine privée face aux rizières',en:'Private pool facing the rice fields',p:'Bali',k:'Villa'},
+ {i:'media/hd/villa-ephrussi.jpg',pos:'50% 55%',fr:'Villa Ephrussi de Rothschild',en:'Villa Ephrussi de Rothschild',p:'Saint-Jean-Cap-Ferrat',k:'Patrimoine'},
+ {i:'media/hd/chambre-golden-hour.jpg',pos:'47% 60%',fr:'Golden hour en chambre',en:'Golden hour in the room',p:'Arlo NoMad, New York',k:'Chambre'},
+ {i:'media/hd/salle-de-bain-hublot.jpg',pos:'50% 45%',fr:'Baignoire face à la mer',en:'Bathtub facing the sea',p:'Nusa Penida, Bali',k:'Salle de bain'},
+ {i:'media/hd/maroc-lodge.jpg',pos:'50% 50%',fr:'Lodge au coucher du soleil',en:'Lodge at sunset',p:'Maroc',k:'Terrasse'},
+ {i:'media/hd/monaco-fontvieille.jpg',pos:'45% 55%',fr:'Coucher de soleil sur Fontvieille',en:'Sunset over Fontvieille',p:'Monaco',k:'Destination'},
+ {i:'media/hd/the-peignoir.jpg',pos:'50% 45%',fr:'Thé en peignoir',en:'Tea in a bathrobe',p:'Demeures de Campagne',k:'Art de vivre'},
+ {i:'media/hd/kelingking.jpg',pos:'50% 55%',fr:'Kelingking Beach',en:'Kelingking Beach',p:'Nusa Penida, Bali',k:'Destination'}];
+const KEN={'Spa':'Spa','Chambre':'Room','Destination':'Destination','Villa':'Villa','Patrimoine':'Heritage','Salle de bain':'Bathroom','Terrasse':'Terrace','Art de vivre':'Art of living'};
+$('sel').innerHTML=SEL.map((p,k)=>`<figure data-i="${k}"><div class="ph"></div><figcaption><i>${String(k+1).padStart(2,'0')}</i><div><b>${bi(p.fr,p.en)}</b><small>${bi(p.k,KEN[p.k])} · ${p.p}</small></div></figcaption></figure>`).join('');
+$('sel').querySelectorAll('figure').forEach(f=>{const p=SEL[f.dataset.i];f.querySelector('.ph').append(img(p.i,p.pos));f.onclick=()=>openLb(+f.dataset.i,SEL,true)});
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});$('sel').querySelectorAll('figure').forEach((f,k)=>{f.style.transitionDelay=(k%3)*120+'ms';reduce?f.classList.add('in'):io.observe(f)})}
+
+// Galerie complète : sans les photos trop « vacances perso », avec la Côte d'Azur
+const OUT=['plage-crete','balcon-mer','montenegro-ruelle','rodeo-drive','las-vegas','petit-dej-cafe','valence-place','espagne-couple','hamac-riziere','balancoire-bali'];
+const GAL=[...PHOTOS.filter(p=>!OUT.some(o=>p.i.includes('/'+o+'.'))),
+ {c:'hotels',s:'T',fr:'Salon ouvert sur les rizières',en:'Lounge opening onto the rice fields',p:'Bali',i:'media/bali-salon.jpg',pos:'50% 55%'},
+ ...RIV.filter(r=>!r.i.includes('hameau')).map((r,k)=>({...r,c:'cote',s:k===0?'B':'T'})),
+ {c:'cote',s:'T',fr:'Le jardin exotique d\'Èze',en:'Èze exotic garden',p:'Èze',i:'media/eze-jardin.jpg',pos:'40% 45%'},
+ {c:'cote',s:'T',fr:'Coucher de soleil sur Fontvieille',en:'Sunset over Fontvieille',p:'Monaco',i:'media/monaco-fontvieille.jpg',pos:'40% 55%'},
+ {c:'cote',s:'T',fr:'Vue sur les gorges du Loup',en:'View over the Loup gorges',p:'Gourdon',i:'media/gourdon-vue.jpg',pos:'55% 55%'},
+ {c:'cote',s:'T',fr:'Balade sur le port',en:'A stroll along the harbour',p:'Antibes',i:'media/port-antibes.jpg',pos:'50% 60%'}];
+$('galN').textContent='· '+GAL.length+' photos';
+const GC=[['all','Tout','All'],['hotels','Hôtels & spas','Hotels & spas'],['lifestyle','Lifestyle','Lifestyle'],['tourisme','Tourisme','Sightseeing'],['cote','Côte d\'Azur','Riviera']];
+$('gtabs').innerHTML=GC.map(c=>`<button role="tab" data-c="${c[0]}" aria-selected="${c[0]==='all'}">${bi(c[1],c[2])}</button>`).join('');
+const galShow=c=>{const L=c==='all'?GAL:GAL.filter(p=>p.c===c);const m=$('gmos');
+ m.innerHTML=L.map((p,i)=>`<button data-i="${i}" class="${p.s}" style="animation-delay:${Math.min(i,10)*40}ms" aria-label="${p.fr}"><div class="cap"><b>${bi(p.fr,p.en)}</b><span>${p.p}</span></div></button>`).join('');
+ m.querySelectorAll('button').forEach(b=>{const p=L[b.dataset.i];b.prepend(img(p.i,p.pos));b.onclick=()=>openLb(+b.dataset.i,L,true)});
+ $('gtabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===c))};
+$('gtabs').onclick=e=>{const b=e.target.closest('button');if(b){galShow(b.dataset.c);document.querySelector('.gal-body').scrollTop=0}};
+const galOpen=(c='all')=>{galShow(c);$('gal').classList.add('on');document.body.style.overflow='hidden';$('galX').focus()};
+const galClose=()=>{$('gal').classList.remove('on');document.body.style.overflow=''};
+$('galOpen').onclick=()=>galOpen();$('galX').onclick=galClose;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gal').classList.contains('on')&&!lb.classList.contains('on'))galClose()});
+
+// Carte du monde
+const WP={"cote": [518.3, 98.9], "paris": [505.8, 82.6], "bali": [818.9, 266.8], "maldives": [704, 226.2], "kotor": [547.6, 103], "crete": [564.8, 126.2], "maroc": [478.9, 137.7], "espagne": [491, 115.9], "ny": [311, 108.5], "ouest": [199.1, 123.6]};
+const DEST=[
+ {k:'cote',n:'Côte d\'Azur',c:['France · notre port d\'attache','France · our home port'],l:['Èze, Monaco, Cap-Ferrat, Cannes, Gourdon, l\'Esterel','Èze, Monaco, Cap-Ferrat, Cannes, Gourdon, the Esterel'],i:'media/hd/villa-ephrussi.jpg',pos:'50% 55%',ph:p=>p.c==='cote',vd:r=>r.c==='cote'||/Cannes|Mandelieu|Hyères/.test(r.p),zoom:1},
+ {k:'espagne',n:'Espagne',c:['Europe','Europe'],l:['Séville, Valence','Seville, Valencia'],i:'media/seville-plaza-espana.jpg',pos:'45% 40%',ph:p=>/Séville|Valence/.test(p.p),vd:r=>r.p==='Espagne'},
+ {k:'kotor',n:'Monténégro',c:['Europe','Europe'],l:['Baie de Kotor, Sveti Stefan','Bay of Kotor, Sveti Stefan'],i:'media/hd/kotor-chambre.jpg',pos:'50% 50%',ph:p=>/Monténégro/.test(p.p)},
+ {k:'crete',n:'Crète',c:['Grèce','Greece'],l:['Hôtel avec piscine face à la mer','Hotel with a sea-view pool'],i:'media/piscine-crete.jpg',pos:'50% 50%',ph:p=>/Crète/.test(p.p)},
+ {k:'maroc',n:'Maroc',c:['Afrique du Nord','North Africa'],l:['Marrakech : riad, spa et lodge','Marrakech: riad, spa and lodge'],i:'media/hd/patio-spa.jpg',pos:'50% 55%',ph:p=>/Marrakech|Maroc/.test(p.p),vd:r=>r.p==='Maroc'},
+ {k:'maldives',n:'Maldives',c:['Océan Indien · collaboration','Indian Ocean · collaboration'],l:['Dhiffushi, séjour de groupe co-organisé','Dhiffushi, co-organised group trip'],i:'media/hd/maldives-drone.jpg',pos:'50% 50%',ph:p=>/Maldives/.test(p.p),vd:r=>r.c==='maldives',carnet:1},
+ {k:'bali',n:'Bali',c:['Indonésie','Indonesia'],l:['Ubud, Nusa Penida, Villa Kaliente','Ubud, Nusa Penida, Villa Kaliente'],i:'media/hd/bassin-riziere.jpg',pos:'50% 60%',ph:p=>/Bali|Nusa Penida|Ubud/.test(p.p),vd:r=>/Bali/.test(r.p)},
+ {k:'ny',n:'New York',c:['États-Unis','United States'],l:['Arlo NoMad, Manhattan','Arlo NoMad, Manhattan'],i:'media/hd/chambre-golden-hour.jpg',pos:'47% 60%',ph:p=>/New York/.test(p.p)},
+ {k:'ouest',n:'Ouest américain',c:['États-Unis','United States'],l:['Los Angeles, Las Vegas, road trip','Los Angeles, Las Vegas, road trip'],i:'media/road-trip-usa.jpg',pos:'50% 60%',vd:r=>/Californie|États-Unis/.test(r.p)}];
+const POLX=POL.map(p=>({...p}));
+DEST.forEach(d=>{d.P=d.ph?GAL.filter(d.ph):[];if(d.k==='maldives')d.P=[...POLX,...d.P.filter(p=>!POLX.some(q=>q.i===p.i))];d.V=d.vd?REELS.filter(d.vd):[]});
+const H=WP.cote,arc=(a,b)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);return `M${a[0]} ${a[1]}Q${mx+dy*.22} ${my-dx*.22-L*.18} ${b[0]} ${b[1]}`};
+$('warcs').innerHTML=DEST.filter(d=>d.k!=='cote').map(d=>`<path data-k="${d.k}" d="${arc(H,WP[d.k])}"/>`).join('');
+$('wpts').innerHTML=DEST.map((d,k)=>{const [x,y]=WP[d.k];const up=['maroc','crete','espagne'].includes(d.k);return `<g class="wp ${d.k==='cote'?'home':''}" data-k="${k}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${d.n}"><circle class="hit" r="11"/><circle class="r" r="6"/><circle class="d" r="3.2"/><text y="${up?15:-9}" text-anchor="middle">${d.n}</text></g>`}).join('');
+$('wlist').innerHTML=DEST.map((d,k)=>`<button data-k="${k}" aria-pressed="false">${d.n}</button>`).join('');
+let wcur=-1,wtm;
+const wshow=k=>{if(k===wcur)return;wcur=k;const d=DEST[k],card=$('wcard');
+ document.querySelectorAll('.wp').forEach(g=>g.classList.toggle('on',+g.dataset.k===k));
+ document.querySelectorAll('#warcs path').forEach(p=>p.classList.toggle('on',p.dataset.k===d.k));
+ $('wlist').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+ const ims=card.querySelectorAll('.wph img'),nx=[...ims].find(x=>!x.classList.contains('on'))||ims[0],old=[...ims].find(x=>x.classList.contains('on'));
+ nx.style.objectPosition=d.pos;nx.onload=()=>requestAnimationFrame(()=>{nx.classList.add('on');old&&old.classList.remove('on')});nx.src=d.i;if(nx.complete)nx.onload();
+ card.classList.add('sw');setTimeout(()=>{$('wc-c').innerHTML=bi(...d.c);$('wc-n').textContent=d.n;$('wc-l').innerHTML=bi(...d.l);
+  const B=[];if(d.zoom)B.push(`<button class="main" data-a="zoom">${bi('Zoomer sur la Côte d\'Azur','Zoom into the Riviera')}</button>`);
+  if(d.carnet)B.push(`<button class="main" data-a="carnet">${bi('Lire le carnet','Read the journal')}</button>`);
+  if(d.P.length)B.push(`<button data-a="ph">${bi('Photos','Photos')} · ${d.P.length}</button>`);
+  if(d.V.length)B.push(`<button data-a="vd">${bi(d.V.length>1?'Vidéos':'Vidéo',d.V.length>1?'Videos':'Video')} · ${d.V.length}</button>`);
+  $('wc-b').innerHTML=B.join('');card.classList.remove('sw')},350)};
+const wstop=()=>clearInterval(wtm);
+$('wpts').addEventListener('click',e=>{const g=e.target.closest('.wp');if(g){wstop();wshow(+g.dataset.k)}});
+$('wpts').addEventListener('keydown',e=>{const g=e.target.closest('.wp');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();wstop();wshow(+g.dataset.k)}});
+$('wpts').addEventListener('mouseover',e=>{const g=e.target.closest('.wp');if(g){wstop();wshow(+g.dataset.k)}});
+$('wlist').onclick=e=>{const b=e.target.closest('button');if(b){wstop();wshow(+b.dataset.k)}};
+const seg=v=>{document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('mvW').classList.toggle('on',v==='w');$('mvR').classList.toggle('on',v==='r')};
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(b)seg(b.dataset.v)};
+$('wc-b').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=DEST[wcur];wstop();
+ if(b.dataset.a==='zoom')seg('r');
+ if(b.dataset.a==='carnet')$('carnet').scrollIntoView({behavior:reduce?'auto':'smooth'});
+ if(b.dataset.a==='ph')openLb(0,d.P,true);
+ if(b.dataset.a==='vd')openLb(0,d.V,false)};
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){wshow(0);if(!reduce)wtm=setInterval(()=>wshow((wcur+1)%DEST.length),4800);o.disconnect()}},{threshold:.3}).observe($('mvW'));
+
 const RPL=[
  {n:'Hyères',x:70,y:205},
  {n:'Saint-Tropez',x:205,y:182},
@@ -827,7 +1046,7 @@ g.addEventListener('click',e=>{const t=e.target.closest('.pt');if(t){clearInterv
 g.addEventListener('mouseover',e=>{const t=e.target.closest('.pt');if(t&&RPL[t.dataset.k].i){clearInterval(tm);show(+t.dataset.k)}});
 card.onclick=()=>{const L=RPL.filter(p=>p.i);openLb(L.indexOf(RPL[cur]),L,true)};
 const auto=()=>{const L=RPL.map((p,k)=>p.i?k:-1).filter(k=>k>=0);tm=setInterval(()=>{show(L[(L.indexOf(cur)+1)%L.length])},4500)};
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){map.classList.add('in');show(7);if(!reduce)auto();o.disconnect()}},{threshold:.3}).observe(map);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){map.classList.add('in');show(8);if(!reduce)auto();o.disconnect()}},{threshold:.3}).observe(map);
 addEventListener('resize',()=>cur>=0&&show(cur))}
 $('mvid').onclick=()=>{document.querySelector('#tabs button[data-c="maldives"]')?.click();$('videos').scrollIntoView({behavior:reduce?'auto':'smooth'})};
 $('rivVid').onclick=()=>{document.querySelector('#tabs button[data-c="cote"]')?.click();$('videos').scrollIntoView({behavior:reduce?'auto':'smooth'})};
@@ -875,5 +1094,8 @@ L.forEach(([s,p,pm,f,e],k)=>{const fg=document.createElement('figure');if(!D&&k=
 if(D)return;const bars=document.createElement('div');bars.className='bars';bars.innerHTML='<i></i><i></i><i></i>';bg.appendChild(bars);
 const F=[...bg.querySelectorAll('figure')],B=[...bars.children];let i=0;const go=n=>{F.forEach((f,k)=>f.classList.toggle('on',k===n));B.forEach((b,k)=>{b.classList.toggle('done',k<n);b.classList.remove('run');if(k===n){void b.offsetWidth;b.classList.add('run')}});i=n};
 go(0);let t=setInterval(()=>go((i+1)%3),5000);bg.addEventListener('click',e=>{clearInterval(t);go((i+1)%3);t=setInterval(()=>go((i+1)%3),5000)})})();</script>
+<script>{const OM=[['video','media/cavendish.mp4','media/cavendish.jpg'],['img','media/bain-fleurs.jpg'],['img','media/maldives-drone.jpg']];
+document.querySelectorAll('#offers .offer').forEach((o,i)=>{const m=OM[i];const d=document.createElement('div');d.className='om';d.innerHTML=m[0]==='video'?`<video src="${m[1]}" poster="${m[2]}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${m[1]}" alt="" loading="lazy">`;o.prepend(d)});
+const v=document.querySelector('.vf-phone video'),b=document.querySelector('.vf-sound');b.onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play();b.innerHTML=v.muted?'<span lang="fr">Activer le son</span><span lang="en">Sound on</span>':'<span lang="fr">Couper le son</span><span lang="en">Mute</span>'}}</script>
 </body>
 </html>
