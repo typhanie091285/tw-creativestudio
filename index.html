@@ -546,12 +546,6 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
 }
 @media(max-width:899px) and (max-height:720px){#s9 .apic{height:18vh}#s9 .sign{display:none}}
 
-/* maldives : vidéo de groupe en vedette */
-.coll .mvid video{width:100%;height:100%;object-fit:cover;display:block}
-.coll .mvid{cursor:pointer}
-.coll .mplay{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(14,26,43,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 12px "Jost";letter-spacing:.06em;transition:background .3s}
-.coll .mplay i{width:28px;height:28px;border-radius:50%;background:#e3cf9f;color:var(--night);display:grid;place-items:center;font-size:10px;font-style:normal;padding-left:2px}
-.coll .mvid:hover .mplay{background:rgba(14,26,43,.8)}
 </style>
 </head>
 <body class="s0">
@@ -655,7 +649,7 @@ blockquote{margin:18px 0 0;padding:18px 22px;border:0;background:rgba(247,239,22
 <section class="slide" id="s8" data-t="Maldives" style="background:linear-gradient(180deg,#1e6f8f 0%,#0f4a6b 55%,#0e1a2b 100%)">
   <div class="inner">
     <div class="coll" id="coll">
-      <figure class="a mvid" data-a="zoom" style="--d:0" id="mvt"><video id="mvv" src="media/maldives-tortues.mp4#t=6" poster="media/maldives-tortues.jpg" muted loop playsinline preload="none"></video><span class="mplay"><i>▶</i>Le séjour entre filles</span></figure>
+      <figure class="a" data-a="zoom" style="--d:0"><img src="media/hd/maldives-drone.jpg" alt=""></figure>
       <figure class="b" data-a="zoom" style="--d:1"><img src="media/maldives-tortue.jpg" alt=""></figure>
       <figure class="c" data-a="zoom" style="--d:2"><img src="media/maldives-plage-coucher.jpg" alt="" style="object-position:40% 62%"></figure>
       <figure class="d" data-a="zoom" style="--d:3"><img src="media/maldives-groupe-pont.jpg" alt="" style="object-position:50% 62%"></figure>
@@ -886,7 +880,7 @@ const mClose=()=>{document.body.classList.remove('menu');document.body.classList
 $('mlist').addEventListener('pointerover',e=>{const b=e.target.closest('button[data-i]');if(b)mShow(+b.dataset.i)});
 $('mlist').addEventListener('focusin',e=>{const b=e.target.closest('button[data-i]');if(b)mShow(+b.dataset.i)});
 $('mbtn').onclick=()=>document.body.classList.contains('menu')?mClose():mOpen();
-const onEnter=k=>{const v=S[k].querySelector('.phone video');if(v){v.preload='auto';v.play().catch(()=>{})}if(k===7)startMap();if(k===8){const mv=$('mvv');mv.preload='auto';mv.play().catch(()=>{})}if(k===0)startStories()};
+const onEnter=k=>{const v=S[k].querySelector('.phone video');if(v){v.preload='auto';v.play().catch(()=>{})}if(k===7)startMap();if(k===0)startStories()};
 const onLeave=k=>{S[k].querySelectorAll('video').forEach(v=>v.pause());if(k===7)clearInterval(wtm);if(k===0)clearTimeout(stT)};
 
 // ---------- 1 · accueil ----------
@@ -948,7 +942,7 @@ $('wlist').onclick=e=>{const b=e.target.closest('button');if(b)pickW(+b.dataset.
 $('wcard').onclick=()=>{const d=DEST[wcur];if(d.k==='maldives')return go(8,true);if(d.P.length)openLb(0,d.P,'p');else if(d.V.length)openLb(0,d.V,'v')};$('wcard').style.cursor='pointer';
 // ---------- 9 · Maldives ----------
 const MV=REELS.filter(r=>r.c==='maldives'),MP=[...POL,{fr:'Plage au coucher du soleil',p:'Maldives',i:'media/maldives-plage-coucher.jpg'},{fr:'Bras levés face au lagon',p:'Maldives',i:'media/maldives-bras-leves.jpg'}];
-$('mv').onclick=()=>openLb(0,MV,'v');$('mp').onclick=()=>openLb(0,MP,'p');$('coll').onclick=e=>{if(e.target.closest('#mvt'))openLb(0,MV,'v');else openLb(0,MP,'p')};
+$('mv').onclick=()=>openLb(0,MV,'v');$('mp').onclick=()=>openLb(0,MP,'p');$('coll').onclick=()=>openLb(0,MP,'p');
 // ---------- 11 · contact (carte postale) ----------
 {const im=(s,p)=>{const n=new Image();n.src=s;n.alt='';n.style.objectPosition=p;return n};$('pcfront').prepend(im('media/baie-couple.jpg','50% 60%'));$('stampimg').prepend(im('media/villa-ephrussi.jpg','50% 35%'));
 $('acts').innerHTML='<button class="btn main" type="submit">Envoyer sur Instagram</button>';
