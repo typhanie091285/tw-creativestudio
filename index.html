@@ -708,7 +708,7 @@ body.lt .lang button.on{box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,16
   <div class="inner">
     <div class="coll" id="coll">
       <figure class="a" data-a="zoom" style="--d:0"><img src="media/hd/maldives-drone.jpg" alt=""></figure>
-      <figure class="b" data-a="zoom" style="--d:1"><img src="media/maldives-tortue.jpg" alt=""></figure>
+      <figure class="b" data-a="zoom" style="--d:1"><img src="media/maldives-tortue-corail.jpg" alt="" style="object-position:40% 55%"></figure>
       <figure class="c" data-a="zoom" style="--d:2"><img src="media/maldives-plage-coucher.jpg" alt="" style="object-position:40% 62%"></figure>
       <figure class="d" data-a="zoom" style="--d:3"><img src="media/maldives-groupe-pont.jpg" alt="" style="object-position:50% 62%"></figure>
     </div>
@@ -933,7 +933,7 @@ const RIV=[{fr:'Villa Ephrussi de Rothschild',en:'Villa Ephrussi de Rothschild',
  {fr:'Les jardins de la villa Ephrussi',en:'Villa Ephrussi gardens',p:'Saint-Jean-Cap-Ferrat',i:'media/villa-escalier.jpg',pos:'48% 45%'},
  {fr:'Une nuit au Hameau des Pesquiers, Hyères',en:'A night at Le Hameau des Pesquiers, Hyères',p:'Hyères',i:'media/hameau-chambre.jpg',pos:'50% 58%'},
  {fr:'Champagne de bienvenue',en:'Welcome champagne',p:'Hyères',i:'media/hameau-champagne.jpg',pos:'50% 55%'}];
-const POL=[{fr:'Nager avec les tortues',en:'Swimming with turtles',p:'Maldives',i:'media/maldives-tortue.jpg',pos:'50% 45%'},{fr:'Le groupe',en:'The group',p:'Maldives',i:'media/maldives-groupe-pont.jpg',pos:'50% 62%'},{fr:'Le lagon vu du ciel',en:'The lagoon from the sky',p:'Maldives',i:'media/maldives-drone.jpg',pos:'50% 55%'}];
+const POL=[{fr:'Tortue imbriquée sur le récif',en:'Hawksbill turtle on the reef',p:'Maldives',i:'media/maldives-tortue-corail.jpg',pos:'40% 55%'},{fr:'Le groupe',en:'The group',p:'Maldives',i:'media/maldives-groupe-pont.jpg',pos:'50% 62%'},{fr:'Le lagon vu du ciel',en:'The lagoon from the sky',p:'Maldives',i:'media/maldives-drone.jpg',pos:'50% 55%'}];
 const SEL=[
  {i:'media/hd/bain-fleurs.jpg',pos:'50% 35%',fr:'Bain de fleurs à deux',en:'Flower bath for two',p:'Villa Kaliente, Nusa Penida',k:'Spa'},
  {i:'media/hd/balcon-mer.jpg',pos:'50% 40%',fr:'Balcon sur la mer',en:'Balcony over the sea',p:'Hôtel',k:'Terrasse'},
@@ -1062,7 +1062,7 @@ $('wpts').onclick=e=>{const g=e.target.closest('.wp');if(g)pickW(+g.dataset.k)};
 $('wlist').onclick=e=>{const b=e.target.closest('button');if(b)pickW(+b.dataset.k)};
 $('wcard').onclick=()=>{const d=DEST[wcur];if(d.k==='maldives')return go(8,true);if(d.P.length)openLb(0,d.P,'p');else if(d.V.length)openLb(0,d.V,'v')};$('wcard').style.cursor='pointer';
 // ---------- 9 · Maldives ----------
-const MV=REELS.filter(r=>r.c==='maldives'),MP=[...POL,{fr:'Plage au coucher du soleil',en:'Beach at sunset',p:'Maldives',i:'media/maldives-plage-coucher.jpg'},{fr:'Bras levés face au lagon',en:'Arms raised to the lagoon',p:'Maldives',i:'media/maldives-bras-leves.jpg'},{fr:'Neuf cœurs au coucher du soleil',en:'Nine hearts at sunset',p:'Maldives',i:'media/maldives-coeurs.jpg'},{fr:'Dhiffushi et son banc de sable',en:'Dhiffushi and its sandbank',p:'Maldives',i:'media/maldives-ile-drone.jpg'},{fr:'Tortue imbriquée sur le récif',en:'Hawksbill turtle on the reef',p:'Maldives',i:'media/maldives-tortue-corail.jpg'},{fr:'Départ en jet-ski sur le lagon',en:'Jet ski ride on the lagoon',p:'Maldives',i:'media/maldives-jetski.jpg'}];
+const MV=REELS.filter(r=>r.c==='maldives'),MP=[...POL,{fr:'Plage au coucher du soleil',en:'Beach at sunset',p:'Maldives',i:'media/maldives-plage-coucher.jpg'},{fr:'Bras levés face au lagon',en:'Arms raised to the lagoon',p:'Maldives',i:'media/maldives-bras-leves.jpg'},{fr:'Neuf cœurs au coucher du soleil',en:'Nine hearts at sunset',p:'Maldives',i:'media/maldives-coeurs.jpg'},{fr:'Dhiffushi et son banc de sable',en:'Dhiffushi and its sandbank',p:'Maldives',i:'media/maldives-ile-drone.jpg'},{fr:'Départ en jet-ski sur le lagon',en:'Jet ski ride on the lagoon',p:'Maldives',i:'media/maldives-jetski.jpg'}];
 $('mv').onclick=()=>openLb(0,MV,'v');$('mp').onclick=()=>openLb(0,MP,'p');$('coll').onclick=()=>openLb(0,MP,'p');
 // ---------- 11 · contact (carte postale) ----------
 {const im=(s,p)=>{const n=new Image();n.src=s;n.alt='';n.style.objectPosition=p;return n};$('pcfront').prepend(im('media/baie-couple.jpg','50% 60%'));$('stampimg').prepend(im('media/villa-ephrussi.jpg','50% 35%'));
