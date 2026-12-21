@@ -624,6 +624,10 @@ body.lt .lang button.on{box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,16
 @media(max-width:899px){#s0 .veil{background:linear-gradient(180deg,rgba(14,26,43,.5),rgba(14,26,43,0) 20%,rgba(14,26,43,0) 34%,rgba(14,26,43,.35) 42%,rgba(14,26,43,.75) 50%,var(--night) 60%)}}
 @media(max-width:899px) and (max-height:700px){#s0 .veil{background:linear-gradient(180deg,rgba(14,26,43,.5),rgba(14,26,43,0) 20%,rgba(14,26,43,0) 30%,rgba(14,26,43,.4) 38%,rgba(14,26,43,.8) 46%,var(--night) 54%)}}
 #s0 .kick,#s0 .inner>p:first-child{text-shadow:0 1px 12px rgba(14,26,43,.85)}
+@media(min-width:861px){.pc .to .stampbox{margin-left:70px}.pc .to .addr{min-width:0}}
+@media(max-width:1100px){.postmark{display:none}}
+@media(min-width:900px){#s6 .sp{max-width:none}.film .ph{height:min(50vh,560px)}}
+@media(min-width:900px) and (max-height:760px){.film .ph{height:min(44vh,500px)}}
 </style>
 </head>
 <body class="s0">
@@ -781,7 +785,7 @@ body.lt .lang button.on{box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,16
     <div class="back" id="f">
       <div class="msg">
         <p class="hand">Bonjour,</p>
-        <p class="pmsg">Vous avez un hôtel, une villa, un spa ou une table à faire découvrir ? Écrivez-nous sur Instagram ou par e-mail, avec le nom de votre lieu. Nous vous répondrons avec une idée de vidéo pensée pour lui.</p>
+        <p class="pmsg">Vous avez un hôtel, une villa, un spa ou une table à faire découvrir ? Écrivez-nous sur Instagram ou par e-mail, avec le nom de votre lieu. Nous vous répondrons avec une idée de vidéo pensée pour lui.</p>
         <p class="psig">Typhanie &amp; William</p>
       </div>
       <div>
@@ -809,7 +813,7 @@ const $=id=>document.getElementById(id),bi=(fr,en)=>fr,reduce=matchMedia('(prefe
 // ---------- langue FR / EN ----------
 const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en'){try{localStorage.setItem('tw-lang',q)}catch(e){}return q}let s=null;try{s=localStorage.getItem('tw-lang')}catch(e){}if(s==='fr'||s==='en')return s;return /^fr/i.test(navigator.language||'fr')?'fr':'en'})(),EN=LANG==='en',LI=EN?1:0;
 const DICT={
-"Bonjour,":"Hello,","Vous avez un hôtel, une villa, un spa ou une table à faire découvrir ? Écrivez-nous sur Instagram ou par e-mail, avec le nom de votre lieu. Nous vous répondrons avec une idée de vidéo pensée pour lui.":"Do you have a hotel, a villa, a spa or a restaurant to showcase? Message us on Instagram or by email with the name of your place. We will reply with a video idea made for it.","Partout dans le monde":"Anywhere in the world","Envoyer un e-mail":"Send an email",
+"Bonjour,":"Hello,","Vous avez un hôtel, une villa, un spa ou une table à faire découvrir ? Écrivez-nous sur Instagram ou par e-mail, avec le nom de votre lieu. Nous vous répondrons avec une idée de vidéo pensée pour lui.":"Do you have a hotel, a villa, a spa or a restaurant to showcase? Message us on Instagram or by email with the name of your place. We will reply with a video idea made for it.","Partout dans le monde":"Anywhere in the world","Envoyer un e-mail":"Send an email",
 "Sommaire":"Contents","L'univers":"Our world","Collaborer":"Work with us","Écrire sur Instagram":"Message us on Instagram","Swipez":"Swipe","Menu":"Menu",
 "Accueil":"Home","Chiffres":"Figures","Vidéo phare":"Featured video","Nos vidéos":"Our videos","Offres":"Services","Méthode":"How we work","Photos":"Photos","Destinations":"Destinations","Maldives":"Maldives","À propos":"About us","Contact":"Contact",
 "Créateurs de contenu UGC · Hôtels & expériences · Côte d'Azur":"UGC content creators · Hotels & experiences · Côte d'Azur",
